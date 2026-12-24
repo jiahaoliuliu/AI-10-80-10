@@ -1,12 +1,14 @@
-# Grill me
+# Challenge a plan
 
-Use this skill to challenge a plan before implementation. The agent checks the codebase for answers, then asks one question at a time and recommends an answer for each decision.
+Bring a plan with at least one decision still open. The agent investigates questions the code can answer, then asks one decision at a time and recommends an answer. Explain where you disagree so the next question follows your decision.
 
-## Usage
+Use this before turning a brief into acceptance criteria. The interview ends when the remaining branches are resolved. It does not require a ticketing integration.
 
-Invoke `grill-me` with a plan or design you want to explore.
+## Try it
 
-> Grill me on a plan to keep search filters active when users return from a detail screen.
+Copy this directory into your agent’s skills directory. Select `grill-me` in your agent or invoke `$grill-me` in Codex. The example uses a fictional search feature.
+
+[Sample input](examples/input.md) · [Expected output](examples/output.md) · [Behavioral tests](tests/scenarios.md) · [Agent instructions](SKILL.md)
 
 ## Attribution and license
 
