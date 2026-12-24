@@ -18,9 +18,13 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
 
 ## AI skills
 
-The [`skills/`](skills/) directory will contain reusable instructions for AI coding agents. Each skill lives in its own directory with a `SKILL.md` entry point and any supporting resources it needs.
+The [`skills/`](skills/) directory contains reusable instructions for AI coding agents. Each skill lives in its own directory with a `SKILL.md` entry point and any supporting resources it needs.
 
-See the [skills guide](skills/README.md) for the expected structure. No skills have been published here yet.
+See the [skills guide](skills/README.md) for the expected structure.
+
+### First 10% · Define the work
+
+- [Explore a repository, feature or flow](skills/onboard-me/SKILL.md)
 
 ## Contributing
 
