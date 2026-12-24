@@ -25,6 +25,7 @@ See the [skills guide](skills/README.md) for the expected structure.
 ### First 10% · Define the work
 
 - [Explore a repository, feature or flow](skills/onboard-me/SKILL.md)
+- [Summarize recent changes](skills/loop-me-in/SKILL.md)
 
 ## Contributing
 
