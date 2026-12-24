@@ -16,6 +16,14 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
 
 **Define together. Let AI execute. Verify and deliver.**
 
+## Articles
+
+1. [The 10–80–10 Rules of AI](https://jiahaoliuliu.com/the-10-80-10-rules-of-ai-e1b42851c9c9) introduces the three stages of AI-assisted development. Browse the [skills by stage](#ai-skills).
+2. [Part 1, Step 1 — Prepare the Task](https://jiahaoliuliu.com/the-10-80-10-rules-of-ai-part-1-step-1-prepare-the-task-bc169bbf71e3) shows how to turn a bug report into a Jira ticket. Follow the [worked example](docs/step-1.md) or explore the five skills.
+   - Understand the codebase with [onboard-me](skills/onboard-me/README.md) and review recent changes with [loop-me-in](skills/loop-me-in/README.md).
+   - Clarify requirements with [grill-me](skills/grill-me/README.md).
+   - Use [create-jira-ticket](skills/create-jira-ticket/README.md) for a new issue or [update-jira-ticket](skills/update-jira-ticket/README.md) for an existing one.
+
 ## AI skills
 
 The [`skills/`](skills/) directory contains reusable instructions for AI coding agents. Each skill lives in its own directory with a `SKILL.md` entry point and any supporting resources it needs.
