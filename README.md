@@ -27,6 +27,7 @@ See the [skills guide](skills/README.md) for the expected structure.
 - [Challenge a task brief](skills/grill-me/SKILL.md)
 - [Create a Jira issue](skills/create-jira-ticket/SKILL.md)
 - [Explore a repository, feature or flow](skills/onboard-me/SKILL.md)
+- [Refine a Jira issue](skills/update-jira-ticket/SKILL.md)
 - [Summarize recent changes](skills/loop-me-in/SKILL.md)
 
 ## Contributing
