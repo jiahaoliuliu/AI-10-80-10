@@ -1,0 +1,212 @@
+"""Black-box CLI tests. All writable destinations are inside a private sandbox."""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
+          'update-jira-ticket', 'start-jira-task'}
+
+
+def contents(folder):
+    return {f.relative_to(folder): f.read_bytes() for f in folder.rglob('*') if f.is_file()}
+
+
+class InstallTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name).resolve()
+        self.home = self.root / 'user'
+        self.project = self.root / 'project'
+        self.home.mkdir()
+        self.project.mkdir()
+        self.script = ROOT / 'install.py'
+        self.codex = self.home / '.agents/skills'
+        self.claude = self.home / '.claude/skills'
+        self.env = dict(os.environ, HOME=str(self.home), USERPROFILE=str(self.home),
+                        PATH='', PYTHONDONTWRITEBYTECODE='1')
+        for k in ['CODEX_HOME', 'CLAUDE_CONFIG_DIR', 'PYTHONPATH']:
+            self.env.pop(k, None)
+
+    def cli(self, *args, answer='', code=0):
+        result = subprocess.run([sys.executable, str(self.script), *args], input=answer,
+                                text=True, capture_output=True, env=self.env,
+                                cwd=self.project, timeout=15)
+        log = result.stdout + result.stderr
+        self.assertEqual(result.returncode, code, log)
+        self.assertNotIn('Traceback', log)
+        return log
+
+    def fixture(self):
+        folder = self.root / 'fixture'
+        folder.mkdir()
+        self.script = folder / 'install.py'
+        shutil.copy(ROOT / 'install.py', self.script)
+        shutil.copytree(ROOT / 'installer', folder / 'installer')
+        for name in SKILLS:
+            shutil.copytree(ROOT / 'skills' / name, folder / 'skills' / name)
+        self.catalog = folder / 'catalog.json'
+        self.data = json.loads((ROOT / 'catalog.json').read_text())
+        self.entries = {e['name']: e for e in self.data['skills']}
+
+    def save(self):
+        self.catalog.write_text(json.dumps(self.data))
+
+    def test_six_complete_skills(self):
+        self.cli('--all', '--agent', 'codex', '--yes')
+        self.assertEqual({x.name for x in self.codex.iterdir()}, SKILLS)
+        for n in SKILLS:
+            self.assertEqual(contents(ROOT / 'skills' / n), contents(self.codex / n))
+        log = self.cli('--all', '--agent', 'codex', '--yes', '--force')
+        self.assertEqual(log.count('identical'), 6)
+        self.assertFalse((self.home / '.agents/skill-backups').exists())
+
+    def test_stage_and_multiple_agents(self):
+        (self.home / '.codex').mkdir()
+        (self.home / '.claude').mkdir()
+        self.cli('--stage', 'first-10', '--agent', 'all', '--yes')
+        for d in [self.codex, self.claude]:
+            self.assertEqual({x.name for x in d.iterdir()}, SKILLS)
+
+    def test_dry_run_no_writes(self):
+        before = list(self.root.rglob('*'))
+        log = self.cli('--all', '--agent', 'claude-code', '--dry-run')
+        self.assertIn('Git', log)
+        self.assertIn('Jira', log)
+        self.assertEqual(before, list(self.root.rglob('*')))
+
+    def test_local(self):
+        self.cli('grill-me', 'loop-me-in', '--agent', 'codex', '--local', '--yes')
+        self.assertTrue((self.project / '.agents/skills/grill-me/LICENSE').exists())
+        self.assertFalse(self.codex.exists())
+
+    def test_detection_and_cancel(self):
+        self.cli('--all', '--yes', code=2)
+        (self.home / '.codex').mkdir()
+        self.cli('grill-me', answer='n\n')
+        self.assertFalse(self.codex.exists())
+        (self.home / '.claude').mkdir()
+        self.cli('--all', '--yes', code=2)
+        self.cli('grill-me', answer='claude-code\ny\n')
+        self.assertTrue((self.claude / 'grill-me/LICENSE').exists())
+
+    def test_existing_codex_conflict_and_backup(self):
+        dest = self.home / '.codex/skills/grill-me'
+        dest.mkdir(parents=True)
+        (dest / 'SKILL.md').write_text('custom')
+        (dest / 'notes').write_text('keep')
+        old = contents(dest)
+        args = ['grill-me', '--yes']
+        self.assertIn('conflict', self.cli(*args))
+        self.assertEqual(contents(dest), old)
+        self.assertIn('notes', self.cli(*args, '--force', '--dry-run'))
+        self.assertEqual(contents(dest), old)
+        self.cli(*args, '--force')
+        self.assertEqual(contents(dest), contents(ROOT / 'skills/grill-me'))
+        backups = list((self.home / '.codex/skill-backups').rglob('notes'))
+        self.assertEqual(len(backups), 1)
+        self.assertEqual(contents(backups[0].parent), old)
+        self.assertFalse(self.codex.exists())
+
+    def test_interactive_conflict(self):
+        dest = self.codex / 'onboard-me'
+        dest.mkdir(parents=True)
+        (dest / 'SKILL.md').write_text('old')
+        args = ['onboard-me', '--agent', 'codex']
+        self.cli(*args, answer='n\n')
+        self.assertEqual((dest / 'SKILL.md').read_text(), 'old')
+        self.cli(*args, answer='y\ny\n')
+        self.assertTrue((dest / 'README.md').exists())
+
+    def test_required_optional_and_experimental(self):
+        self.fixture()
+        self.entries['onboard-me']['dependencies']['required'] = ['grill-me']
+        self.entries['grill-me']['status'] = 'experimental'
+        self.save()
+        args = ['onboard-me', '--agent', 'codex', '--yes']
+        self.assertIn('experimental', self.cli(*args, code=2))
+        self.assertFalse(self.codex.exists())
+        self.cli(*args, '--include-experimental')
+        self.assertTrue((self.codex / 'grill-me/LICENSE').exists())
+        self.assertIn('required', self.cli(*args, '--include-experimental','--dry-run'))
+
+    def test_optional_selection(self):
+        self.fixture()
+        self.entries['onboard-me']['dependencies']['optional'] = ['loop-me-in']
+        self.save()
+        self.cli('onboard-me', '--agent', 'codex', answer='y\ny\n')
+        self.assertTrue((self.codex / 'loop-me-in/SKILL.md').exists())
+
+    def test_cycle_unknown_and_unsafe_names(self):
+        self.fixture()
+        for bad in ['onboard-me', 'does-not-exist', '../outside']:
+            self.entries['onboard-me']['dependencies']['required'] = [bad]
+            self.save()
+            self.cli('--all', '--agent', 'codex', '--yes', code=2)
+        self.assertFalse(self.codex.exists())
+
+    def test_unsupported_agent_and_unknown_skill(self):
+        self.fixture()
+        self.entries['onboard-me']['agents'] = ['claude-code']
+        self.save()
+        for name in ['onboard-me', '../outside', 'unknown']:
+            self.cli(name, '--agent', 'codex', '--yes', code=2)
+        self.assertFalse(self.codex.exists())
+
+    def test_symlink_protection(self):
+        self.codex.mkdir(parents=True)
+        try:
+            (self.codex / 'grill-me').symlink_to(self.project, target_is_directory=True)
+        except OSError:
+            self.skipTest('No symlink permission')
+        self.cli('grill-me', '--agent', 'codex', '--yes', '--force', code=2)
+        self.assertEqual(list(self.project.iterdir()), [])
+
+    def test_skipped_required_conflict_blocks_dependent(self):
+        self.fixture()
+        self.entries['onboard-me']['dependencies']['required'] = ['grill-me']
+        self.save()
+        (self.codex / 'grill-me').mkdir(parents=True)
+        log = self.cli('onboard-me', '--agent', 'codex', '--yes')
+        self.assertIn('Blocked', log)
+        self.assertFalse((self.codex / 'onboard-me').exists())
+
+    def test_catalog_and_experimental_filter(self):
+        self.fixture()
+        self.entries['grill-me']['status'] = 'experimental'
+        self.save()
+        self.assertIn('[grill-me](skills/grill-me/README.md)', self.cli('--markdown'))
+        self.cli('--all', '--agent', 'codex', '--yes')
+        self.assertEqual({p.name for p in self.codex.iterdir()}, SKILLS - {'grill-me'})
+
+    def test_bad_metadata_stops_batch(self):
+        self.fixture()
+        self.save()
+        (self.catalog.parent / 'skills/start-jira-task/SKILL.md').write_text('invalid')
+        self.cli('--all', '--agent', 'codex', '--yes', code=2)
+        self.assertFalse(self.codex.exists())
+
+    def test_restore_on_failed_rename(self):
+        from unittest.mock import patch
+        from installer.installation import install, snapshot
+
+        dest = self.codex / 'grill-me'
+        dest.mkdir(parents=True)
+        (dest / 'notes').write_text('preserve')
+        src = ROOT / 'skills/grill-me'
+        rename = Path.rename
+
+        def fail_final(path, target):
+            if target == dest and path.parent.parent == self.codex:
+                raise OSError('simulated failure')
+            return rename(path, target)
+
+        with patch.object(Path, 'rename', fail_final), self.assertRaises(OSError):
+            install(src, dest, snapshot(src, source=True), snapshot(dest))
+        self.assertEqual(contents(dest), {Path('notes'): b'preserve'})

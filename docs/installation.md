@@ -1,0 +1,49 @@
+# Install skills
+
+Use Python 3.9 or newer from a trusted checkout. On Windows, substitute `py -3` for `python3`. The installer copies files from disk and needs no package manager or network connection.
+
+## Choose skills
+
+```sh
+python3 install.py --list
+python3 install.py onboard-me loop-me-in --agent codex
+python3 install.py --stage first-10 --agent claude-code
+python3 install.py --all --agent all --dry-run
+```
+
+Choose names, a stage or the whole catalog. Only `first-10` has entries today. The other stage names are `middle-80` and `final-10`. Use `--markdown` to print the reader catalog with links relative to the repository root.
+
+[The catalog](../catalog.json) controls membership. Unlisted directories are ignored. Experimental entries require `--include-experimental`. Required dependencies appear in the preview. Optional dependencies are offered interactively. During a dry run or unattended install, select optional skills explicitly by name alongside the desired skills. Unsupported agents, missing dependencies and cycles stop installation before any copies are made.
+
+## Choose a destination
+
+Without an explicit agent, the installer looks for the Codex or Claude executable or configuration directory. If both are detected, choose one or use `--agent all` for both. With no detection, specify a single agent. For unattended runs and previews, specify an agent if detection is ambiguous.
+
+- Codex defaults to `~/.agents/skills`. Existing copies in `~/.codex/skills` are updated there. Setting `CODEX_HOME` selects its `skills` directory for new copies. Two different existing copies of the same skill cause an error.
+- Claude Code uses `~/.claude/skills` or the `skills` directory under `CLAUDE_CONFIG_DIR`.
+- For project scope, run the script from the target project. The following command writes under the current directory in `.agents/skills`. Claude Code uses `.claude/skills` locally.
+
+```sh
+python3 /path/to/AI-10-80-10/install.py grill-me --local --agent codex
+```
+
+## Review and recover
+
+The preview lists destinations and file additions, changes and removals. Missing tools produce warnings and fallback suggestions. The installer checks executable availability only. It never authenticates or installs tools.
+
+- `--dry-run` makes no writes and asks no questions.
+- Interactive installation asks before replacing modified copies and before applying the plan.
+- `--yes` accepts new installations and skips conflicts. Skipping a required dependency blocks its dependents for that agent. Check the summary for skips even on successful exit.
+- `--force` authorizes replacement of modified copies. Combine with `--yes` for unattended replacement. Identical file contents are always skipped.
+
+The installer compares file names and contents, ignoring permissions and empty directories. Source dotfiles, Python caches and bytecode are excluded. Avoid symlinks in installation paths and skill trees.
+
+Each replacement moves the original directory into a unique folder under `skill-backups` beside `skills`. Save the printed backup path. To restore, move the current skill folder aside and move the backed-up folder back to its original location. A failed final rename triggers restoration for that skill. Earlier successful installations remain in place.
+
+## Verify the installer
+
+```sh
+python3 -B -m unittest discover -s tests -v
+```
+
+Tests use temporary home and project directories. They do not start an agent or contact external services.
