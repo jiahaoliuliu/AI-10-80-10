@@ -25,6 +25,18 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
    - Use [create-jira-ticket](skills/create-jira-ticket/README.md) for a new issue or [update-jira-ticket](skills/update-jira-ticket/README.md) for an existing one.
 3. [Part 1, Step 2 — Start the Task](https://jiahaoliuliu.com/the-10-80-10-rules-of-ai-part-1-step-2-start-the-task-baa427ec2eed) shows how to use [start-jira-task](skills/start-jira-task/README.md) to prepare a Git workspace, update Jira and resume interrupted work. Follow the [Step 2 walkthrough](docs/step-2.md).
 
+## Install skills
+
+From this checkout, use Python 3.9 or newer. No packages are required.
+
+```sh
+python3 install.py --list
+python3 install.py --stage first-10 --agent codex --dry-run
+python3 install.py --stage first-10 --agent codex
+```
+
+See the [installation guide](docs/installation.md) for individual skills, Claude Code, project installs and backups.
+
 ## AI skills
 
 The [`skills/`](skills/) directory contains reusable instructions for AI coding agents. Each skill lives in its own directory with a `SKILL.md` entry point and any supporting resources it needs.

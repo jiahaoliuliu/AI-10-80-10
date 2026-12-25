@@ -1,0 +1,134 @@
+{
+  "skills": [
+    {
+      "name": "onboard-me",
+      "title": "Explore a repository or feature",
+      "placements": [
+        {
+          "stage": "first-10",
+          "step": 1
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "loop-me-in",
+      "title": "Summarize recent changes",
+      "placements": [
+        {
+          "stage": "first-10",
+          "step": 1
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": [
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "name": "grill-me",
+      "title": "Challenge a task brief",
+      "placements": [
+        {
+          "stage": "first-10",
+          "step": 1
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "create-jira-ticket",
+      "title": "Create a Jira issue",
+      "placements": [
+        {
+          "stage": "first-10",
+          "step": 1
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": [
+        "jira"
+      ]
+    },
+    {
+      "name": "update-jira-ticket",
+      "title": "Refine a Jira issue",
+      "placements": [
+        {
+          "stage": "first-10",
+          "step": 1
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": [
+        "jira"
+      ]
+    },
+    {
+      "name": "start-jira-task",
+      "title": "Start or resume a Jira task",
+      "placements": [
+        {
+          "stage": "first-10",
+          "step": 2
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": [
+        "git",
+        "jira"
+      ]
+    }
+  ]
+}
