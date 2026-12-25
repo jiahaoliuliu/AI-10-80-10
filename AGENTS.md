@@ -1,0 +1,23 @@
+# Working on AI 10/80/10
+
+Read [the project decisions](docs/decisions.md) for the full requirements and rationale.
+
+## Scope and release order
+
+- Build for Android developers. Keep foundational skills portable across stacks and agents that support `SKILL.md`.
+- Work one workflow step at a time. Finish `onboard-me`, `loop-me-in`, `grill-me`, `create-jira-ticket` and `update-jira-ticket` before building the catalog and installer.
+- Keep unrelated work out of commits. Never create drafts, push, open pull requests, publish or merge without explicit permission for the action.
+
+## Skill changes
+
+- Keep one directory per skill under `skills/<name>/`. Preserve core behavior, discover project conventions and respect explicit overrides. Ask when ambiguity remains.
+- Provide `SKILL.md`, a reader-facing `README.md`, example inputs and outputs in `examples/`, and behavioral cases with expected outcomes in `tests/scenarios.md`.
+- Remove personal and company-specific details from public material. Verify third-party rights, preserve required attribution and notices, link sources and document changes. Block publication if these requirements conflict.
+- Check structure, links, metadata, privacy, behavior and installation. Report untested cases. Only mark a skill approved after the maintainer approves it.
+- Support available integrations and a manual fallback. The optional guided workflow requires approval before ticket writes, implementation and merging.
+
+## Shared tooling
+
+- Use standard skill metadata and a separate `catalog.json` for stage and step groupings, status, agents and dependencies. Keep Mermaid sources and exported diagrams for the full workflow and each step.
+- Follow decisions 16–26 for the Python standard-library installer. Preview changes, protect local edits and never install external tools automatically.
+- Keep this guidance and the decision record synchronized.
