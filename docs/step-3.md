@@ -10,6 +10,10 @@ Use [structured-planning](../skills/structured-planning/README.md) to work throu
 
 The first 10% ends with an approved plan. Carry its task IDs and acceptance checks into implementation and final review. Give a separate instruction to start Step 4.
 
+## After approval
+
+With no plan-saving preference, the planner asks once whether to update the original Step 2 entry, use another existing note or skip documentation. It waits for your choice before accessing notes. A standing preference to save or skip bypasses that question. Step 2 journaling alone does not count as consent. See the [example handoff](../skills/structured-planning/examples/output.md).
+
 ## Optional reviews
 
 For DEMO-42, try these two questions before approving the plan.

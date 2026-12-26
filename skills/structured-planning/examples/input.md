@@ -30,3 +30,11 @@ Selecting “Open now,” opening a result and pressing Back loses the filter. P
 > Add a manual Back check with the filter initially off.
 
 > I approve the revised plan.
+
+## After the save question
+
+Use a simulated Step 2 reference to yesterday’s Logseq journal. Its unique active DEMO-42 block contains “Reproduced on Android.” No plan-saving preference is configured.
+
+> A
+
+In separate runs, try “B, use the existing DEMO-42 Notion page” or “C”. Also try approving with a standing preference to always save to the original entry or never save plans.

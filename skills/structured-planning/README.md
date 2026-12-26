@@ -1,6 +1,6 @@
 # Plan an implementation
 
-Use `structured-planning` to decide how to deliver a feature, migration, refactor or complex fix. It reads the available evidence and returns a plan in the conversation. Planning leaves code, tickets and branches untouched.
+Use `structured-planning` to decide how to deliver a feature, migration, refactor or complex fix. It reads the available evidence and returns a plan in the conversation. Planning leaves code, tickets and branches untouched. Saving the approved plan to an existing note is optional.
 
 ## Get started
 
@@ -18,6 +18,24 @@ A Step 2 handoff is optional. The skill can use an available RFC review skill fo
 
 ## Revise or approve
 
-Ask for a specific revision, such as “Add a case where availability changes while details are open.” Review the new coverage before approving that version. Approval ends planning. Give a separate instruction to begin implementation.
+Ask for a specific revision, such as “Add a case where availability changes while details are open.” Review the new coverage before approving that version. Approval ends planning. The optional note handoff follows approval. Give a separate instruction to begin implementation.
+
+## Keep the plan with your progress
+
+> After I approve the plan, save it under the existing DEMO-42 entry in the Logseq journal from Step 2.
+
+With no preference, the skill asks once after you approve each version.
+
+> Would you like to save the approved implementation plan?
+>
+> A. Update the existing task note from Step 2.
+>
+> B. Choose another existing note.
+>
+> C. Skip documentation.
+
+Saving stays off until you opt in. Logging the task in Step 2 does not opt you in. With a standing save preference, the skill saves without asking again. With a skip preference, it finishes silently. A direct instruction for this plan overrides either preference. Silence leaves your notes untouched and your approval intact.
+
+You can also specify an existing Obsidian or Markdown entry, a Notion page or another supported note. Supply the original location if the handoff does not identify it. No new note is created. The skill checks for an existing version before saving and reports whether it could verify the result.
 
 [Sample input](examples/input.md) · [Expected output](examples/output.md) · [Behavioral tests](tests/scenarios.md) · [Agent instructions](SKILL.md)
