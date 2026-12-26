@@ -45,10 +45,13 @@ See the [skills guide](skills/README.md) for the expected structure.
 
 ### First 10% · Define the work
 
+- [Challenge a brief using documentation](skills/grill-with-docs/SKILL.md)
 - [Challenge a task brief](skills/grill-me/SKILL.md)
 - [Create a Jira issue](skills/create-jira-ticket/SKILL.md)
 - [Explore a repository, feature or flow](skills/onboard-me/SKILL.md)
+- [Plan an implementation](skills/structured-planning/SKILL.md)
 - [Refine a Jira issue](skills/update-jira-ticket/SKILL.md)
+- [Review an engineering proposal](skills/rfc-review/SKILL.md)
 - [Start a Jira task](skills/start-jira-task/SKILL.md)
 - [Summarize recent changes](skills/loop-me-in/SKILL.md)
 
