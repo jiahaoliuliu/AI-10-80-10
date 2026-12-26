@@ -8,4 +8,4 @@ Use [start-jira-task](../skills/start-jira-task/README.md) to prepare the worksp
 2. Compare the [first run and retry](../skills/start-jira-task/examples/output.md). The second run should find the work already in progress.
 3. Try the [behavioral scenarios](../skills/start-jira-task/tests/scenarios.md) with a disposable repository and mock Jira responses.
 
-Before Step 3, check the selected branch and directory. Review anything marked blocked or unverified. Implementation begins only after the plan is approved.
+Before [Step 3](step-3.md), check the selected branch and directory. Review anything marked blocked or unverified. Implementation begins only after the plan is approved.

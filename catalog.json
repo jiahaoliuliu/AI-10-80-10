@@ -129,6 +129,71 @@
         "git",
         "jira"
       ]
+    },
+    {
+      "name": "structured-planning",
+      "title": "Plan an implementation",
+      "placements": [
+        {
+          "stage": "first-10",
+          "step": 3
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "rfc-review",
+          "grill-with-docs"
+        ]
+      },
+      "tools": [
+        "git"
+      ]
+    },
+    {
+      "name": "rfc-review",
+      "title": "Review an engineering proposal",
+      "placements": [
+        {
+          "stage": "first-10",
+          "step": 3
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "grill-with-docs",
+      "title": "Challenge a design against its documentation",
+      "placements": [
+        {
+          "stage": "first-10",
+          "step": 3
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
     }
   ]
 }

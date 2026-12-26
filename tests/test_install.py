@@ -10,7 +10,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
-          'update-jira-ticket', 'start-jira-task'}
+          'update-jira-ticket', 'start-jira-task', 'structured-planning',
+          'rfc-review', 'grill-with-docs'}
 
 
 def contents(folder):
@@ -58,13 +59,13 @@ class InstallTests(unittest.TestCase):
     def save(self):
         self.catalog.write_text(json.dumps(self.data))
 
-    def test_six_complete_skills(self):
+    def test_complete_skills(self):
         self.cli('--all', '--agent', 'codex', '--yes')
         self.assertEqual({x.name for x in self.codex.iterdir()}, SKILLS)
         for n in SKILLS:
             self.assertEqual(contents(ROOT / 'skills' / n), contents(self.codex / n))
         log = self.cli('--all', '--agent', 'codex', '--yes', '--force')
-        self.assertEqual(log.count('identical'), 6)
+        self.assertEqual(log.count('identical'), len(SKILLS))
         self.assertFalse((self.home / '.agents/skill-backups').exists())
 
     def test_stage_and_multiple_agents(self):
@@ -210,3 +211,28 @@ class InstallTests(unittest.TestCase):
         with patch.object(Path, 'rename', fail_final), self.assertRaises(OSError):
             install(src, dest, snapshot(src, source=True), snapshot(dest))
         self.assertEqual(contents(dest), {Path('notes'): b'preserve'})
+
+    def test_planner_unattended_and_preview(self):
+        args = ['structured-planning', '--agent', 'codex']
+        preview = self.cli(*args, '--dry-run')
+        for name in ('rfc-review', 'grill-with-docs'):
+            self.assertIn('Optional for structured-planning: ' + name, preview)
+        self.assertFalse(self.codex.exists())
+        self.cli(*args, '--yes')
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {'structured-planning'})
+
+    def test_planner_independent_choices(self):
+        for agent, folder, choice, name in [
+            ('codex', self.codex, 'y\nn\ny\n', 'rfc-review'),
+            ('claude-code', self.claude, 'n\ny\ny\n', 'grill-with-docs')
+        ]:
+            self.cli('structured-planning', '--agent', agent, answer=choice)
+            self.assertEqual({p.name for p in folder.iterdir()}, {'structured-planning', name})
+
+    def test_planner_both_choices_and_license(self):
+        self.cli('structured-planning', '--agent', 'codex', answer='y\ny\ny\n')
+        self.assertEqual({p.name for p in self.codex.iterdir()},
+                         {'structured-planning', 'rfc-review', 'grill-with-docs'})
+        for name in ['LICENSE', 'ADR-FORMAT.md', 'CONTEXT-FORMAT.md']:
+            self.assertEqual((self.codex / 'grill-with-docs' / name).read_bytes(),
+                             (ROOT / 'skills/grill-with-docs' / name).read_bytes())
