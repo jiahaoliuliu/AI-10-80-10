@@ -1,11 +1,11 @@
 ---
 name: structured-planning
-description: "Build a reviewable implementation plan for a feature, migration, refactor or complex fix. Use for explicit planning or scoping requests and changes spanning multiple steps, modules or layers. Connect acceptance criteria to tasks and checks, then stop at developer approval."
+description: "Build a reviewable implementation plan for a feature, migration, refactor or complex fix. Use for explicit planning or scoping requests and changes spanning multiple steps, modules or layers. Connect acceptance criteria to tasks and checks, then ask whether to save the approved plan if no preference is set."
 ---
 
 # Plan the task
 
-Help the developer decide how to deliver a change. Work read-only. Return the plan in the conversation using Markdown. Do not edit files, change branches, update tickets, publish anything or begin implementation.
+Help the developer decide how to deliver a change. Keep discovery, drafting and review read-only. Return the plan in the conversation using Markdown. The only permitted write is the optional approved-plan note in section 7. Never change code, branches, tickets or other documents, publish anything or begin implementation.
 
 Use the full workflow for substantial changes. Skip it for isolated corrections, routine responses to review comments, minor documentation edits and review-only work unless the developer asks for a plan. A small explicit planning request can use a short checklist with the same approval gate.
 
@@ -50,9 +50,35 @@ Example coverage entry:
 
 > AC1 · Returning from a detail screen preserves the selected filter. T1 retains filter state and T2 adds a navigation regression test. Select a filter, open a result and go back. Verify the same filter remains selected and every visible result matches it.
 
-## 6. Stop at approval
+## 6. Obtain developer approval
 
 - **Draft** — Resolve blockers and missing acceptance coverage before requesting approval.
 - **Awaiting approval** — Ask the developer to approve the specific plan or identify revisions. Silence and prior ticket approval do not count.
 - **Revision requested** — Revisit affected evidence, decisions, dependencies and checks. Summarize the changes and present the revised plan for fresh approval.
-- **Approved** — Hand off the agreed plan, acceptance coverage, remaining risks and first task for Step 4. End here. Implementation requires a separate instruction.
+- **Approved** — Hand off the agreed plan, acceptance coverage, remaining risks and first task for Step 4. Apply the note preference below, then stop. Implementation requires a separate instruction.
+
+## 7. Optional approved-plan note
+
+Only after explicit approval of the current version, use the developer’s latest instruction for this plan first, then any standing preference specifically for saving approved plans. Step 2 journaling alone sets no plan preference. Never save a draft or superseded version.
+
+- **Disabled or declined** — Stop without a prompt or note access.
+- **Enabled or requested** — Proceed to the authorized destination without repeating the save question. Clarify a missing target separately.
+- **No preference** — Ask once for this approved version and wait. Do not open or modify notes before the developer chooses.
+
+> Would you like to save the approved implementation plan?
+>
+> A. Update the existing task note from Step 2.
+>
+> B. Choose another existing note.
+>
+> C. Skip documentation.
+
+For A, use only the Step 2 entry. If its reference is missing, ask for it. For B, request the destination if needed and use only that note. For C, stop. Silence leaves saving off and the plan approved. On an unclear reply, clarify without writing. Do not repeat the prompt on a retry or treat a one-time choice as a standing preference. A new approved revision gets a fresh choice unless a preference applies.
+
+### Save only when enabled
+
+- **Find the existing entry.** Reuse the Step 2 journal reference, date and exact issue key, even if planning finishes on another day. Alternatively use a developer-specified existing note or block. With no ticket, require an unambiguous target. Use only the authorized integration or location. If the destination is missing, ambiguous, completed or shared beyond the intended audience, ask for clarification before writing. Never guess today's note, create a page or fall back to another service.
+- **Record the agreed version.** Add an “Approved plan” section under the task with its version, goal, decision and rationale, ordered task IDs and actions, acceptance checks and expected outcomes, risks, rollback and first pending task. Keep implementation and verification marked pending. Omit secrets and unrelated private context. Preserve existing status, timestamps, links, comments and progress.
+- **Respect the format.** Use nested bullets under the existing Logseq block, an indented section under the matching Obsidian or Markdown task, or child blocks in the specified Notion page through an authorized connector. Follow equivalent local conventions in other note apps. Do not write to Jira, a glossary or an ADR.
+- **Retry safely.** Read the target before writing. Skip an identical version. Append a newly approved revision once, preserving prior versions. If the same version differs, the entry changed unexpectedly or the write result is uncertain, re-read and resolve conflicts before retrying. Never overwrite manual edits.
+- **Verify and stop.** Read back the entry and check that the approved version appears once and unrelated progress is intact. Report saved, already present, blocked or unverified. If access or verification fails, give a copyable summary and explain the limitation. An optional note failure never revokes approval or starts implementation.

@@ -42,3 +42,37 @@ Keep v1 and extend T3 for AC1. Start with Open now off, open details and press B
 ## After explicit approval · Approved
 
 Hand off v2 with AC1–AC3 and the extra T3 check. Watch for selection leaking into a new query. Start with T1 once implementation is requested. All execution and verification remain pending.
+
+> Would you like to save the approved implementation plan?
+>
+> A. Update the existing task note from Step 2.
+>
+> B. Choose another existing note.
+>
+> C. Skip documentation.
+
+No note has been opened or changed. Waiting for your choice.
+
+**After choice A and successful readback.** Saved v2 under the original Step 2 entry. The existing progress note is unchanged.
+
+```markdown
+- DOING [[DEMO-42 Preserve search filters]]
+  - Reproduced on Android.
+  - Approved plan · v2
+    - Preserve filters on Back. Reload availability to avoid stale results.
+    - T1 Add regression tests. T2 Reset only on new queries.
+    - T3 Run module tests, lint and device checks. T4 Review coverage and ownership.
+    - AC1 Back preserves both on and off states.
+    - AC2 A newly closed place disappears while an open place remains.
+    - AC3 A new query clears the selection.
+    - Risk of carrying filters into a new query. Revert the model change if needed.
+    - Implementation and verification pending. Begin with T1 when requested.
+```
+
+**After choice B.** Use only the specified DEMO-42 Notion page. If the page is ambiguous, ask for its link before saving. Leave Logseq untouched.
+
+**After choice C.** Skipped documentation. Plan v2 remains approved.
+
+**Saving enabled.** With a verified Step 2 target, save and verify v2 after approval without the question above.
+
+**Saving disabled.** End with the approved handoff. No prompt or note access.
