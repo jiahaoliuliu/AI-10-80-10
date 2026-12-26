@@ -24,6 +24,8 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
    - Clarify requirements with [grill-me](skills/grill-me/README.md).
    - Use [create-jira-ticket](skills/create-jira-ticket/README.md) for a new issue or [update-jira-ticket](skills/update-jira-ticket/README.md) for an existing one.
 3. [Part 1, Step 2 — Start the Task](https://jiahaoliuliu.com/the-10-80-10-rules-of-ai-part-1-step-2-start-the-task-baa427ec2eed) shows how to use [start-jira-task](skills/start-jira-task/README.md) to prepare a Git workspace, update Jira and resume interrupted work. Follow the [Step 2 walkthrough](docs/step-2.md).
+4. [Part 1, Step 3 — Plan the Task](https://jiahaoliuliu.com/the-10-80-10-rule-of-ai-part-1-step-3-plan-the-task-fa707599ded0) shows how to use [structured-planning](skills/structured-planning/README.md) to turn acceptance criteria into an implementation plan. Follow the [Step 3 walkthrough](docs/step-3.md).
+   - Optionally, review a technical proposal with [rfc-review](skills/rfc-review/README.md) or challenge design assumptions against project documentation with [grill-with-docs](skills/grill-with-docs/README.md).
 
 ## Install skills
 
