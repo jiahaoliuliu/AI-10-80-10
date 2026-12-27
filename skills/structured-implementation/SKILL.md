@@ -29,13 +29,21 @@ Verify the intended repository, push remote, task branch, PR base and configured
 
 Select the smallest unblocked task in the agreed order. Identify its criterion or engineering requirement, target paths and expected result. Read the applicable specialist skills available for this task. If none fit, use nearby implementations and documented conventions. If a mandatory procedure is unavailable, report the gap. A specialist cannot expand the approved scope or authorize external actions.
 
+If Android scaffolding is needed, use `android-feature-scaffolder` when available or follow nearby Android patterns. Keep new entry points unreachable until guarded. Check for new features independently of platform and scaffolding needs.
+
+Every new feature requires a server-resolved Boolean toggle. Use `feature-toggle-implementer` when available. Otherwise follow the project's toggle conventions directly. Reuse a compatible gate across increments of the same feature. A behavior-preserving refactor or a fix restoring agreed behavior needs no new key. If no provider exists or the plan conflicts with this requirement, follow section 6 before exposing the feature.
+
 ## 4. Implement one increment
 
 For a bug, reproduce the failure with a focused regression test when feasible. Confirm it fails for the expected reason. For new behavior, define observable examples before editing. Make the smallest coherent change, including automated tests and related wiring. Use the existing test framework and choose the narrowest level that can detect the failure. Use unit tests for logic, integration tests for component boundaries, automated UI tests for interactions and navigation, and screenshot tests for stable visual expectations. Combine levels only when they catch distinct risks. Preserve public contracts, project patterns and existing edits. Avoid unrelated cleanup.
 
+For a new feature, default to off without a valid decision. Preserve the previous flow when disabled. Guard all entry points, including deep links and background work, before side effects begin. Keep targeting and experiment assignment on the server.
+
 ## 5. Check the increment
 
 Run the narrowest meaningful tests, compile checks or static analysis for the affected paths. Record the command, outcome and relevant evidence. An expected failing regression test can precede its fix. After the fix, rerun it. For an unexpected failure, compare against the baseline, diagnose the cause and retry after a targeted correction. Never weaken a check to obtain a pass.
+
+For each affected feature gate, automate and run checks with a controllable provider. Verify that true enables the feature, false blocks direct and background access, and an unavailable value without a valid cache uses the safe default. Switch from true to false and verify rollback at the next supported refresh without data loss. Treat any bypass or failed rollback as a blocker.
 
 Track each task as pending, in progress, implemented but unverified, verified or blocked. Keep unverified dependencies visible. Continue independent work where safe. If a failure persists without new evidence, stop retrying and report the blocker.
 
