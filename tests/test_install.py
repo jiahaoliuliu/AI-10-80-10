@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIRST_TEN = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
           'update-jira-ticket', 'start-jira-task', 'structured-planning',
           'rfc-review', 'grill-with-docs'}
-MIDDLE_EIGHTY = {'structured-implementation'}
+MIDDLE_EIGHTY = {'structured-implementation', 'android-feature-scaffolder'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY
 
 
@@ -252,4 +252,18 @@ class InstallTests(unittest.TestCase):
         self.assertIn(f'[{name}](skills/{name}/README.md)', self.cli('--markdown'))
         self.cli(name, '--agent', 'codex', '--yes')
         self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
+        self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))
+
+    def test_scaffolder_opt_in_and_decline(self):
+        for agent, directory, choice in [('codex', self.codex, 'y'), ('claude-code', self.claude, 'n')]:
+            log = self.cli('structured-implementation', '--agent', agent, answer=choice + '\ny\n')
+            self.assertIn('Include optional android-feature-scaffolder', log)
+            self.assertTrue((directory / 'structured-implementation').exists())
+            self.assertEqual((directory / 'android-feature-scaffolder').exists(), choice == 'y')
+
+    def test_standalone_scaffolder(self):
+        name = 'android-feature-scaffolder'
+        self.cli(name, '--agent', 'codex', '--yes')
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
+        self.assertEqual(contents(ROOT / 'skills' / name), contents(self.codex / name))
         self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))

@@ -60,6 +60,7 @@ See the [skills guide](skills/README.md) for the expected structure.
 ### Middle 80% · Implement and test
 
 - [Implement an approved plan](skills/structured-implementation/README.md)
+- [Scaffold an Android feature](skills/android-feature-scaffolder/SKILL.md)
 
 ## Contributing
 

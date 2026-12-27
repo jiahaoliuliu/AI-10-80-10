@@ -6,6 +6,10 @@ Use `structured-implementation` after approving a plan. Give an explicit start i
 
 > Implement approved DEMO-42 v2 in the current worktree. Start with the regression test. Keep notes unchanged.
 
+## Optional Android scaffolding
+
+Choose `android-feature-scaffolder` during interactive installation to create features, modules, screens or components. For unattended installation, name both skills explicitly. The specialist returns implementation evidence to the parent, which keeps responsibility for commits, pushes and the draft PR.
+
 ## How testing works
 
 The agent maps each acceptance criterion to an automated assertion and fills missing coverage before delivery. A UI test waiting for a device stays on the Step 5 run list. Only a remaining gap that needs human observation gets manual instructions. If every behavior is covered, the agent skips the manual plan entirely.
