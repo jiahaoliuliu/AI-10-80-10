@@ -1,0 +1,27 @@
+# Work on the task
+
+From the repository root, run `python3 install.py structured-implementation --agent codex` or substitute `--agent claude-code`. Installation only copies the skill files.
+
+Use `structured-implementation` after approving a plan. Give an explicit start instruction and identify the checkout. The plan can come from the conversation or an authorized document. Specialist skills are optional unless the project requires one.
+
+> Implement approved DEMO-42 v2 in the current worktree. Start with the regression test. Keep notes unchanged.
+
+## Optional Android scaffolding
+
+Choose `android-feature-scaffolder` during interactive installation to create features, modules, screens or components. For unattended installation, name both skills explicitly. The specialist returns implementation evidence to the parent, which keeps responsibility for commits, pushes and the draft PR.
+
+## How testing works
+
+The agent maps each acceptance criterion to an automated assertion and fills missing coverage before delivery. A UI test waiting for a device stays on the Step 5 run list. Only a remaining gap that needs human observation gets manual instructions. If every behavior is covered, the agent skips the manual plan entirely.
+
+On resume, name the approved version and any known blockers. The agent checks existing changes before repeating work. It pauses for approval if a new design is needed. Saving progress is optional and separate from saving the plan.
+
+By default each small change gets a focused check, a commit and an immediate push to the task branch. After the final review, the agent opens one draft PR or reuses the existing draft. Step 5 covers wider testing. The PR stays in draft.
+
+To narrow delivery, say “keep changes uncommitted”, “commit locally only” or “push without a PR”. Repository permission rules still apply.
+
+[Instructions](SKILL.md) · [Request](examples/input.md) · [Example handoff](examples/output.md) · [Behavioral scenarios](tests/scenarios.md)
+
+## Optional feature toggle support
+
+Choose [feature-toggle-implementer](../feature-toggle-implementer/README.md) independently of Android scaffolding. For unattended installation, run `python3 install.py structured-implementation feature-toggle-implementer --agent codex --yes`. Every new feature needs a Boolean gate even when the specialist is omitted. Check disabled behavior and rollback before handing off the work. The server handles experiment assignment.

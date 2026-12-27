@@ -1,0 +1,54 @@
+---
+title: Middle 80% · Step 4 — Work on the task
+---
+flowchart TD
+    A(Confirm approved plan and start request) --> B(structured-implementation)
+    B --> C(Check workspace and baseline)
+    C --> D(Select next task)
+    D --> A1{{Android scaffolding needed?}}
+    A1 -->|Yes, skill available| A2(android-feature-scaffolder)
+    A1 -->|Yes, skill unavailable| A3(Follow local Android patterns)
+    A1 -->|No| T1{{New feature?}}
+    A2 --> T1
+    A3 --> T1
+    T1 -->|Yes| T2{{Toggle skill available?}}
+    T2 -->|Yes| T3(feature-toggle-implementer)
+    T2 -->|No| T4(Use the project’s Boolean toggle pattern)
+    T3 --> T5(Guard all entry points and default to off)
+    T4 --> T5
+    T5 --> T6(Add automated tests for enabled, disabled and rollback behavior)
+    T1 -->|No| E(Implement and run automated tests)
+    T6 --> E
+    E --> F{{Plan revision needed?}}
+    F -->|Yes| G(Developer reviews revised plan)
+    G -->|Approved and authorized to resume| C
+    F -->|No| P(Commit and push verified change)
+    P --> H{{More tasks?}}
+    H -->|Yes| D
+    H -->|No| I(Review diff and close automation gaps)
+    I --> X{{Manual checks needed?}}
+    X -->|Yes| J(Write checks for remaining gaps)
+    X -->|No| R(Create or reuse draft PR)
+    J --> R
+    R --> K{{Save progress to notes?}}
+    K -->|Yes| L(Update existing task note)
+    K -->|No| M([Draft ready for testing])
+    L --> M
+    M --> N([Step 5 · Test the result])
+    subgraph Legend
+      W(Workflow action)
+      S(AI skill)
+      Q{{Decision}}
+      U(Human input)
+      V([Completed stage])
+    end
+    classDef action fill:#eef2ff,stroke:#818cf8,color:#312e81
+    classDef skill fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef decision fill:#fae8ff,stroke:#c026d3,color:#701a75
+    classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,C,D,A3,T4,T5,T6,E,I,J,L,P,R,W action
+    class B,A2,T3,S skill
+    class A1,T1,T2,F,H,K,Q,X decision
+    class G,U human
+    class M,N,V done

@@ -194,6 +194,72 @@
         "optional": []
       },
       "tools": []
+    },
+    {
+      "name": "structured-implementation",
+      "title": "Implement an approved plan",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "android-feature-scaffolder",
+          "feature-toggle-implementer"
+        ]
+      },
+      "tools": [
+        "git",
+        "gh"
+      ]
+    },
+    {
+      "name": "android-feature-scaffolder",
+      "title": "Scaffold an Android feature",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "feature-toggle-implementer",
+      "title": "Implement a Boolean feature toggle",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
     }
   ]
 }

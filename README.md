@@ -57,6 +57,12 @@ See the [skills guide](skills/README.md) for the expected structure.
 - [Start a Jira task](skills/start-jira-task/SKILL.md)
 - [Summarize recent changes](skills/loop-me-in/SKILL.md)
 
+### Middle 80% · Implement and test
+
+- [Implement an approved plan](skills/structured-implementation/README.md)
+- [Implement a feature toggle](skills/feature-toggle-implementer/SKILL.md)
+- [Scaffold an Android feature](skills/android-feature-scaffolder/SKILL.md)
+
 ## Contributing
 
 Add focused skills that help define, implement, or verify a concrete task. State prerequisites, expected inputs, workflow, and completion criteria. Keep credentials, private company instructions, and personal data out of contributions, and ensure you have permission to share any material you include.
