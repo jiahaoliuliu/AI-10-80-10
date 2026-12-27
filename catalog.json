@@ -194,6 +194,29 @@
         "optional": []
       },
       "tools": []
+    },
+    {
+      "name": "structured-implementation",
+      "title": "Implement an approved plan",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": [
+        "git",
+        "gh"
+      ]
     }
   ]
 }

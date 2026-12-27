@@ -9,9 +9,11 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
+FIRST_TEN = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
           'update-jira-ticket', 'start-jira-task', 'structured-planning',
           'rfc-review', 'grill-with-docs'}
+MIDDLE_EIGHTY = {'structured-implementation'}
+SKILLS = FIRST_TEN | MIDDLE_EIGHTY
 
 
 def contents(folder):
@@ -73,7 +75,7 @@ class InstallTests(unittest.TestCase):
         (self.home / '.claude').mkdir()
         self.cli('--stage', 'first-10', '--agent', 'all', '--yes')
         for d in [self.codex, self.claude]:
-            self.assertEqual({x.name for x in d.iterdir()}, SKILLS)
+            self.assertEqual({x.name for x in d.iterdir()}, FIRST_TEN)
 
     def test_dry_run_no_writes(self):
         before = list(self.root.rglob('*'))
@@ -236,3 +238,18 @@ class InstallTests(unittest.TestCase):
         for name in ['LICENSE', 'ADR-FORMAT.md', 'CONTEXT-FORMAT.md']:
             self.assertEqual((self.codex / 'grill-with-docs' / name).read_bytes(),
                              (ROOT / 'skills/grill-with-docs' / name).read_bytes())
+
+    def test_middle_stage_isolated(self):
+        for agent, directory in [('codex', self.codex), ('claude-code', self.claude)]:
+            self.cli('--stage', 'middle-80', '--agent', agent, '--yes')
+            self.assertEqual({p.name for p in directory.iterdir()}, MIDDLE_EIGHTY)
+            for name in MIDDLE_EIGHTY:
+                self.assertEqual(contents(directory / name), contents(ROOT / 'skills' / name))
+
+    def test_implementation_standalone(self):
+        name = 'structured-implementation'
+        self.assertIn('middle-80 · Step 4', self.cli('--list'))
+        self.assertIn(f'[{name}](skills/{name}/README.md)', self.cli('--markdown'))
+        self.cli(name, '--agent', 'codex', '--yes')
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
+        self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))

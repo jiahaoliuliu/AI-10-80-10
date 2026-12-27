@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 AGENTS = ('codex', 'claude-code')
 STAGES = ('first-10', 'middle-80', 'final-10')
 TOOLS = {
-    'git': ('Git', ('git',), 'History and worktrees need Git. Use a checkout with Git available.'),
-    'gh': ('GitHub CLI', ('gh',), 'For optional PR summaries use another GitHub integration or omit them.'),
+    'git': ('Git', ('git',), 'History, worktrees, commits and pushes need Git. Use a checkout with Git available.'),
+    'gh': ('GitHub CLI', ('gh',), 'Use another authorized integration for PRs. If unavailable, prepare draft text locally or skip optional summaries.'),
     'jira': ('Jira CLI', ('acli', 'jira'), 'Use Jira MCP, an authorized API or manual ticket details.'),
 }
 
