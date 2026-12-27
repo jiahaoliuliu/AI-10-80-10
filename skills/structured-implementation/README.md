@@ -21,3 +21,7 @@ By default each small change gets a focused check, a commit and an immediate pus
 To narrow delivery, say “keep changes uncommitted”, “commit locally only” or “push without a PR”. Repository permission rules still apply.
 
 [Instructions](SKILL.md) · [Request](examples/input.md) · [Example handoff](examples/output.md) · [Behavioral scenarios](tests/scenarios.md)
+
+## Optional feature toggle support
+
+Choose [feature-toggle-implementer](../feature-toggle-implementer/README.md) independently of Android scaffolding. For unattended installation, run `python3 install.py structured-implementation feature-toggle-implementer --agent codex --yes`. Every new feature needs a Boolean gate even when the specialist is omitted. Check disabled behavior and rollback before handing off the work. The server handles experiment assignment.

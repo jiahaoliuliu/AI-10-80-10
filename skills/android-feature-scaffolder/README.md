@@ -4,13 +4,13 @@ Use this skill when a task introduces a component, screen, Gradle module or comp
 
 ## Get started
 
-From the repository root, install just the specialist with `python3 install.py android-feature-scaffolder --agent codex`. For Claude Code, substitute `--agent claude-code`. To install both Step 4 skills unattended, run:
+From the repository root, install just the specialist with `python3 install.py android-feature-scaffolder --agent codex`. For Claude Code, substitute `--agent claude-code`. To install the parent and scaffolder unattended, run:
 
 ```sh
 python3 install.py structured-implementation android-feature-scaffolder --agent codex --yes
 ```
 
-When installing `structured-implementation` interactively, accept or decline the Android option. Installing the entire middle stage selects both directly.
+When installing `structured-implementation` interactively, accept or decline the Android option. Installing the entire middle stage includes all Step 4 specialists.
 
 ## Choose a scope
 

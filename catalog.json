@@ -212,7 +212,8 @@
       "dependencies": {
         "required": [],
         "optional": [
-          "android-feature-scaffolder"
+          "android-feature-scaffolder",
+          "feature-toggle-implementer"
         ]
       },
       "tools": [
@@ -223,6 +224,26 @@
     {
       "name": "android-feature-scaffolder",
       "title": "Scaffold an Android feature",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "feature-toggle-implementer",
+      "title": "Implement a Boolean feature toggle",
       "placements": [
         {
           "stage": "middle-80",
