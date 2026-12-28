@@ -33,6 +33,14 @@ When optional content is absent, remove its container, gaps, focus targets and h
 
 Provide localized labels, correct roles, state descriptions and a logical focus order. Hide decorative icons from accessibility services. Group related text without merging independent actions. Check text scaling, long translations and supported layout directions.
 
+### Localization
+
+Distinguish app-owned copy from already localized server labels, opaque IDs and user content. Preserve their contract. Do not translate restaurant names or parse formatted prices back into numbers. Localize action labels according to the current state and preserve the original currency code. Keep display formatting out of eligibility logic.
+
+Trace new or changed visible and spoken text to the project's editable source. Reuse a key only when its meaning and usage match. Use the existing localization mechanism instead of hardcoded UI copy. Never edit generated translations directly. If the source is inaccessible, report the exact copy, context and integration gap. No separate translation repository or specialist is required.
+
+Use complete messages with typed, reorderable placeholders and locale-specific plural rules. Format dates, numbers and currencies with project locale utilities, preserving underlying values and units. Run applicable resource checks for missing defaults, fallback and argument mismatches. Check long text, larger fonts and right-to-left layouts for overflow. Report any unverified checks.
+
 ## 5. Assign each action to one owner
 
 Map each supported trigger to one control, event and handler. Reuse existing navigation, effects and analytics paths. Validate backend actions against supported types and destinations. Disable or omit unsupported actions according to the contract. Keep network calls, persistence and eligibility decisions out of rendering code.

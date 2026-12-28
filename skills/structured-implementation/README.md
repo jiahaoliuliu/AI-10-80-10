@@ -10,6 +10,10 @@ Use `structured-implementation` after approving a plan. Give an explicit start i
 
 Choose `android-feature-scaffolder` during interactive installation to create features, modules, screens or components. For unattended installation, name both skills explicitly. The specialist returns implementation evidence to the parent, which keeps responsibility for commits, pushes and the draft PR.
 
+## Localization
+
+Each increment includes a check for visible and spoken copy, even when no specialist is installed. The agent follows the project’s own resource workflow, whether it uses local files, generated resources or a shared catalog. It checks meaning before reusing a key, preserves placeholders and plural rules, and reports missing resources or pending layout checks. Provide a resource owner or generation command if the project does not document it.
+
 ## How testing works
 
 The agent maps each acceptance criterion to an automated assertion and fills missing coverage before delivery. A UI test waiting for a device stays on the Step 5 run list. Only a remaining gap that needs human observation gets manual instructions. If every behavior is covered, the agent skips the manual plan entirely.

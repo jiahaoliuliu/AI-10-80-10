@@ -23,6 +23,10 @@ Provide an entry point and expected behavior. Include any API contract, persiste
 
 > Scaffold a favorite toggle for the restaurant row. Use the existing Views pattern, keep state in the host and disable interaction while saving. Leave networking and storage unchanged.
 
+## Localization
+
+For a new screen, identify the module that owns the strings. For a reusable control, follow the host’s existing label contract. The agent checks that visible and accessible text updates after a locale change, count labels use plurals and long translations fit. Generated outputs stay untouched.
+
 ## Review and resume
 
 Check the reference feature, affected variant, host build and acceptance evidence. A missing device leaves UI tests pending. For a retry, provide the same task and identify any edits since the last run. A complete repeat should leave the diff unchanged.

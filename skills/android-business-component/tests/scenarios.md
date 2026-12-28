@@ -21,3 +21,12 @@ Use a disposable host checkout. Inspect the changes and reported evidence for ea
 | Large text, RTL and dark theme | Check layout, labels, contrast and focus against the design. |
 | Shared renderer replaces custom attempt | Remove only obsolete task-owned code and retain behavior checks. |
 | Host build or emulator unavailable | Report missing prerequisites and pending checks. |
+
+## Localization review cases
+
+Use a disposable host project. Compare the diff and reported checks with these outcomes.
+
+- **Changing actions.** Save a restaurant, then remove it. Expect localized add and remove actions to follow the current saved state. A failed save keeps the original action.
+- **Price and identity.** Switch display locale for a EUR price. Expect locale-specific formatting with the same amount, currency, restaurant name, server-localized tag and event ID.
+- **Reordered arguments.** Supply a translated benefit message with the amount before the restaurant name. Expect typed arguments to bind correctly and a missing argument to fail validation.
+- **Sparse RTL card.** Use long translated labels, no tags and a mixed-direction restaurant name. Check wrapping and independent focus for the row and heart.

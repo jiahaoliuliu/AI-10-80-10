@@ -21,3 +21,12 @@ Use a disposable Android checkout with the indicated setup. Inspect the diff, ru
 | No shared shimmer library | Prefer local platform tools. Seek approval before adding dependencies. |
 | No emulator or device | Report pending checks and prerequisites. Never claim visual verification. |
 | Repeat the request | Avoid duplicate components, bindings or animations. Leave unrelated edits and Git operations alone. |
+
+## Localization review cases
+
+Use a disposable host project. Compare the diff and reported checks with these outcomes.
+
+- **Shared message.** Supply an existing equivalent loading key. Expect one localized container status, no duplicate key and no labels on placeholder rows.
+- **No announcement required.** Add decorative placeholders beside an existing progress indicator. Expect no new strings or second announcement.
+- **Motion and locale.** Start a new loading episode in a different locale with motion disabled. Expect the localized message once and no animation. Verify fallback if that translation is missing.
+- **Counts and layout.** Render three placeholder rows with a long RTL status. Never announce three results. Check that real controls remain visible and reachable.

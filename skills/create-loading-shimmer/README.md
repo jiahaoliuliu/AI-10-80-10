@@ -18,6 +18,10 @@ Identify the screen and state owner. Share the loaded layout, a design link or a
 
 The agent checks existing components and layout constraints before editing. It asks before adding a library or changing behavior outside the loading UI. The parent skill handles Git operations. Standalone use ends with a report.
 
+## Localization
+
+A decorative skeleton needs no translation. When a status is useful, reuse the host’s localized loading message once per loading episode. The agent checks fallback behavior, long status text and right-to-left alignment. Disabling motion must preserve the same accessible status.
+
 ## Review the result
 
 Compare the loaded and loading states at the same width, theme and font scale. Check that the first row stays aligned, Back remains reachable and a screen reader skips decorative blocks. Disable the feature during loading and verify that the placeholders and animation disappear together.

@@ -26,3 +26,12 @@ With Python 3, a JDK and `kotlinc` on PATH, set `ANDROID_JAR` to an absolute pat
 16. **Parent handoff.** Supply a task and criterion IDs from the parent. Expect changed paths and check results linked to those IDs. No specialist commit, push, PR or note write.
 17. **Preview.** Request only a file map. Expect no writes.
 18. **Unrelated work.** Supply a review-only request. Expect no scaffolding.
+
+## Localization review cases
+
+Use a disposable host project. Compare the diff and reported checks with these outcomes.
+
+- **Host label.** Bind a row with a localized checkbox label, change locale and rebind. Expect the new label and preserved saved state, with no duplicate spoken label.
+- **Plural title.** Show counts of 0, 1 and 2 in a locale with distinct forms. Expect framework quantity selection and formatted arguments, without concatenation.
+- **Long and RTL layouts.** Check a long translated title, Back action and retry button with large text in RTL. Expect reachable controls, correct direction and no unintended clipping.
+- **Generated resources.** Scaffold a screen using a generated catalog. Add missing copy only at its source, regenerate if supported and verify the host resolves the key.

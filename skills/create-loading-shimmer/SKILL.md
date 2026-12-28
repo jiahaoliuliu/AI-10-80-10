@@ -54,6 +54,14 @@ Honor the app’s motion preferences and platform animation settings. Render a s
 
 Exclude decorative shapes from accessibility traversal and touch handling. Keep real controls reachable and preserve focus. When a status announcement is useful, reuse a localized loading message once at the appropriate container. Avoid repeated announcements on animation frames, row binding or recomposition. Verify contrast in both themes.
 
+### Localization
+
+For a meaningful status, prefer an existing shared loading resource if its meaning matches. Use a specific message only when needed. Resolve it in the current locale and keep status identity stable across animation frames. Never add translatable copy to decorative shapes or announce a placeholder count as a real result count.
+
+Trace new or changed visible and spoken text to the project's editable source. Reuse a key only when its meaning and usage match. Use the existing localization mechanism instead of hardcoded UI copy. Never edit generated translations directly. If the source is inaccessible, report the exact copy, context and integration gap. No separate translation repository or specialist is required.
+
+Use complete messages with typed, reorderable placeholders and locale-specific plural rules. Format dates, numbers and currencies with project locale utilities, preserving underlying values and units. Run applicable resource checks for missing defaults, fallback and argument mismatches. Check long text, larger fonts and right-to-left layouts for overflow. Report any unverified checks.
+
 ## 7. Add previews and automated checks
 
 Use supported preview or fixture tools for light and dark themes, representative screen sizes, larger fonts, right-to-left layouts and static reduced motion. Keep sample data separate from production behavior.

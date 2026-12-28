@@ -54,6 +54,14 @@ Use authorized Figma context when available, or supplied screenshots, written re
 
 Reuse design-system components, theme tokens, localized resources and accessibility patterns. Model the relevant content, loading, empty, error and retry states. Follow the project's lifecycle, cancellation and state restoration patterns. Keep event handling with the appropriate owner. For a component, expose only the inputs and callbacks its consumers require.
 
+### Localization
+
+Follow the host's resource ownership for screen titles, navigation, empty states, errors and accessibility labels. Resolve text in the current locale at the UI boundary in Compose or Views. Keep a reusable control’s label supplied by its host where that is the existing contract. Avoid retaining resolved text across locale changes. Keep route names and test tags stable.
+
+Trace new or changed visible and spoken text to the project's editable source. Reuse a key only when its meaning and usage match. Use the existing localization mechanism instead of hardcoded UI copy. Never edit generated translations directly. If the source is inaccessible, report the exact copy, context and integration gap. No separate translation repository or specialist is required.
+
+Use complete messages with typed, reorderable placeholders and locale-specific plural rules. Format dates, numbers and currencies with project locale utilities, preserving underlying values and units. Run applicable resource checks for missing defaults, fallback and argument mismatches. Check long text, larger fonts and right-to-left layouts for overflow. Report any unverified checks.
+
 ## 6. Wire the host
 
 Apply the approved integration changes directly. For modules, register the Gradle include, namespace, plugins, source sets and consumer dependencies using existing build conventions. Check dependency direction and avoid cycles. Add manifest entries only when needed. Respect product variants.

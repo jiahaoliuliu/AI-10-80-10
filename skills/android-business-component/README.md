@@ -18,6 +18,10 @@ Identify the host, contract, design reference, state owner and actions. Explain 
 
 The agent checks existing components before adding code. It follows the host’s Compose, Views or hybrid conventions. A local typed model is sufficient when there is no remote contract. If a design integration is unavailable, supply a screenshot or identify a comparable screen.
 
+## Localization
+
+The card keeps restaurant names and server-localized labels intact. The host resolves app-owned text, including separate spoken actions for adding and removing a favorite. Format prices using the display locale and supplied currency. Check sparse layouts and long translations alongside normal data.
+
 ## Review the result
 
 Check the reuse decision, mapping evidence, accessibility and event ownership. Disable Favorites during an update and confirm restaurant details still work. Check which tests ran and which still need a device. Standalone use ends with a report. The parent handles Git and journal updates.
