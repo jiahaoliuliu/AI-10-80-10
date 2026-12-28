@@ -216,7 +216,8 @@
           "feature-toggle-implementer",
           "create-loading-shimmer",
           "android-business-component",
-          "mvi-viewmodel-refactorer"
+          "mvi-viewmodel-refactorer",
+          "fully-composable-screen-migrator"
         ]
       },
       "tools": [
@@ -307,6 +308,26 @@
     {
       "name": "mvi-viewmodel-refactorer",
       "title": "Refactor an Android ViewModel to MVI",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "fully-composable-screen-migrator",
+      "title": "Migrate an Android screen to Compose",
       "placements": [
         {
           "stage": "middle-80",

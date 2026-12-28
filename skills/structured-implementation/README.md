@@ -41,3 +41,7 @@ Choose [android-business-component](../android-business-component/README.md) for
 ## Optional MVI refactoring
 
 Choose [mvi-viewmodel-refactorer](../mvi-viewmodel-refactorer/README.md) for existing Android ViewModels. Give the agent a reference contract and the behaviors that must survive migration. To install just this pair, run `python3 install.py structured-implementation mvi-viewmodel-refactorer --agent codex --yes`.
+
+## Optional Compose migration
+
+Choose [fully-composable-screen-migrator](../fully-composable-screen-migrator/README.md) to replace an existing Android UI while preserving entry points, state and rollback. Identify which hosts must remain and how to verify the old and new paths. Install the pair with `python3 install.py structured-implementation fully-composable-screen-migrator --agent codex --yes`.
