@@ -217,7 +217,8 @@
           "create-loading-shimmer",
           "android-business-component",
           "mvi-viewmodel-refactorer",
-          "fully-composable-screen-migrator"
+          "fully-composable-screen-migrator",
+          "android-navigation-args-migrator"
         ]
       },
       "tools": [
@@ -328,6 +329,26 @@
     {
       "name": "fully-composable-screen-migrator",
       "title": "Migrate an Android screen to Compose",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "android-navigation-args-migrator",
+      "title": "Migrate Android navigation arguments",
       "placements": [
         {
           "stage": "middle-80",

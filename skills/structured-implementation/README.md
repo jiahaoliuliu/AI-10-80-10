@@ -45,3 +45,7 @@ Choose [mvi-viewmodel-refactorer](../mvi-viewmodel-refactorer/README.md) for exi
 ## Optional Compose migration
 
 Choose [fully-composable-screen-migrator](../fully-composable-screen-migrator/README.md) to replace an existing Android UI while preserving entry points, state and rollback. Identify which hosts must remain and how to verify the old and new paths. Install the pair with `python3 install.py structured-implementation fully-composable-screen-migrator --agent codex --yes`.
+
+## Optional navigation argument migration
+
+Choose [android-navigation-args-migrator](../android-navigation-args-migrator/README.md) when changing how destinations receive, validate or restore arguments. Identify callers that must remain compatible and specify what happens on invalid input. Install the pair with `python3 install.py structured-implementation android-navigation-args-migrator --agent codex --yes`.

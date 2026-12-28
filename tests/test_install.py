@@ -14,7 +14,7 @@ FIRST_TEN = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
           'rfc-review', 'grill-with-docs'}
 MIDDLE_EIGHTY = {'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
                  'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
-                 'fully-composable-screen-migrator'}
+                 'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY
 
 
@@ -260,7 +260,7 @@ class InstallTests(unittest.TestCase):
         parent = 'structured-implementation'
         options = ['android-feature-scaffolder', 'feature-toggle-implementer',
                    'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
-                   'fully-composable-screen-migrator']
+                   'fully-composable-screen-migrator', 'android-navigation-args-migrator']
         for index, selected in enumerate(options):
             agent, directory = [('codex', self.codex), ('claude-code', self.claude)][index % 2]
             choices = ['y' if name == selected else 'n' for name in options]
@@ -272,6 +272,13 @@ class InstallTests(unittest.TestCase):
             for name, choice in zip(options, choices):
                 self.assertIn(f'Include optional {name}', log)
                 self.assertEqual((directory / name).exists(), choice == 'y', name)
+
+    def test_standalone_navigation_args(self):
+        name = 'android-navigation-args-migrator'
+        self.cli(name, '--agent', 'codex', '--yes')
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
+        self.assertEqual(contents(ROOT / 'skills' / name), contents(self.codex / name))
+        self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))
 
     def test_standalone_screen_migration(self):
         name = 'fully-composable-screen-migrator'
