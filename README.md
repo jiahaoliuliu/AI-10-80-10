@@ -64,7 +64,12 @@ See the [skills guide](skills/README.md) for the expected structure.
 ### Middle 80% · Implement and test
 
 - [Implement an approved plan](skills/structured-implementation/README.md)
+- [Build an Android business component](skills/android-business-component/README.md)
+- [Create an Android loading shimmer](skills/create-loading-shimmer/README.md)
 - [Implement a feature toggle](skills/feature-toggle-implementer/SKILL.md)
+- [Migrate Android navigation arguments](skills/android-navigation-args-migrator/README.md)
+- [Migrate an Android screen to Compose](skills/fully-composable-screen-migrator/README.md)
+- [Refactor an Android ViewModel to MVI](skills/mvi-viewmodel-refactorer/README.md)
 - [Scaffold an Android feature](skills/android-feature-scaffolder/SKILL.md)
 
 ## Contributing

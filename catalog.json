@@ -213,7 +213,12 @@
         "required": [],
         "optional": [
           "android-feature-scaffolder",
-          "feature-toggle-implementer"
+          "feature-toggle-implementer",
+          "create-loading-shimmer",
+          "android-business-component",
+          "mvi-viewmodel-refactorer",
+          "fully-composable-screen-migrator",
+          "android-navigation-args-migrator"
         ]
       },
       "tools": [
@@ -244,6 +249,106 @@
     {
       "name": "feature-toggle-implementer",
       "title": "Implement a Boolean feature toggle",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "create-loading-shimmer",
+      "title": "Create an Android loading shimmer",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "android-business-component",
+      "title": "Build an Android business component",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "mvi-viewmodel-refactorer",
+      "title": "Refactor an Android ViewModel to MVI",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "fully-composable-screen-migrator",
+      "title": "Migrate an Android screen to Compose",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "android-navigation-args-migrator",
+      "title": "Migrate Android navigation arguments",
       "placements": [
         {
           "stage": "middle-80",

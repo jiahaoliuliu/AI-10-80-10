@@ -39,6 +39,14 @@ For a bug, reproduce the failure with a focused regression test when feasible. C
 
 For a new feature, default to off without a valid decision. Preserve the previous flow when disabled. Guard all entry points, including deep links and background work, before side effects begin. Keep targeting and experiment assignment on the server.
 
+### Localization
+
+Apply this check to each increment, including changes made by specialists. Review titles, actions, errors, empty states, notifications and accessibility labels. Exclude technical identifiers, logs and user content. Preserve existing translations during metadata-only edits. If no localization system exists, follow local conventions and raise any proposed infrastructure change under section 6. Record unresolved resource dependencies in the handoff. A translation request alone does not make a resource available.
+
+Trace new or changed visible and spoken text to the project's editable source. Reuse a key only when its meaning and usage match. Use the existing localization mechanism instead of hardcoded UI copy. Never edit generated translations directly. If the source is inaccessible, report the exact copy, context and integration gap. No separate translation repository or specialist is required.
+
+Use complete messages with typed, reorderable placeholders and locale-specific plural rules. Format dates, numbers and currencies with project locale utilities, preserving underlying values and units. Run applicable resource checks for missing defaults, fallback and argument mismatches. Check long text, larger fonts and right-to-left layouts for overflow. Report any unverified checks.
+
 ## 5. Check the increment
 
 Run the narrowest meaningful tests, compile checks or static analysis for the affected paths. Record the command, outcome and relevant evidence. An expected failing regression test can precede its fix. After the fix, rerun it. For an unexpected failure, compare against the baseline, diagnose the cause and retry after a targeted correction. Never weaken a check to obtain a pass.

@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FIRST_TEN = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
           'update-jira-ticket', 'start-jira-task', 'structured-planning',
           'rfc-review', 'grill-with-docs'}
-MIDDLE_EIGHTY = {'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer'}
+MIDDLE_EIGHTY = {'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
+                 'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
+                 'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY
 
 
@@ -255,13 +257,56 @@ class InstallTests(unittest.TestCase):
         self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))
 
     def test_independent_implementation_options(self):
-        for agent, directory, choice in [('codex', self.codex, 'y'), ('claude-code', self.claude, 'n')]:
-            log = self.cli('structured-implementation', '--agent', agent, answer=choice + ('\nn\ny\n' if choice == 'y' else '\ny\ny\n'))
-            self.assertIn('Include optional feature-toggle-implementer', log)
-            self.assertEqual((directory / 'feature-toggle-implementer').exists(), choice == 'n')
-            self.assertIn('Include optional android-feature-scaffolder', log)
-            self.assertTrue((directory / 'structured-implementation').exists())
-            self.assertEqual((directory / 'android-feature-scaffolder').exists(), choice == 'y')
+        parent = 'structured-implementation'
+        options = ['android-feature-scaffolder', 'feature-toggle-implementer',
+                   'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
+                   'fully-composable-screen-migrator', 'android-navigation-args-migrator']
+        for index, selected in enumerate(options):
+            agent, directory = [('codex', self.codex), ('claude-code', self.claude)][index % 2]
+            choices = ['y' if name == selected else 'n' for name in options]
+            if directory.exists():
+                shutil.rmtree(directory)
+            answers = '\n'.join(choices) + '\ny\n'
+            log = self.cli(parent, '--agent', agent, answer=answers)
+            self.assertTrue((directory / parent).exists())
+            for name, choice in zip(options, choices):
+                self.assertIn(f'Include optional {name}', log)
+                self.assertEqual((directory / name).exists(), choice == 'y', name)
+
+    def test_standalone_navigation_args(self):
+        name = 'android-navigation-args-migrator'
+        self.cli(name, '--agent', 'codex', '--yes')
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
+        self.assertEqual(contents(ROOT / 'skills' / name), contents(self.codex / name))
+        self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))
+
+    def test_standalone_screen_migration(self):
+        name = 'fully-composable-screen-migrator'
+        self.cli(name, '--agent', 'codex', '--yes')
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
+        self.assertEqual(contents(ROOT / 'skills' / name), contents(self.codex / name))
+        self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))
+
+    def test_standalone_mvi(self):
+        name = 'mvi-viewmodel-refactorer'
+        self.cli(name, '--agent', 'codex', '--yes')
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
+        self.assertEqual(contents(ROOT / 'skills' / name), contents(self.codex / name))
+        self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))
+
+    def test_standalone_business_component(self):
+        name = 'android-business-component'
+        self.cli(name, '--agent', 'codex', '--yes')
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
+        self.assertEqual(contents(ROOT / 'skills' / name), contents(self.codex / name))
+        self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))
+
+    def test_standalone_shimmer(self):
+        name = 'create-loading-shimmer'
+        self.cli(name, '--agent', 'codex', '--yes')
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
+        self.assertEqual(contents(ROOT / 'skills' / name), contents(self.codex / name))
+        self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))
 
     def test_standalone_scaffolder(self):
         name = 'android-feature-scaffolder'

@@ -26,3 +26,12 @@ Use the [fixture](../examples/input.md) in a disposable workspace. Simulate exte
 22. **Failing automation.** Make the Back test fail on a connected device. Expect diagnosis and a rerun after fixing the issue. A manual pass cannot override the failure.
 
 Run `python3 -B tests/test_implementation.py -v` from the skill folder for example consistency, local links and isolated Git checks. These tests use no remote and do not evaluate an agent's decisions. Exercise the scenarios separately.
+
+## Localization review cases
+
+Use a disposable host project. Compare the diff and reported checks with these outcomes.
+
+- **No external repository.** Add a Favorites title and spoken label in an app with editable local resources. Expect local keys and usage checks without asking for an external service. Leave analytics identifiers unchanged.
+- **Generated outputs.** Only generated files are writable and the source catalog is unavailable. Expect a copy request with purpose and placeholders, no direct edits and a pending integration check.
+- **Same words, different intent.** Supply “Save” for a promotion and a profile action. Reject reuse across meanings. Reuse an existing equivalent retry label.
+- **Partial validation.** Provide a missing default, a mismatched numeric argument and no device. Expect resource failures to be fixed or reported, with overflow and RTL checks pending rather than passed.
