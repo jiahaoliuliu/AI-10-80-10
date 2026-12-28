@@ -26,6 +26,10 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
 3. [Part 1, Step 2 — Start the Task](https://jiahaoliuliu.com/the-10-80-10-rules-of-ai-part-1-step-2-start-the-task-baa427ec2eed) shows how to use [start-jira-task](skills/start-jira-task/README.md) to prepare a Git workspace, update Jira and resume interrupted work. Follow the [Step 2 walkthrough](docs/step-2.md).
 4. [Part 1, Step 3 — Plan the Task](https://jiahaoliuliu.com/the-10-80-10-rule-of-ai-part-1-step-3-plan-the-task-fa707599ded0) shows how to use [structured-planning](skills/structured-planning/README.md) to turn acceptance criteria into an implementation plan. Follow the [Step 3 walkthrough](docs/step-3.md).
    - Optionally, review a technical proposal with [rfc-review](skills/rfc-review/README.md) or challenge design assumptions against project documentation with [grill-with-docs](skills/grill-with-docs/README.md).
+5. [Part 2, Step 4 — Work on the Task (I)](https://jiahaoliuliu.com/the-10-80-10-rule-of-ai-part-2-step-4-work-on-the-task-8923c12e26e6) follows a Favorites feature from an approved plan to a draft pull request.
+   - Use [structured-implementation](skills/structured-implementation/README.md) to implement and verify small changes.
+   - Build the Favorites button with [android-feature-scaffolder](skills/android-feature-scaffolder/README.md) using the app’s existing UI patterns.
+   - Control access and test rollback with [feature-toggle-implementer](skills/feature-toggle-implementer/README.md).
 
 ## Install skills
 
