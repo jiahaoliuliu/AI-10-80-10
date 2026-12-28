@@ -213,7 +213,8 @@
         "required": [],
         "optional": [
           "android-feature-scaffolder",
-          "feature-toggle-implementer"
+          "feature-toggle-implementer",
+          "create-loading-shimmer"
         ]
       },
       "tools": [
@@ -244,6 +245,26 @@
     {
       "name": "feature-toggle-implementer",
       "title": "Implement a Boolean feature toggle",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "create-loading-shimmer",
+      "title": "Create an Android loading shimmer",
       "placements": [
         {
           "stage": "middle-80",

@@ -25,3 +25,7 @@ To narrow delivery, say “keep changes uncommitted”, “commit locally only�
 ## Optional feature toggle support
 
 Choose [feature-toggle-implementer](../feature-toggle-implementer/README.md) independently of Android scaffolding. For unattended installation, run `python3 install.py structured-implementation feature-toggle-implementer --agent codex --yes`. Every new feature needs a Boolean gate even when the specialist is omitted. Check disabled behavior and rollback before handing off the work. The server handles experiment assignment.
+
+## Optional Android loading states
+
+Choose [create-loading-shimmer](../create-loading-shimmer/README.md) for loading placeholders in Compose, Views or hybrid screens. It works independently of the other Step 4 options. For unattended installation, run `python3 install.py structured-implementation create-loading-shimmer --agent codex --yes`.
