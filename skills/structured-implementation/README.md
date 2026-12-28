@@ -37,3 +37,7 @@ Choose [create-loading-shimmer](../create-loading-shimmer/README.md) for loading
 ## Optional Android business components
 
 Choose [android-business-component](../android-business-component/README.md) for a component that maps business data and coordinates actions, such as a restaurant card. Use the scaffolder for a simple control or a screen shell. To install just the parent and business component specialist, run `python3 install.py structured-implementation android-business-component --agent codex --yes`.
+
+## Optional MVI refactoring
+
+Choose [mvi-viewmodel-refactorer](../mvi-viewmodel-refactorer/README.md) for existing Android ViewModels. Give the agent a reference contract and the behaviors that must survive migration. To install just this pair, run `python3 install.py structured-implementation mvi-viewmodel-refactorer --agent codex --yes`.

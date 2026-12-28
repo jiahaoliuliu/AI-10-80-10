@@ -215,7 +215,8 @@
           "android-feature-scaffolder",
           "feature-toggle-implementer",
           "create-loading-shimmer",
-          "android-business-component"
+          "android-business-component",
+          "mvi-viewmodel-refactorer"
         ]
       },
       "tools": [
@@ -286,6 +287,26 @@
     {
       "name": "android-business-component",
       "title": "Build an Android business component",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 4
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "mvi-viewmodel-refactorer",
+      "title": "Refactor an Android ViewModel to MVI",
       "placements": [
         {
           "stage": "middle-80",

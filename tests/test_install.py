@@ -13,7 +13,7 @@ FIRST_TEN = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
           'update-jira-ticket', 'start-jira-task', 'structured-planning',
           'rfc-review', 'grill-with-docs'}
 MIDDLE_EIGHTY = {'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
-                 'create-loading-shimmer', 'android-business-component'}
+                 'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY
 
 
@@ -258,7 +258,7 @@ class InstallTests(unittest.TestCase):
     def test_independent_implementation_options(self):
         parent = 'structured-implementation'
         options = ['android-feature-scaffolder', 'feature-toggle-implementer',
-                   'create-loading-shimmer', 'android-business-component']
+                   'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer']
         for index, selected in enumerate(options):
             agent, directory = [('codex', self.codex), ('claude-code', self.claude)][index % 2]
             choices = ['y' if name == selected else 'n' for name in options]
@@ -270,6 +270,13 @@ class InstallTests(unittest.TestCase):
             for name, choice in zip(options, choices):
                 self.assertIn(f'Include optional {name}', log)
                 self.assertEqual((directory / name).exists(), choice == 'y', name)
+
+    def test_standalone_mvi(self):
+        name = 'mvi-viewmodel-refactorer'
+        self.cli(name, '--agent', 'codex', '--yes')
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
+        self.assertEqual(contents(ROOT / 'skills' / name), contents(self.codex / name))
+        self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))
 
     def test_standalone_business_component(self):
         name = 'android-business-component'
