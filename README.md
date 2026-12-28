@@ -64,6 +64,7 @@ See the [skills guide](skills/README.md) for the expected structure.
 ### Middle 80% · Implement and test
 
 - [Implement an approved plan](skills/structured-implementation/README.md)
+- [Build an Android business component](skills/android-business-component/README.md)
 - [Create an Android loading shimmer](skills/create-loading-shimmer/README.md)
 - [Implement a feature toggle](skills/feature-toggle-implementer/SKILL.md)
 - [Scaffold an Android feature](skills/android-feature-scaffolder/SKILL.md)

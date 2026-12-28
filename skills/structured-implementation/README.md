@@ -29,3 +29,7 @@ Choose [feature-toggle-implementer](../feature-toggle-implementer/README.md) ind
 ## Optional Android loading states
 
 Choose [create-loading-shimmer](../create-loading-shimmer/README.md) for loading placeholders in Compose, Views or hybrid screens. It works independently of the other Step 4 options. For unattended installation, run `python3 install.py structured-implementation create-loading-shimmer --agent codex --yes`.
+
+## Optional Android business components
+
+Choose [android-business-component](../android-business-component/README.md) for a component that maps business data and coordinates actions, such as a restaurant card. Use the scaffolder for a simple control or a screen shell. To install just the parent and business component specialist, run `python3 install.py structured-implementation android-business-component --agent codex --yes`.
