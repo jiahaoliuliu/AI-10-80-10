@@ -18,7 +18,7 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
 
 ## Articles
 
-1. [The 10–80–10 Rules of AI](https://jiahaoliuliu.com/the-10-80-10-rules-of-ai-e1b42851c9c9) introduces the three stages of AI-assisted development. Browse the [skills by stage](#ai-skills).
+1. [The 10–80–10 Rule of AI](https://jiahaoliuliu.com/the-10-80-10-rules-of-ai-e1b42851c9c9) introduces the three stages of AI-assisted development. Browse the [skills by stage](#ai-skills).
 2. [Part 1, Step 1 — Prepare the Task](https://jiahaoliuliu.com/the-10-80-10-rules-of-ai-part-1-step-1-prepare-the-task-bc169bbf71e3) shows how to turn a bug report into a Jira ticket. Follow the [worked example](docs/step-1.md) or explore the five skills.
    - Understand the codebase with [onboard-me](skills/onboard-me/README.md) and review recent changes with [loop-me-in](skills/loop-me-in/README.md).
    - Clarify requirements with [grill-me](skills/grill-me/README.md).
@@ -30,6 +30,12 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
    - Use [structured-implementation](skills/structured-implementation/README.md) to implement and verify small changes.
    - Build the Favorites button with [android-feature-scaffolder](skills/android-feature-scaffolder/README.md) using the app’s existing UI patterns.
    - Control access and test rollback with [feature-toggle-implementer](skills/feature-toggle-implementer/README.md).
+6. [Part 2, Step 4 — Work on the Task (II)](https://medium.com/@jiahaoliuliu/the-10-80-10-rule-of-ai-part-2-step-4-work-on-the-task-ii-9cce5885bf96) returns to Favorites to show how five optional Android skills help preserve existing behavior as the app evolves.
+   - Add loading placeholders with [create-loading-shimmer](skills/create-loading-shimmer/README.md) while keeping saved restaurants visible during refresh.
+   - Reuse the restaurant row in Search with [android-business-component](skills/android-business-component/README.md).
+   - Refactor the Favorites ViewModel with [mvi-viewmodel-refactorer](skills/mvi-viewmodel-refactorer/README.md) while preserving request ordering and navigation.
+   - Move the list to Jetpack Compose with [fully-composable-screen-migrator](skills/fully-composable-screen-migrator/README.md) and keep the XML layout available for rollback.
+   - Rename navigation arguments with [android-navigation-args-migrator](skills/android-navigation-args-migrator/README.md) while keeping older notification links working.
 
 ## Install skills
 
