@@ -84,4 +84,4 @@ Summarize scope, strategy, files, route selection, ownership, arguments, observa
 
 Use optional specialists when available and in scope. Use `feature-toggle-implementer` for gates, `android-feature-scaffolder` for approved new structure, `android-business-component` for reusable business UI and `create-loading-shimmer` for loading placeholders. Use `mvi-viewmodel-refactorer` only for an explicitly approved contract migration. Otherwise follow local patterns directly.
 
-Return control to the developer or `structured-implementation`. Leave commits, pushes, pull requests and journal updates to the caller. Do not create tickets or change production configuration.
+Return control to the developer or `structured-implementation`. Leave commits, pushes and journal updates to the caller. Do not create tickets or change production configuration.

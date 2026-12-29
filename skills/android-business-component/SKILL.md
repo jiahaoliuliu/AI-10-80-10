@@ -73,4 +73,4 @@ Record commands, results and missing prerequisites. A preview alone cannot verif
 
 Inspect the final diff against the starting workspace. If a shared component replaces a custom attempt, remove only this task’s obsolete models, mappings, renderers, registrations, factories and implementation-specific tests. Preserve existing edits and tests for required behavior. Recheck affected paths after cleanup. On retries, reuse working changes and avoid duplicate registrations.
 
-Report the reuse decision, contract evidence, design discrepancies, changed files, state and action coverage, toggle fallback, test results and outstanding decisions. Return to `structured-implementation` for commits, pushes, draft pull requests and journal updates. Standalone use ends with the report.
+Report the reuse decision, contract evidence, design discrepancies, changed files, state and action coverage, toggle fallback, test results and outstanding decisions. Return to `structured-implementation` for commits, pushes and journal updates. Standalone use ends with the report.

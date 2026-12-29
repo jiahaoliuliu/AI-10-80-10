@@ -63,4 +63,4 @@ Run relevant build, unit, integration and UI checks. Record actual results separ
 
 Return a concise PR-ready summary with the key, purpose, owner, related task, default, disabled behavior, protected entry points, registration status, rollback procedure and effective timing, verification evidence and removal condition. Mark unknown details explicitly. For a temporary gate, identify when the old path can be retired and who will remove the code and registry entry. For a retained recovery control, document why it remains useful and when to review it.
 
-Report any unresolved bypass or unsafe fallback as a blocker. Leave commits, pushes, draft PRs and journal updates to `structured-implementation`. Standalone use ends with the same report. Never infer rollout approval from a successful build or an approved implementation plan.
+Report any unresolved bypass or unsafe fallback as a blocker. Leave commits, pushes and journal updates to `structured-implementation`. Standalone use ends with the same report. Never infer rollout approval from a successful build or an approved implementation plan.

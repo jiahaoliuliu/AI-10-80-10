@@ -75,4 +75,4 @@ Fix migration regressions and rerun checks. Pause affected work for existing blo
 
 Report the scope, target conventions, old-to-new API map, affected consumers and modules, characterization tests, commands and observed results. Include measured counts where useful. List differences, blockers, pending checks, temporary adapters with removal conditions, dependency changes and the next safe increment. Identify how to revert a change together with its consumers.
 
-Return evidence to `structured-implementation` for commits, pushes, draft pull requests and journal updates. Standalone use ends with the report.
+Return evidence to `structured-implementation` for commits, pushes and journal updates. Standalone use ends with the report.

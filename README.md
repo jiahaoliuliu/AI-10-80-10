@@ -27,7 +27,7 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
 4. [Part 1, Step 3 — Plan the Task](https://jiahaoliuliu.com/the-10-80-10-rule-of-ai-part-1-step-3-plan-the-task-fa707599ded0) shows how to use [structured-planning](skills/structured-planning/README.md) to turn acceptance criteria into an implementation plan. Follow the [Step 3 walkthrough](docs/step-3.md).
    - Optionally, review a technical proposal with [rfc-review](skills/rfc-review/README.md) or challenge design assumptions against project documentation with [grill-with-docs](skills/grill-with-docs/README.md).
 5. [Part 2, Step 4 — Work on the Task (I)](https://jiahaoliuliu.com/the-10-80-10-rule-of-ai-part-2-step-4-work-on-the-task-8923c12e26e6) follows a Favorites feature from an approved plan to a draft pull request.
-   - Use [structured-implementation](skills/structured-implementation/README.md) to implement and verify small changes.
+   - Use [structured-implementation](skills/structured-implementation/README.md) to implement, check, commit and push small changes. The current workflow moves draft PR creation to Step 5 after local testing.
    - Build the Favorites button with [android-feature-scaffolder](skills/android-feature-scaffolder/README.md) using the app’s existing UI patterns.
    - Control access and test rollback with [feature-toggle-implementer](skills/feature-toggle-implementer/README.md).
 6. [Part 2, Step 4 — Work on the Task (II)](https://medium.com/@jiahaoliuliu/the-10-80-10-rule-of-ai-part-2-step-4-work-on-the-task-ii-9cce5885bf96) returns to Favorites to show how five optional Android skills help preserve existing behavior as the app evolves.

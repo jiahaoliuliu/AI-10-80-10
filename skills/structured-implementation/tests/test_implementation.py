@@ -11,17 +11,44 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ExampleTests(unittest.TestCase):
-    def test_coverage_and_manual_scope(self):
+    def test_coverage_and_pending_checks(self):
         request = (ROOT / 'examples/input.md').read_text(encoding='utf-8')
         report = (ROOT / 'examples/output.md').read_text(encoding='utf-8')
         base, variant = report.split('## Separate variant')
         criteria = set(re.findall(r'AC[0-9]+', request))
         self.assertEqual(criteria, {'AC1', 'AC2', 'AC3'})
         self.assertCountEqual(re.findall(r'^\| (AC[0-9]+) ', base, re.M), criteria)
-        self.assertNotIn('human observation', base)
-        self.assertIn('Resume T3 on the CI device', base)
-        self.assertIn('AC1 · Pending human observation', variant)
-        self.assertIn('Clear the test search', variant)
+        self.assertIn('integration test pending', base)
+        self.assertIn('run all unit tests locally', base)
+        self.assertIn('No PR was created', base)
+        self.assertNotIn('/pull/', report)
+        self.assertIn('continuity as unverified', variant)
+        self.assertNotIn('Clear the test search', variant)
+
+    def test_handoff_matches_commit_and_push(self):
+        report = (ROOT / 'examples/output.md').read_text()
+        revision = re.search(r'^- `([a-f0-9]{7,40})` — .+?\. Pushed and verified', report, re.M)
+        self.assertIsNotNone(revision)
+        self.assertIn('debug build at `' + revision[1] + '`', report)
+        self.assertIn('Local UI execution was skipped', report)
+
+    def test_step_boundary(self):
+        skill = (ROOT / 'SKILL.md').read_text()
+        self.assertIn('Only Step 5 may create or reuse a draft', skill)
+        self.assertIn('Do not create or update a PR', skill)
+        for action in ['create-pull-request', 'append-pr-images', 'manual-test-plan']:
+            self.assertNotIn(action, skill)
+
+    def test_test_timing_examples(self):
+        report = (ROOT / 'examples/output.md').read_text()
+        bug, variants = report.split('## Independent handoffs')
+        routine, migration = variants.split('**High-risk change.**')
+        self.assertIn('regression failed before the fix', bug)
+        self.assertIn('existing display test passed', routine)
+        self.assertIn('No new helper tests', routine)
+        self.assertIn('survived migration and restart', migration)
+        self.assertIn('passed before commit', migration)
+        self.assertIn('Step 5', migration)
 
     def test_resource_links(self):
         for file in ROOT.rglob('*.md'):

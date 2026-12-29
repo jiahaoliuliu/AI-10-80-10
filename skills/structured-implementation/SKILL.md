@@ -1,6 +1,6 @@
 ---
 name: structured-implementation
-description: "Execute or resume an approved implementation plan in small, verified changes. Use when the developer requests implementation after planning. Commit and push each verified increment, then open a draft PR at task completion. Exclude planning-only and review-only requests."
+description: "Execute or resume an approved implementation plan in small, verified changes. Use when the developer requests implementation after planning. Commit and push each verified increment, then hand off to Step 5 for automated testing. Exclude planning-only and review-only requests."
 ---
 
 # Work on the task
@@ -21,9 +21,9 @@ Use the project's documented commands to establish a focused baseline where prac
 
 ### Delivery defaults
 
-When authorized to implement with this workflow, commit and push each small verified change to the task branch and create one draft PR at completion. Do not present a delivery menu or ask again for actions already authorized. Honor narrower instructions such as “no commits”, “local commits only” or “no PR”, and any applicable repository approval requirements. If authorization is missing, ask once for the missing scope and continue permitted work.
+When authorized to implement with this workflow, commit and push each small verified change to the task branch. Stop at the testing handoff. Do not present a delivery menu or ask again for actions already authorized. Honor narrower instructions such as “no commits”, “local commits only” or “no PR”, and any applicable repository approval requirements. If authorization is missing, ask once for the missing scope and continue permitted work.
 
-Verify the intended repository, push remote, task branch, PR base and configured commit identity before delivery. Use the approved workspace and repository conventions. Never push directly to the base or a protected branch. Check the outgoing history for unrelated commits and the remote for divergence. If the destination is ambiguous or unsafe, pause delivery and explain why.
+Verify the intended repository, push remote, task branch, base branch and configured commit identity before delivery. Use the approved workspace and repository conventions. Never push directly to the base or a protected branch. Check the outgoing history for unrelated commits and the remote for divergence. If the destination is ambiguous or unsafe, pause delivery and explain why.
 
 ## 3. Choose the next task
 
@@ -35,7 +35,12 @@ Every new feature requires a server-resolved Boolean toggle. Use `feature-toggle
 
 ## 4. Implement one increment
 
-For a bug, reproduce the failure with a focused regression test when feasible. Confirm it fails for the expected reason. For new behavior, define observable examples before editing. Make the smallest coherent change, including automated tests and related wiring. Use the existing test framework and choose the narrowest level that can detect the failure. Use unit tests for logic, integration tests for component boundaries, automated UI tests for interactions and navigation, and screenshot tests for stable visual expectations. Combine levels only when they catch distinct risks. Preserve public contracts, project patterns and existing edits. Avoid unrelated cleanup.
+For routine changes, describe the observable outcome and implement the smallest coherent change. Keep checks lightweight while interfaces evolve. Avoid writing tests around temporary classes or intermediate APIs. Preserve existing behavior checks, public contracts and unrelated edits. Defer comprehensive coverage and full suites to Step 5. Follow explicit developer instructions and mandatory project checks throughout.
+
+Write focused tests early in two cases.
+
+- **Bug fixes.** When feasible, reproduce the bug with a regression test before editing. Confirm the expected failure, fix it and rerun the same test. If reproduction is unavailable, document why and what alternative evidence supports the fix.
+- **High-risk changes.** Identify what must remain true before dependent work proceeds, such as preserving saved data during migration or blocking access when a gate is off. Reuse an existing assertion or add the smallest test that checks that behavior. Run it before committing. If the risk cannot be checked, block the affected increment.
 
 For a new feature, default to off without a valid decision. Preserve the previous flow when disabled. Guard all entry points, including deep links and background work, before side effects begin. Keep targeting and experiment assignment on the server.
 
@@ -49,9 +54,9 @@ Use complete messages with typed, reorderable placeholders and locale-specific p
 
 ## 5. Check the increment
 
-Run the narrowest meaningful tests, compile checks or static analysis for the affected paths. Record the command, outcome and relevant evidence. An expected failing regression test can precede its fix. After the fix, rerun it. For an unexpected failure, compare against the baseline, diagnose the cause and retry after a targeted correction. Never weaken a check to obtain a pass.
+Compile affected code where applicable and use targeted static checks or relevant existing tests. Rerun checks when the behavior they protect changes. Record the command, outcome and relevant evidence. An expected failing regression test can precede its fix. After the fix, rerun it. For an unexpected failure, compare against the baseline, diagnose the cause and retry after a targeted correction. Never weaken a check to obtain a pass.
 
-For each affected feature gate, automate and run checks with a controllable provider. Verify that true enables the feature, false blocks direct and background access, and an unavailable value without a valid cache uses the safe default. Switch from true to false and verify rollback at the next supported refresh without data loss. Treat any bypass or failed rollback as a blocker.
+Treat changes to feature enforcement as high risk. Reuse or add focused checks with a controllable provider. Verify that true enables the feature, false blocks direct and background access, and an unavailable value without a valid cache uses the safe default. Switch from true to false and verify rollback at the next supported refresh without data loss. Treat any bypass or failed rollback as a blocker.
 
 Track each task as pending, in progress, implemented but unverified, verified or blocked. Keep unverified dependencies visible. Continue independent work where safe. If a failure persists without new evidence, stop retrying and report the blocker.
 
@@ -65,48 +70,30 @@ Before selecting the next task, inspect the diff and stage only the intended pat
 
 Commit one coherent change with a descriptive message following local conventions. Keep a failing regression test with its fix so the pushed increment passes focused checks. Do not create empty commits for read-only steps. Never bypass hooks. Verify the commit contents, push that commit to the verified task branch and check the remote tip. Record the task ID, commit hash and push result. Repeat this cycle for later fixes discovered during review.
 
-On retry, inspect local and remote history before acting. Reuse an existing commit, retry only missing pushes and stop delivery on divergence. Never force-push. If a check fails or a push is blocked, preserve work and report what remains local. Do not open the draft until all required increments are verified and pushed.
+On retry, inspect local and remote history before acting. Reuse an existing commit, retry only missing pushes and stop delivery on divergence. Never force-push. If a check fails or a push is blocked, preserve work and report what remains local. Do not treat an unconfirmed push as delivered.
 
-## 8. Review the diff and close automation gaps
+## 8. Reconcile the implementation with the plan
 
-Compare changes, including new files, with the baseline. Check scope, ownership, conventions and recovery risks. For each acceptance criterion and significant regression risk, identify the specific automated assertion that would catch a violation. Separate test coverage from execution status. A passing build or a coverage percentage alone cannot establish behavior.
+Inspect the complete base-to-head diff, including earlier pushes, and any remaining local edits. Check ownership, scope, recovery risks and each planned behavior. If implementation is missing, return to section 3. If a required increment check failed, follow section 5. Never defer a known implementation defect to testing.
 
-When an assertion is missing, add or extend an automated test wherever feasible within scope. Reuse fixtures and prefer deterministic checks. Run focused tests, deliver verified test changes through section 7 and reassess coverage. If automation requires a material scope change, follow section 6. Do not silently drop required automation.
+For each criterion, distinguish the change from the evidence. Record focused checks with their revision, environment and result. Flag stale results, missing assertions, untested paths and prerequisites such as a device or test account. Passing compilation alone does not establish behavior. Verify the remote tip when pushing was authorized.
 
-If an automated test exists but lacks a device, credentials or a CI environment, record the test, prerequisite and next run in Step 5 as pending. Do not duplicate it manually just because it has not run. Investigate failures under section 5. A manual pass cannot replace a failed required check.
+## 9. Optionally record progress
 
-## 9. Generate manual checks only for remaining gaps
+Honor an explicit instruction first, then an established progress preference. Saving the plan does not authorize progress updates. Without a preference, ask once whether to update the existing task entry, use another existing note or skip. Provide the handoff even if there is no answer.
 
-Skip manual-test-plan and omit the manual test section entirely when automation covers the intended behavior. Otherwise identify exactly what remains unobservable, such as perceived animation smoothness or real assistive technology usability. Explain why reliable automation is impractical and how human observation resolves the gap.
+Resolve the exact issue and entry before writing. Preserve the plan, user notes and status. Append only new progress by plan version and task ID, commit summaries, checks, blockers and next action. Omit secrets. Verify by reading back before retrying uncertain writes. If unavailable, provide copyable text. Do not create a page or close the issue.
 
-Use manual-test-plan when available only for those gaps. Provide the affected criterion or risk, setup, minimum actions, expected observation and cleanup. Avoid repeating automated assertions. Mark each case pending until observed. If neither automation nor a human can verify the behavior, report the blocker instead of inventing a test. Leave comprehensive execution to Step 5.
+## 10. Hand off to Step 5 and stop
 
-## 10. Review the implementation summary
-
-Reconcile the approved tasks with the full base-to-head diff, including commits already pushed. Check that the remote head matches the intended final revision. List acceptance evidence, outstanding Step 5 checks and any known risks. Pending device or wider CI checks may be documented in the draft. Missing implementation or failing required increment checks block draft creation. No additional confirmation is needed for routine authorized delivery.
-
-## 11. Create one draft pull request
-
-At task completion, find an existing PR for this repository, head and base before creating anything. Reuse a matching draft. Preserve human edits when refreshing its task summary. If a PR is already ready for review, closed, merged or ambiguous, report its state and do not duplicate or change its status automatically.
-
-Use create-pull-request-description and create-pull-request when available, otherwise use the authorized hosting integration. Skip any commit or push already completed. Include the issue reference, motivation, changes, criterion coverage, automated results, pending checks, risks and rollback. Include manual steps only for gaps identified in section 9. Create the PR as a draft only. Verify its URL, draft status, base and head revision. After a timeout, look up the PR before retrying. If drafts are unavailable, return the prepared description and blocker instead of opening a ready PR.
-
-## 12. Optional UI evidence
-
-For visual changes, attach relevant, approved, sanitized screenshots or recordings when available. Use append-pr-images if available. Avoid duplicates. Report missing evidence for Step 5.
-
-## 13. Optionally record progress
-
-Honor the current instruction over an established implementation-progress preference. Saving the Step 3 plan does not authorize progress updates. Without a preference, ask once at handoff whether to update the existing task entry, use another existing note or skip. Provide the handoff even if there is no answer. Never access a note for writing until authorized.
-
-Resolve the exact issue and entry, including the original date. Ask if ambiguous. Preserve the approved plan, user notes and status. Record only the progress delta by plan version and task ID, checks, commit hashes, verified PR link, blockers and next action. Skip duplicates, verify by reading back and reconcile uncertain writes before retrying. If unavailable, provide copyable text. Do not create a page, mark the issue done or include secrets.
-
-## 14. Hand off and stop
-
-Report the plan version and workspace, completed and remaining tasks, changed paths, deviations, rollback precautions and next action. Include a compact evidence map:
+Report the workspace, base, branch, revision, approved plan version, completed tasks, changed paths, deviations and rollback precautions. Include each commit hash, descriptive message and push status. Identify any local-only work. Use a compact evidence map.
 
 ```text
-Criterion | Task | Change | Check and observed result | Remaining validation
+Criterion | Task and change | Focused check and observed result | Step 5 coverage gap or next check
 ```
 
-If work is incomplete, report partial progress and the precise resume point. Distinguish implemented changes awaiting validation from verified outcomes. Never claim readiness with unresolved blocking failures. Include commit hashes, push status, draft URL or delivery blocker and pending Step 5 tests. Leave the PR in draft. Do not request formal review, merge, delete branches, modify tickets or deploy.
+If implementation or required increment checks are incomplete, report the blocker and exact resume point. Otherwise mark the implementation ready for testing, preserving delivery restrictions and outstanding pushes. Never claim full validation from focused checks.
+
+Step 5 owns missing automated tests, the full local unit suite, optional local execution of new UI tests and manual instructions for residual gaps. Only Step 5 may create or reuse a draft after all unit tests and any selected local UI tests pass and the intended revision is pushed. CI/CD validates the draft.
+
+Stop here. Do not create or update a PR, attach evidence, request review, monitor CI, merge, modify tickets or deploy.
