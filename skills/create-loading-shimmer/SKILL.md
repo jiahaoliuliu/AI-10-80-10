@@ -83,4 +83,4 @@ Use fixtures or existing debug controls to reproduce states. Keep forced states,
 
 Report the scope, reference layout, feature gate and fallback, changed files, state coverage, commands and observed results. Include available evidence, limitations and any decisions still needed. On retry, inspect existing edits and complete only missing work.
 
-Return control to `structured-implementation` for commits, pushes, draft pull requests and journal updates. Standalone use ends with the report.
+Return control to `structured-implementation` for commits, pushes and journal updates. Standalone use ends with the report.

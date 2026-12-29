@@ -88,4 +88,4 @@ List inspected, migrated and pending screens, changed contracts and classificati
 
 Use optional specialists only within approved scope. Choose `fully-composable-screen-migrator` for UI replacement, `mvi-viewmodel-refactorer` for ViewModel contract changes, `android-feature-scaffolder` for new destination structure and `feature-toggle-implementer` for rollout gates. Follow local patterns when unavailable.
 
-Return the report to the developer or `structured-implementation`. Leave commits, pushes, pull requests and journal updates to the caller.
+Return the report to the developer or `structured-implementation`. Leave commits, pushes and journal updates to the caller.

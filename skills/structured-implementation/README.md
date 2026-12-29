@@ -8,21 +8,30 @@ Use `structured-implementation` after approving a plan. Give an explicit start i
 
 ## Optional Android scaffolding
 
-Choose `android-feature-scaffolder` during interactive installation to create features, modules, screens or components. For unattended installation, name both skills explicitly. The specialist returns implementation evidence to the parent, which keeps responsibility for commits, pushes and the draft PR.
+Choose `android-feature-scaffolder` during interactive installation to create features, modules, screens or components. For unattended installation, name both skills explicitly. The specialist returns implementation evidence to the parent, which keeps responsibility for incremental commits and pushes.
 
 ## Localization
 
 Each increment includes a check for visible and spoken copy, even when no specialist is installed. The agent follows the project’s own resource workflow, whether it uses local files, generated resources or a shared catalog. It checks meaning before reusing a key, preserves placeholders and plural rules, and reports missing resources or pending layout checks. Provide a resource owner or generation command if the project does not document it.
 
-## How testing works
+## What happens in Step 4
 
-The agent maps each acceptance criterion to an automated assertion and fills missing coverage before delivery. A UI test waiting for a device stays on the Step 5 run list. Only a remaining gap that needs human observation gets manual instructions. If every behavior is covered, the agent skips the manual plan entirely.
+Each small change gets a focused check, a descriptive commit and an immediate push to the task branch by default. Intermediate classes and interfaces often change several times. Testing every version adds work without improving confidence in the final behavior. For routine changes, compile the affected code, run lightweight checks and reuse relevant tests. Save comprehensive test creation for Step 5, once the implementation settles.
 
-On resume, name the approved version and any known blockers. The agent checks existing changes before repeating work. It pauses for approval if a new design is needed. Saving progress is optional and separate from saving the plan.
+Two exceptions justify writing tests early.
 
-By default each small change gets a focused check, a commit and an immediate push to the task branch. After the final review, the agent opens one draft PR or reuses the existing draft. Step 5 covers wider testing. The PR stays in draft.
+- **Bug fixes.** Reproduce the failure when feasible and show that the same regression test passes after the fix.
+- **High-risk changes.** Protect a specific guarantee before building on it. For example, verify that a migration preserves saved filters.
 
-To narrow delivery, say “keep changes uncommitted”, “commit locally only” or “push without a PR”. Repository permission rules still apply.
+Always honor required project checks and explicit testing instructions. A failed required check blocks that increment. To restrict delivery, say “keep changes uncommitted” or “commit locally only”. Repository permissions still apply.
+
+On resume, identify the approved version and blockers. The agent checks existing work before repeating it and pauses for approval if the design changes. Progress notes are optional and separate from the plan.
+
+## Handoff to Step 5
+
+The report connects each criterion to its implementation, focused evidence and outstanding tests. It includes commit messages, hashes and push status. Step 4 leaves existing PRs untouched and stops before creating a draft.
+
+Step 5 fills automated coverage gaps and runs all unit tests locally. Running new UI tests locally is optional. All unit tests and any selected local UI tests must pass before opening a draft against the pushed revision. CI/CD then validates the draft. Step 5 reserves manual checks for remaining gaps.
 
 [Instructions](SKILL.md) · [Request](examples/input.md) · [Example handoff](examples/output.md) · [Behavioral scenarios](tests/scenarios.md)
 
