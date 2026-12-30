@@ -36,6 +36,11 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
    - Refactor the Favorites ViewModel with [mvi-viewmodel-refactorer](skills/mvi-viewmodel-refactorer/README.md) while preserving request ordering and navigation.
    - Move the list to Jetpack Compose with [fully-composable-screen-migrator](skills/fully-composable-screen-migrator/README.md) and keep the XML layout available for rollback.
    - Rename navigation arguments with [android-navigation-args-migrator](skills/android-navigation-args-migrator/README.md) while keeping older notification links working.
+7. [Part 2, Step 5 — Test the Implementation (I)](https://jiahaoliuliu.com/the-10-80-10-rule-of-ai-part-2-step-5-test-the-implementation-i-79d446dd3300) uses two taps on the Favorites button to explore how five platform-independent skills detect duplicate requests and verify what users see.
+   - Map acceptance criteria to existing tests and report remaining gaps with [structured-testing](skills/structured-testing/README.md).
+   - Check how the app handles a second tap with [unit-test-generator](skills/unit-test-generator/README.md) and count requests reaching the server with [integration-test-generator](skills/integration-test-generator/README.md).
+   - Verify that users can retry a failed save with [ui-test-generator](skills/ui-test-generator/README.md).
+   - Use [manual-test-plan](skills/manual-test-plan/README.md) for questions that need human judgment, such as whether users understand that a save is in progress.
 
 ## Install skills
 
