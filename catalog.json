@@ -385,7 +385,8 @@
         "optional": [
           "unit-test-generator",
           "integration-test-generator",
-          "ui-test-generator"
+          "ui-test-generator",
+          "manual-test-plan"
         ]
       },
       "tools": [
@@ -480,6 +481,26 @@
     {
       "name": "android-ui-test-generator",
       "title": "Generate Android UI tests",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 5
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "manual-test-plan",
+      "title": "Plan remaining manual validation",
       "placements": [
         {
           "stage": "middle-80",

@@ -30,7 +30,7 @@ The project supplies the build tools, fixtures and test environment. Git support
 3. Build where applicable and run the complete local unit suite and mandatory project checks against the final revision. Rerun after corrections.
 4. For new UI tests, choose **Always**, **Never** or **Ask**. By default the agent asks once when a choice is needed. A selected run must pass. If deferred, confirm the CI job includes the tests. Mandatory project checks take precedence.
 
-A pre-existing failure, skipped required test or unexpected empty suite cannot satisfy a required check. The default recovery limit is three unsuccessful attempts per failure. The agent stops earlier if a change requires a decision. A manual check is appropriate only for a remaining gap automation cannot reliably cover.
+A pre-existing failure, skipped required test or unexpected empty suite cannot satisfy a required check. The default recovery limit is three unsuccessful attempts per failure. The agent stops earlier if a change requires a decision. After reviewing automation, optionally use `manual-test-plan` to isolate the remaining human judgments. Include its name before `--agent` to install it. An empty checklist can coexist with unresolved automated checks.
 
 ## Report and delivery
 

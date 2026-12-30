@@ -59,7 +59,7 @@ Provide a report even when blocked. Include the tested revision, environment, co
 Criterion | Expected behavior | Test or evidence | Observed result | Remaining validation
 ```
 
-Generate manual instructions only for residual gaps that automation cannot reliably cover. Include prerequisites, steps, expected result and cleanup. Pending CI tests are still automated. Never substitute manual evidence for a failed mandatory check.
+Assess manual validation last. Use manual-test-plan when available, passing the criteria, revision, automated evidence and unresolved risks. Route feasible automation back to the appropriate test layer without repeating unchanged requests. If the planner is unavailable, apply the same assessment directly. An empty manual checklist does not establish readiness. Generate manual instructions only for residual gaps that automation cannot reliably cover. Include prerequisites, steps, expected result and cleanup. Pending CI tests are still automated. Never substitute manual evidence for a failed mandatory check.
 
 ## 7. Create or reuse one draft
 

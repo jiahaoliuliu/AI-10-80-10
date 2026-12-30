@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIRST_TEN = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
           'update-jira-ticket', 'start-jira-task', 'structured-planning',
           'rfc-review', 'grill-with-docs'}
-MIDDLE_EIGHTY = {'android-ui-test-generator', 'android-unit-test-generator', 'ui-test-generator', 'integration-test-generator', 'unit-test-generator', 'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
+MIDDLE_EIGHTY = {'manual-test-plan', 'android-ui-test-generator', 'android-unit-test-generator', 'ui-test-generator', 'integration-test-generator', 'unit-test-generator', 'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
                  'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
                  'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY
@@ -269,12 +269,36 @@ class InstallTests(unittest.TestCase):
             self.assertEqual(contents(ROOT / 'skills' / name), contents(directory / name))
             self.assertIn('identical', self.cli(name, '--agent', agent, '--dry-run'))
 
+    def test_manual_plan_offered_last(self):
+        # Arrange
+        parent, child = 'structured-testing', 'manual-test-plan'
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\nn\ny\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='n\nn\nn\nn\ny\n')
+        # Assert
+        for generator in ('unit', 'integration', 'ui'):
+            self.assertLess(log.index(f'Include optional {generator}-test-generator'),
+                            log.index(f'Include optional {child} for {parent}'))
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {parent})
+
+    def test_standalone_manual_plan(self):
+        # Arrange
+        name = 'manual-test-plan'
+        # Act
+        for agent in ('codex', 'claude-code'):
+            self.cli(name, '--agent', agent, '--yes')
+        # Assert
+        for directory in (self.codex, self.claude):
+            self.assertEqual({p.name for p in directory.iterdir()}, {name})
+            self.assertEqual(contents(ROOT / 'skills' / name), contents(directory / name))
+
     def test_optional_unit_generator(self):
         # Arrange
         parent, child = 'structured-testing', 'unit-test-generator'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='y\nn\nn\nn\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='n\nn\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='y\nn\nn\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='n\nn\nn\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child}', log)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
@@ -284,8 +308,8 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, child = 'structured-testing', 'integration-test-generator'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='n\ny\nn\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='y\nn\ny\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='n\ny\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='y\nn\ny\nn\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child}', log)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
@@ -295,8 +319,8 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, child = 'structured-testing', 'ui-test-generator'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\nn\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='y\nn\ny\ny\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='y\nn\ny\ny\nn\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child}', log)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
@@ -306,7 +330,7 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, ui, android = 'structured-testing', 'ui-test-generator', 'android-ui-test-generator'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\ny\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\ny\nn\ny\n')
         self.cli(ui, '--agent', 'claude-code', answer='y\ny\n')
         # Assert
         self.assertIn(f'Include optional {android} for {ui}', log)
@@ -328,7 +352,7 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, unit, android = 'structured-testing', 'unit-test-generator', 'android-unit-test-generator'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='y\ny\nn\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='y\ny\nn\nn\nn\ny\n')
         self.cli(unit, '--agent', 'claude-code', answer='y\ny\n')
         # Assert
         self.assertIn(f'Include optional {android} for {unit}', log)
