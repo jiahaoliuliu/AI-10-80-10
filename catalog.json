@@ -384,7 +384,8 @@
         "required": [],
         "optional": [
           "unit-test-generator",
-          "integration-test-generator"
+          "integration-test-generator",
+          "ui-test-generator"
         ]
       },
       "tools": [
@@ -415,6 +416,26 @@
     {
       "name": "integration-test-generator",
       "title": "Generate focused integration tests",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 5
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "ui-test-generator",
+      "title": "Generate automated UI tests",
       "placements": [
         {
           "stage": "middle-80",
