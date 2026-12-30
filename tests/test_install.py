@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIRST_TEN = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
           'update-jira-ticket', 'start-jira-task', 'structured-planning',
           'rfc-review', 'grill-with-docs'}
-MIDDLE_EIGHTY = {'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
+MIDDLE_EIGHTY = {'manual-test-plan', 'android-ui-test-generator', 'android-unit-test-generator', 'ui-test-generator', 'integration-test-generator', 'unit-test-generator', 'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
                  'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
                  'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY
@@ -255,6 +255,153 @@ class InstallTests(unittest.TestCase):
         self.cli(name, '--agent', 'codex', '--yes')
         self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
         self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))
+
+    def test_testing_standalone(self):
+        name = 'structured-testing'
+        listing = self.cli('--list')
+        self.assertIn('middle-80 · Step 5', listing)
+        self.assertIn(f'[{name}](skills/{name}/README.md)', self.cli('--markdown'))
+        for agent, directory in [('codex', self.codex), ('claude-code', self.claude)]:
+            self.cli(name, '--agent', agent, '--dry-run')
+            self.assertFalse((directory / name).exists())
+            self.cli(name, '--agent', agent, '--yes')
+            self.assertEqual({p.name for p in directory.iterdir()}, {name})
+            self.assertEqual(contents(ROOT / 'skills' / name), contents(directory / name))
+            self.assertIn('identical', self.cli(name, '--agent', agent, '--dry-run'))
+
+    def test_manual_plan_offered_last(self):
+        # Arrange
+        parent, child = 'structured-testing', 'manual-test-plan'
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\nn\ny\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='n\nn\nn\nn\ny\n')
+        # Assert
+        for generator in ('unit', 'integration', 'ui'):
+            self.assertLess(log.index(f'Include optional {generator}-test-generator'),
+                            log.index(f'Include optional {child} for {parent}'))
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {parent})
+
+    def test_standalone_manual_plan(self):
+        # Arrange
+        name = 'manual-test-plan'
+        # Act
+        for agent in ('codex', 'claude-code'):
+            self.cli(name, '--agent', agent, '--yes')
+        # Assert
+        for directory in (self.codex, self.claude):
+            self.assertEqual({p.name for p in directory.iterdir()}, {name})
+            self.assertEqual(contents(ROOT / 'skills' / name), contents(directory / name))
+
+    def test_optional_unit_generator(self):
+        # Arrange
+        parent, child = 'structured-testing', 'unit-test-generator'
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer='y\nn\nn\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='n\nn\nn\nn\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {child}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {parent})
+
+    def test_optional_integration_generator(self):
+        # Arrange
+        parent, child = 'structured-testing', 'integration-test-generator'
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer='n\ny\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='y\nn\ny\nn\nn\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {child}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {parent, child, 'unit-test-generator'})
+
+    def test_optional_ui_generator(self):
+        # Arrange
+        parent, child = 'structured-testing', 'ui-test-generator'
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='y\nn\ny\ny\nn\nn\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {child}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {parent, child, 'unit-test-generator', 'integration-test-generator'})
+
+    def test_nested_android_ui_generator(self):
+        # Arrange
+        parent, ui, android = 'structured-testing', 'ui-test-generator', 'android-ui-test-generator'
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\ny\nn\ny\n')
+        self.cli(ui, '--agent', 'claude-code', answer='y\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {android} for {ui}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, ui, android})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {ui, android})
+
+    def test_standalone_android_ui_generator(self):
+        # Arrange
+        name = 'android-ui-test-generator'
+        # Act
+        for agent in ('codex', 'claude-code'):
+            self.cli(name, '--agent', agent, '--yes')
+        # Assert
+        for directory in (self.codex, self.claude):
+            self.assertEqual({p.name for p in directory.iterdir()}, {name})
+            self.assertEqual(contents(ROOT / 'skills' / name), contents(directory / name))
+
+    def test_nested_android_unit_generator(self):
+        # Arrange
+        parent, unit, android = 'structured-testing', 'unit-test-generator', 'android-unit-test-generator'
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer='y\ny\nn\nn\nn\ny\n')
+        self.cli(unit, '--agent', 'claude-code', answer='y\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {android} for {unit}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, unit, android})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {unit, android})
+
+    def test_standalone_android_unit_generator(self):
+        # Arrange
+        name = 'android-unit-test-generator'
+        # Act
+        for agent in ('codex', 'claude-code'):
+            self.cli(name, '--agent', agent, '--yes')
+        # Assert
+        for directory in (self.codex, self.claude):
+            self.assertEqual({p.name for p in directory.iterdir()}, {name})
+            self.assertEqual(contents(ROOT / 'skills' / name), contents(directory / name))
+
+    def test_standalone_ui_generator(self):
+        # Arrange
+        name = 'ui-test-generator'
+        # Act
+        for agent in ('codex', 'claude-code'):
+            self.cli(name, '--agent', agent, '--yes')
+        # Assert
+        for directory in (self.codex, self.claude):
+            self.assertEqual({p.name for p in directory.iterdir()}, {name})
+            self.assertEqual(contents(ROOT / 'skills' / name), contents(directory / name))
+
+    def test_standalone_integration_generator(self):
+        # Arrange
+        name = 'integration-test-generator'
+        # Act
+        for agent in ('codex', 'claude-code'):
+            self.cli(name, '--agent', agent, '--yes')
+        # Assert
+        for directory in (self.codex, self.claude):
+            self.assertEqual({p.name for p in directory.iterdir()}, {name})
+            self.assertEqual(contents(ROOT / 'skills' / name), contents(directory / name))
+
+    def test_standalone_unit_generator(self):
+        # Arrange
+        name = 'unit-test-generator'
+        # Act
+        for agent in ('codex', 'claude-code'):
+            self.cli(name, '--agent', agent, '--yes')
+        # Assert
+        for directory in (self.codex, self.claude):
+            self.assertEqual({p.name for p in directory.iterdir()}, {name})
+            self.assertEqual(contents(ROOT / 'skills' / name), contents(directory / name))
 
     def test_independent_implementation_options(self):
         parent = 'structured-implementation'

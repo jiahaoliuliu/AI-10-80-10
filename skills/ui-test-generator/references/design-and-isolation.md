@@ -1,0 +1,9 @@
+# Design and isolation
+
+- Give each case one user-visible promise. For an authenticated search test, provision an approved isolated session externally. Exercise login itself in a separate test. Never read or edit private state, repositories, caches or databases, even through helpers.
+- Use synthetic accounts, isolated sessions and controlled responses. Register fixtures before launch or the triggering event. Check identifiers, referenced assets, payload validity, duplicate keys and state transitions across endpoints. Never use live payments or customer notifications.
+- Reuse maintained page objects, robots or steps. Prefer accessible roles and names, stable semantic identifiers or explicit test IDs. Use localized text for copy expectations. Avoid arbitrary indexes, coordinates and fragile layout paths.
+- Inspect helpers for actual failing assertions. Reject discarded Booleans, unevaluated locators, empty verifiers and checks that silently mutate the UI. Assert cardinality before indexed access and combine all required predicates. Derive expected copy and values independently of production formatters.
+- For absence, first establish a positive marker proving the relevant decision completed. A default false value or an unrelated heading is insufficient. Verify exact external effects only at genuine public boundaries, checking identity, payload and count with isolated recorders. Retain the visible assertion.
+- Cover relevant loading, content, empty, error and recovery states. To test loading, hold a controlled response, trigger once, assert loading, release the response once and observe completion. Register safe release on failure. Keep the completion check a separate scenario when it represents a second user promise.
+- For changed Boolean gates cover enabled, disabled, missing configuration, rollback and re-enablement where visible behavior differs. Control decisions externally. Leave cohort assignment to the server.
