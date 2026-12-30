@@ -383,7 +383,8 @@
       "dependencies": {
         "required": [],
         "optional": [
-          "unit-test-generator"
+          "unit-test-generator",
+          "integration-test-generator"
         ]
       },
       "tools": [
@@ -394,6 +395,26 @@
     {
       "name": "unit-test-generator",
       "title": "Generate focused unit tests",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 5
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "integration-test-generator",
+      "title": "Generate focused integration tests",
       "placements": [
         {
           "stage": "middle-80",

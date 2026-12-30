@@ -15,7 +15,7 @@ Confirm workspace, base, task branch, revision and staged, unstaged and untracke
 
 ## 2. Choose coverage from behavior
 
-Discover documented build commands, test runners, fixtures, CI configuration, required jobs, available environments and optional specialist skills. Follow maintained local examples. Do not assume a platform, provider, branch name or test framework. For missing unit coverage, use unit-test-generator when available. Pass the expected behavior and affected targets, then review its focused results and run the complete required suite. If a specialist is unavailable, use project tools directly. Never install tools automatically.
+Discover documented build commands, test runners, fixtures, CI configuration, required jobs, available environments and optional specialist skills. Follow maintained local examples. Do not assume a platform, provider, branch name or test framework. For missing unit coverage, use unit-test-generator when available. For uncovered interactions, use integration-test-generator when available. Pass the expected behavior, affected targets and any unit coverage gaps. Review focused evidence and cleanup, then run the complete required suite. If a specialist is unavailable, use project tools directly. Never install tools automatically.
 
 For each criterion, identify the observable outcome, regression risk, existing assertion, missing case, test level and execution environment. Include changed callers and neighboring flows. Distinguish an existing test from a passing run. Reuse Step 4 regression evidence when still valid. Never use it to skip the final local suite.
 

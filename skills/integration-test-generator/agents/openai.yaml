@@ -1,0 +1,4 @@
+interface:
+  display_name: "Integration Test Generator"
+  short_description: "Test how components interact across real boundaries"
+  default_prompt: "Use $integration-test-generator to cover the changed integration boundaries and report execution evidence."

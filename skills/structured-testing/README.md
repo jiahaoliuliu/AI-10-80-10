@@ -13,7 +13,7 @@ python3 install.py structured-testing --agent codex --yes
 
 Substitute `claude-code` for `codex` to install for Claude Code. Installing this skill copies instructions, examples and tests. It does not execute your project or contact a PR host.
 
-For focused unit coverage, optionally install `unit-test-generator` alongside this skill. Add its name before `--agent` in both commands. The parent still runs the complete required suite.
+Choose `unit-test-generator` for isolated behavior and `integration-test-generator` for component interactions. Both are optional and work independently. Add the desired names before `--agent` in both commands. The parent still runs the complete required suite.
 
 ## Start or resume
 
