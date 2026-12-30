@@ -1,0 +1,60 @@
+---
+title: Middle 80% · Step 5 — Test the implementation
+---
+flowchart TD
+    A("Read the approved requirements and implementation handoff")
+    B("structured-testing")
+    C("Map the diff and existing tests to acceptance criteria")
+    D("Fill coverage gaps in small groups and run focused checks")
+    E("Commit and push verified groups when authorized")
+    F("Build and run all local unit tests and required project checks")
+    G{{"Run new UI tests locally?"}}
+    H("Run selected UI tests")
+    I{{"Required checks passed?"}}
+    J("Report evidence and remaining gaps")
+    K{{"Authorized to open a draft at the tested remote revision?"}}
+    L("Create or reuse one draft PR")
+    M("Check CI jobs for the current PR head")
+    N{{"CI queued, running or passed?"}}
+    O{{"Save testing progress?"}}
+    P(["Ready for structured review"])
+    R(["Step 6 · Review the implementation"])
+    T("Confirm CI will run deferred UI tests")
+    U1{{"Can the agent fix it?"}}
+    X("Fix the cause and run focused checks")
+    Y("Developer resolves the blocker or reviews failure")
+    Z("Return the report and draft text without posting")
+    Q1("Investigate failed or missing jobs")
+    V1("Update the existing task note")
+    A --> B --> C --> D --> E --> F --> G
+    G -->|Yes| H --> I
+    G -->|No| T --> I
+    I -->|No| U1
+    U1 -->|Yes| X --> E
+    U1 -->|No| Y
+    I -->|Yes| J --> K
+    K -->|No| Z
+    K -->|Yes| L --> M --> N
+    N -->|No| Q1 --> U1
+    N -->|Yes| O
+    O -->|No| P
+    O -->|Yes| V1 --> P
+    P --> R
+    %% Ask when no UI preference is set. Step 7 requires all mandatory CI checks to pass.
+    subgraph Legend
+      W(Workflow action)
+      AI(AI skill)
+      DEC{{Decision}}
+      U(Human input)
+      DONE([Completed stage])
+    end
+    classDef action fill:#eef2ff,stroke:#818cf8,color:#312e81
+    classDef skill fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef decision fill:#fae8ff,stroke:#c026d3,color:#701a75
+    classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A,C,D,E,F,H,J,L,M,T,X,Z,Q1,V1,W action
+    class B,AI skill
+    class G,I,K,N,O,U1,DEC decision
+    class Y,U human
+    class P,R,DONE done

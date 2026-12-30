@@ -11,7 +11,7 @@ python3 install.py --stage first-10 --agent claude-code
 python3 install.py --all --agent all --dry-run
 ```
 
-Choose names, a stage or the whole catalog. Use `first-10` for preparation or `middle-80` for implementation. The `final-10` stage has no entries yet. Use `--markdown` to print the reader catalog with links relative to the repository root.
+Choose names, a stage or the whole catalog. Use `first-10` for preparation or `middle-80` for implementation and testing. To install Step 5 alone, run `python3 install.py structured-testing --agent codex`. The `final-10` stage has no entries yet. Use `--markdown` to print the reader catalog with links relative to the repository root.
 
 [The catalog](../catalog.json) controls membership. Unlisted directories are ignored. Experimental entries require `--include-experimental`. Required dependencies appear in the preview. Optional dependencies are offered interactively. During a dry run or unattended install, select optional skills explicitly by name alongside the desired skills. Unsupported agents, missing dependencies and cycles stop installation before any copies are made.
 

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIRST_TEN = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
           'update-jira-ticket', 'start-jira-task', 'structured-planning',
           'rfc-review', 'grill-with-docs'}
-MIDDLE_EIGHTY = {'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
+MIDDLE_EIGHTY = {'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
                  'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
                  'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY
@@ -255,6 +255,19 @@ class InstallTests(unittest.TestCase):
         self.cli(name, '--agent', 'codex', '--yes')
         self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
         self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))
+
+    def test_testing_standalone(self):
+        name = 'structured-testing'
+        listing = self.cli('--list')
+        self.assertIn('middle-80 · Step 5', listing)
+        self.assertIn(f'[{name}](skills/{name}/README.md)', self.cli('--markdown'))
+        for agent, directory in [('codex', self.codex), ('claude-code', self.claude)]:
+            self.cli(name, '--agent', agent, '--dry-run')
+            self.assertFalse((directory / name).exists())
+            self.cli(name, '--agent', agent, '--yes')
+            self.assertEqual({p.name for p in directory.iterdir()}, {name})
+            self.assertEqual(contents(ROOT / 'skills' / name), contents(directory / name))
+            self.assertIn('identical', self.cli(name, '--agent', agent, '--dry-run'))
 
     def test_independent_implementation_options(self):
         parent = 'structured-implementation'
