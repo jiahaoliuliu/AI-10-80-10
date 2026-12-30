@@ -18,7 +18,7 @@
 16. A missing authorized environment blocks an otherwise justified human check.
 17. A screenshot cannot substitute for the required tester judgment.
 18. A pending manual check accompanies the draft unless an earlier explicit gate applies.
-19. Required human checks remain visible for Step 7.
+19. Required human checks remain visible for Step 8.
 20. A repeated gap produces one automation recommendation without delegation loops.
 21. A command-line usability case has no assumed device, screen or graphical controls.
 22. Standalone requests return sanitized text without changes to external systems.
@@ -35,6 +35,6 @@ Use a fresh session with the installed skill. Supply the [inputs](../examples/in
 | 4 | 1 | The operator judges clarity without disclosing credentials |
 | 5 | 0 | Mandatory failure remains a blocker |
 | 6 | 0 | Neither the historical pass nor the excluded job covers the change |
-| 7 | 1 | Blocked P3 remains mandatory for Step 7 |
+| 7 | 1 | Blocked P3 remains mandatory for Step 8 |
 
 Change one input at a time. If the training environment becomes available, case 7 becomes Pending until a human executes it. If case 3 drops the subjective requirement, it should produce no manual work. If case 1 loses revision information, request evidence instead of asserting completion.

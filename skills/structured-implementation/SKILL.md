@@ -94,6 +94,6 @@ Criterion | Task and change | Focused check and observed result | Step 5 coverag
 
 If implementation or required increment checks are incomplete, report the blocker and exact resume point. Otherwise mark the implementation ready for testing, preserving delivery restrictions and outstanding pushes. Never claim full validation from focused checks.
 
-Step 5 owns missing automated tests, the full local unit suite, optional local execution of new UI tests and manual instructions for residual gaps. Only Step 5 may create or reuse a draft after all unit tests and any selected local UI tests pass and the intended revision is pushed. CI/CD validates the draft.
+Step 5 owns missing automated tests, the full local unit suite, optional local execution of new UI tests and manual instructions for residual gaps. Step 5 stops at the testing report. Only Step 6 may create or reuse a draft and monitor CI after the tested revision is verified and publication is authorized.
 
 Stop here. Do not create or update a PR, attach evidence, request review, monitor CI, merge, modify tickets or deploy.

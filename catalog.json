@@ -368,7 +368,7 @@
     },
     {
       "name": "structured-testing",
-      "title": "Test the implementation",
+      "title": "Test the implementation and report validation evidence",
       "placements": [
         {
           "stage": "middle-80",
@@ -390,8 +390,7 @@
         ]
       },
       "tools": [
-        "git",
-        "gh"
+        "git"
       ]
     },
     {

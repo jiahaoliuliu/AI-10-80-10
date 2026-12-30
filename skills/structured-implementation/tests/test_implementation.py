@@ -34,7 +34,7 @@ class ExampleTests(unittest.TestCase):
 
     def test_step_boundary(self):
         skill = (ROOT / 'SKILL.md').read_text()
-        self.assertIn('Only Step 5 may create or reuse a draft', skill)
+        self.assertIn('Only Step 6 may create or reuse a draft', skill)
         self.assertIn('Do not create or update a PR', skill)
         for action in ['create-pull-request', 'append-pr-images', 'manual-test-plan']:
             self.assertNotIn(action, skill)

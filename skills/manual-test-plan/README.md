@@ -35,7 +35,7 @@ For example, a successful accessibility scan can establish that a control has a 
 - **Human judgment needed** — list independent checks with a reason, priority, status, Arrange, Act, Assert, evidence and cleanup.
 - **Insufficient evidence** — identify the missing information. Do not infer completion.
 
-A pending check normally accompanies the draft. Carry mandatory checks forward to Step 7 and respect earlier explicit gates. The planner never publishes a checklist or changes an environment.
+A pending check normally accompanies the draft. Carry mandatory checks forward to Step 8 and respect earlier explicit gates. The planner never publishes a checklist or changes an environment.
 
 ## Verify the examples
 

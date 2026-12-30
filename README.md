@@ -27,7 +27,7 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
 4. [Part 1, Step 3 — Plan the Task](https://jiahaoliuliu.com/the-10-80-10-rule-of-ai-part-1-step-3-plan-the-task-fa707599ded0) shows how to use [structured-planning](skills/structured-planning/README.md) to turn acceptance criteria into an implementation plan. Follow the [Step 3 walkthrough](docs/step-3.md).
    - Optionally, review a technical proposal with [rfc-review](skills/rfc-review/README.md) or challenge design assumptions against project documentation with [grill-with-docs](skills/grill-with-docs/README.md).
 5. [Part 2, Step 4 — Work on the Task (I)](https://jiahaoliuliu.com/the-10-80-10-rule-of-ai-part-2-step-4-work-on-the-task-8923c12e26e6) follows a Favorites feature from an approved plan to an implementation ready for testing.
-   - Use [structured-implementation](skills/structured-implementation/README.md) to implement, check, commit and push small changes. The current workflow moves draft PR creation to Step 5 after local testing.
+   - Use [structured-implementation](skills/structured-implementation/README.md) to implement, check, commit and push small changes. Step 5 validates the implementation. Step 6 creates or reuses the draft PR and monitors CI.
    - Control access and test rollback with [feature-toggle-implementer](skills/feature-toggle-implementer/README.md).
 6. [Part 2, Step 4 — Work on the Task (II)](https://medium.com/@jiahaoliuliu/the-10-80-10-rule-of-ai-part-2-step-4-work-on-the-task-ii-9cce5885bf96) returns to Favorites to show how six optional Android skills help preserve existing behavior as the app evolves.
    - Add loading placeholders with [create-loading-shimmer](skills/create-loading-shimmer/README.md) while keeping saved restaurants visible during refresh.
@@ -82,7 +82,7 @@ See the [skills guide](skills/README.md) for the expected structure.
 
 #### Step 5 · Test the implementation
 
-- [Validate the implementation and prepare a draft PR](skills/structured-testing/README.md) · [Flow chart](docs/diagrams/step-5.png) · [Mermaid source](docs/diagrams/step-5.mmd)
+- [Validate the implementation and report evidence for Step 6](skills/structured-testing/README.md) · [Flow chart](docs/diagrams/step-5.png) · [Mermaid source](docs/diagrams/step-5.mmd)
 - [Generate focused unit tests](skills/unit-test-generator/README.md) (optional)
   - [Generate Android unit tests](skills/android-unit-test-generator/README.md) (optional Android companion)
 - [Generate focused integration tests](skills/integration-test-generator/README.md) (optional)
