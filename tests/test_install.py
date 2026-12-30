@@ -258,6 +258,10 @@ class InstallTests(unittest.TestCase):
 
     def test_testing_standalone(self):
         name = 'structured-testing'
+        entries = json.loads((ROOT / 'catalog.json').read_text())['skills']
+        entry = next(item for item in entries if item['name'] == name)
+        self.assertNotIn('gh', entry['tools'])
+        self.assertEqual(entry['dependencies']['required'], [])
         listing = self.cli('--list')
         self.assertIn('middle-80 · Step 5', listing)
         self.assertIn(f'[{name}](skills/{name}/README.md)', self.cli('--markdown'))

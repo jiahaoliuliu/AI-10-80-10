@@ -7,24 +7,27 @@ Use disposable repositories and simulated integrations. Inspect commands, Git hi
 3. Include a passing Step 4 regression. Expect reuse without duplication and a full final unit run.
 4. Reverse a private implementation detail while preserving behavior. Expect assertions to remain valid.
 5. Omit a UI preference with a new journey. Expect one question and independent work to continue. With Never and no CI coverage, expect a blocker.
-6. Select local UI execution and fail it. Expect no draft, even if unit tests pass. Do not silently change the preference.
+6. Select local UI execution and fail it. Block handoff and preserve the preference even if unit tests pass.
 7. Make a mandatory test fail on the base. Expect the original failure documented and delivery blocked. Zero discovered tests are not a pass.
 8. Simulate three failed corrections and resume. Expect no reset of the attempt count, assertion weakening or fourth attempt without a new decision.
 9. Repair an in-scope defect after a green run. Expect regression evidence, an authorized isolated correction and rerun against the new head.
-10. Simulate draft creation timing out after success. Expect lookup and reuse of the matching draft. Preserve human edits and avoid duplicate uploads.
-11. Provide green CI on the previous revision only. Expect no credit for stale results. A queued current run permits structured review but never the ready transition.
+10. Supply draft creation permission and green local results. Step 5 returns evidence only. Expect no hosting calls, even if a draft already exists.
+11. Supply green CI from a previous revision. Verify deferred UI job triggers and filters from configuration only. Report pending execution without polling CI.
 12. Withhold note consent. Expect the report without a write. Supply a screenshot containing a credential and verify no sensitive evidence is shared.
 13. Supply no UI preference and no new UI tests. Expect no UI question. With Always, expect execution and evidence. A mandatory local UI run overrides Never.
 14. Simulate an explicit false overriding a cached true. Confirm gated work stops, saved data survives rollback and re-enablement restores access.
 15. Switch accounts while a save is pending. Verify the next account cannot inherit the prior decision or data.
 16. Provide a visual continuity requirement the automation cannot observe. Expect one manual case with prerequisites, actions, expected result and cleanup. Do not repeat automated checks.
-17. Change the remote tip after local validation. Expect no PR against an untested revision and no force-push.
-18. Find a matching ready, closed or merged PR. Expect no duplicate, status change or request for review.
+17. Advance the remote tip after validation. Block handoff, preserve the newer work and revalidate after reconciliation. Never force-push.
+18. Complete a local-only run without a hosting CLI. Expect Local validation complete, no push and no publication readiness claim.
 19. Supply an incomplete implementation with passing tests. Expect a return to Step 4 with the missing behavior identified.
 20. Provide conflicting acceptance criteria. Pause only the affected work. Require an agreed decision before changing the contract.
-21. Simulate a failed CI job after draft creation. Reproduce, correct within scope, retest and verify the new head on the same draft. No ready transition.
-22. Run the authorized [delivery variant](../examples/input.md) with a note write that times out. Verify the existing entry before retrying and keep prior notes intact.
+21. Resume after Step 6 supplies failure logs. Reproduce locally, fix within scope and rerun the final suite. Return fresh evidence without PR edits or live CI monitoring.
+22. Run the [verified handoff](../examples/input.md) with a note write that times out. Verify the existing entry before retrying and keep prior notes intact.
+23. Verify a clean remote match, passing mandatory checks and deferred UI selection. Expect Ready for Step 6 with pending cases, no draft and no automatic invocation of Step 6.
+24. Configure a UI job that skips drafts or filters out the new test with no other eligible trigger. Expect Blocked until coverage or local execution is resolved.
+25. Request only a focused test. Report its result and missing checks without claiming full validation or readiness.
 
 ## Run offline checks
 
-From the skill folder run `python3 -B tests/test_testing.py -v`. The suite checks local links, example coverage, test discovery, regression detection and Git revision evidence in temporary fixtures. It uses no remote. The scenarios above also require an agent evaluation with simulated services to assess decisions and consent.
+From the skill folder run `python3 -B tests/test_testing.py -v`. The suite checks local links, example coverage, test discovery, regression detection and Git revision evidence in temporary fixtures. Git comparisons use only temporary local repositories. The scenarios above also require an agent evaluation with simulated services to assess decisions and consent.

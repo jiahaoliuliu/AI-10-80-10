@@ -48,7 +48,7 @@ Zero manual scenarios. Assessment incomplete. The previous revision predates the
 
 ## 7. Blocked judgment
 
-- [ ] **MT-03 · AC7 · P3 · Blocked** — Mandatory for Step 7. Automated checks confirm the wording and display. Only a new operator can judge whether the warning communicates the risk clearly.
+- [ ] **MT-03 · AC7 · P3 · Blocked** — Mandatory for Step 8. Automated checks confirm the wording and display. Only a new operator can judge whether the warning communicates the risk clearly.
   - **Arrange** obtain access to the authorized training environment, a new operator and a synthetic warning fixture. Access is currently unavailable.
   - **Act** 1. Display the warning without proceeding. 2. Ask the operator to describe the risk in their own words.
   - **Assert** the operator identifies the consequence without prompting. Record a misunderstanding as a failure.

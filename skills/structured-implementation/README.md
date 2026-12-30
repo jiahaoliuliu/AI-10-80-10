@@ -31,7 +31,7 @@ On resume, identify the approved version and blockers. The agent checks existing
 
 The report connects each criterion to its implementation, focused evidence and outstanding tests. It includes commit messages, hashes and push status. Step 4 leaves existing PRs untouched and stops before creating a draft.
 
-Step 5 fills automated coverage gaps and runs all unit tests locally. Running new UI tests locally is optional. All unit tests and any selected local UI tests must pass before opening a draft against the pushed revision. CI/CD then validates the draft. Step 5 reserves manual checks for remaining gaps.
+Step 5 fills automated coverage gaps and runs all unit tests locally. Running new UI tests locally is optional. All unit tests and any selected local UI tests must pass before opening a draft against the pushed revision. Step 6 owns the draft and CI monitoring. Step 5 reserves manual checks for remaining gaps.
 
 [Instructions](SKILL.md) · [Request](examples/input.md) · [Example handoff](examples/output.md) · [Behavioral scenarios](tests/scenarios.md)
 

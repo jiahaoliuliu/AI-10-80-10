@@ -19,9 +19,27 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(criteria, {'AC1', 'AC2', 'AC3'})
         self.assertCountEqual(re.findall(r'^\| (AC\d+) ', report, re.M), criteria)
         variants = report.split('## Variant ')
-        self.assertEqual(len(variants), 4)
+        self.assertEqual(len(variants), 5)
         for variant in variants:
             self.assertEqual(set(re.findall(r'AC\d+', variant)), criteria)
+
+    def test_handoff_outcomes(self):
+        # Arrange
+        report = (ROOT / 'examples/output.md').read_text(encoding='utf-8')
+        skill = (ROOT / 'SKILL.md').read_text(encoding='utf-8')
+        # Act
+        local, ready, blocked, failed, stale = report.split('## Variant ')
+        # Assert
+        for outcome, example in [('Local validation complete', local),
+                                 ('Ready for Step 6', ready), ('Blocked', blocked),
+                                 ('Failed', failed), ('Blocked', stale)]:
+            self.assertIn(outcome, example.splitlines()[0])
+            self.assertIn('**' + outcome + '**', skill)
+        self.assertIn('AC1 is pending', ready)
+        self.assertIn('verified remote tip', ready)
+        self.assertIn('Never create or update a PR, monitor CI', skill)
+        self.assertNotIn('Ready for structured review', skill)
+        self.assertNotIn('https://', report)
 
     def test_local_links(self):
         for page in ROOT.rglob('*.md'):
@@ -140,6 +158,37 @@ class EvidenceTests(unittest.TestCase):
         self.assertTrue(git('status', '--porcelain'))
         self.assertNotEqual(self.run_suite().returncode, 0)
         self.assertFalse(git('remote'))
+
+    @unittest.skipUnless(shutil.which('git'), 'Requires Git')
+    def test_remote_change_after_validation(self):
+        # Arrange a local bare remote with two different revisions.
+        env = {k: v for k, v in os.environ.items() if not k.startswith('GIT_')}
+        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM='1',
+                   GIT_AUTHOR_NAME='Fixture', GIT_COMMITTER_NAME='Fixture',
+                   GIT_AUTHOR_EMAIL='test@example.invalid',
+                   GIT_COMMITTER_EMAIL='test@example.invalid')
+
+        def git(*args):
+            return subprocess.check_output(['git', *args], cwd=self.work, env=env,
+                                           text=True, timeout=15).strip()
+
+        git('init', '-q')
+        git('add', 'favorites.py', 'test_flow.py')
+        git('commit', '-qm', 'Tested revision')
+        tested = git('rev-parse', 'HEAD')
+        git('clone', '-q', '--bare', '.', 'remote.git')
+        result = self.run_suite()
+        initial = git('ls-remote', 'remote.git', 'HEAD').split()[0]
+        # Act
+        tree = git('rev-parse', 'HEAD^{tree}')
+        other = git('--git-dir=remote.git', 'commit-tree', tree, '-p', tested, '-m', 'Other work')
+        git('--git-dir=remote.git', 'update-ref', 'HEAD', other, tested)
+        current = git('ls-remote', 'remote.git', 'HEAD').split()[0]
+        # Assert
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(initial, tested)
+        self.assertNotEqual(current, tested)
+        self.assertEqual(git('rev-parse', 'HEAD'), tested)
 
 
 if __name__ == '__main__':

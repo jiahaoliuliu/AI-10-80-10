@@ -31,6 +31,6 @@ For a new screen, identify the module that owns the strings. For a reusable cont
 
 Check the reference feature, affected variant, host build and acceptance evidence. A missing device leaves UI tests pending. For a retry, provide the same task and identify any edits since the last run. A complete repeat should leave the diff unchanged.
 
-Standalone use ends with a report. When the parent skill runs the workflow, it handles commits, pushes and optional notes. Step 5 handles draft PRs.
+Standalone use ends with a report. When the parent skill runs the workflow, it handles commits, pushes and optional notes. Step 6 handles draft PRs.
 
 [Agent instructions](SKILL.md) · [Example input](examples/input.md) · [Example output](examples/output.md) · [Behavioral tests](tests/scenarios.md)

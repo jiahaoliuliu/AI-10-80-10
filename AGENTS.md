@@ -16,6 +16,8 @@ Read [the project decisions](docs/decisions.md) for the full requirements and ra
 - Check structure, links, metadata, privacy, behavior and installation. Report untested cases. Only mark a skill approved after the maintainer approves it.
 - Support available integrations and a manual fallback. The optional guided workflow requires approval before ticket writes, implementation and merging.
 
+- Step 5 ends with testing evidence. Step 6 owns authorized draft PR creation or reuse and live CI monitoring. Step 7 covers internal review. Step 8 requires mandatory checks before external review.
+
 ## Shared tooling
 
 - Use standard skill metadata and a separate `catalog.json` for stage and step groupings, status, agents and dependencies. Keep Mermaid sources and exported diagrams for the full workflow and each step.

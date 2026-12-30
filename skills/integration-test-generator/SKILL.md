@@ -48,4 +48,4 @@ Check prerequisites and test discovery. Run new or changed cases first, then the
 
 Report revision or working changes, mode, affected files, criteria, boundaries, real and simulated participants, test data isolation, cases added or updated, commands, results per run, cleanup, blockers and next steps. Separate passed, failed, skipped, pending CI, blocked and unverified outcomes. Avoid counting focused cases twice. Redact sensitive details.
 
-Return the report to structured-testing or the developer. Leave complete validation, readiness decisions, commits, pushes, draft PRs, CI monitoring and tracker changes to them. Do not publish or edit shared systems independently.
+Return the report to structured-testing or the developer. Leave complete validation, readiness decisions, commits, pushes and tracker changes to them. Leave draft PRs and CI monitoring to Step 6. Do not publish or edit shared systems independently.

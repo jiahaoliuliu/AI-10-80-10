@@ -71,7 +71,7 @@ class AssessmentExamples(unittest.TestCase):
         # Assert
         self.assertEqual(len(items), 1)
         self.assertIn('P3 · Blocked', items[0])
-        self.assertIn('Mandatory for Step 7', items[0])
+        self.assertIn('Mandatory for Step 8', items[0])
 
     def test_links_resolve_in_installed_package(self):
         # Arrange

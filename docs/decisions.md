@@ -41,3 +41,4 @@ These decisions describe the intended behavior of the skill collection and its t
 
 27. **Sequence.** Finish the five preparation skills first. Complete their documentation, examples and scenarios, then build the catalog and installer. Verify installation and review Step 1 before publication. Continue with Steps 2 and 3 afterward.
 28. **Decision records.** Keep the complete decisions here and summarize actionable guidance in the root `AGENTS.md`. Update both when an agreed rule changes.
+29. **Testing boundary.** Step 5 ends with testing evidence. Step 6 owns authorized draft PR creation or reuse and live CI monitoring. Step 7 covers internal review. Step 8 requires mandatory checks before external review.
