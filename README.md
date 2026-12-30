@@ -84,6 +84,7 @@ See the [skills guide](skills/README.md) for the expected structure.
 
 - [Validate the implementation and prepare a draft PR](skills/structured-testing/README.md) · [Flow chart](docs/diagrams/step-5.png) · [Mermaid source](docs/diagrams/step-5.mmd)
 - [Generate focused unit tests](skills/unit-test-generator/README.md) (optional)
+  - [Generate Android unit tests](skills/android-unit-test-generator/README.md) (optional Android companion)
 - [Generate focused integration tests](skills/integration-test-generator/README.md) (optional)
 - [Generate automated UI tests](skills/ui-test-generator/README.md) (optional)
 

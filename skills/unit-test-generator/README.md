@@ -6,6 +6,8 @@ The goal is to make the failing contract easy to identify. Test shared logic at 
 
 See the [request](examples/input.md), [illustrative result](examples/output.md) and [behavioral scenarios](tests/scenarios.md).
 
+For Kotlin or Java Android modules, the optional `android-unit-test-generator` companion covers architecture, coroutine scheduling and Gradle variant selection. Include its name before `--agent` in both commands below to install it too.
+
 ## Installation
 
 From the repository root, preview the target and install the skill.

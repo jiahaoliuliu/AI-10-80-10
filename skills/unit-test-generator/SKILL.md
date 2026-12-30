@@ -7,6 +7,8 @@ description: Create, extend or update focused unit tests for a change, function,
 
 Return a small set of tests that expose the broken behavior and make the cause easy to locate. Work locally without requiring a tracker, code host, external service or additional skill.
 
+For Android targets, use android-unit-test-generator when available for layer-specific isolation, coroutine scheduling and Gradle execution. Share the expected behavior and coverage gaps. Reuse its results without duplicating tests or runs.
+
 ## 1. Establish the contract
 
 - Accept a target, diff, branch, issue details or a handoff from structured-testing. Resolve the intended change and preserve unrelated edits. If no target can be identified, ask for the smallest missing detail.
