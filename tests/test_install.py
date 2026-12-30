@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIRST_TEN = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
           'update-jira-ticket', 'start-jira-task', 'structured-planning',
           'rfc-review', 'grill-with-docs'}
-MIDDLE_EIGHTY = {'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
+MIDDLE_EIGHTY = {'unit-test-generator', 'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
                  'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
                  'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY
@@ -268,6 +268,28 @@ class InstallTests(unittest.TestCase):
             self.assertEqual({p.name for p in directory.iterdir()}, {name})
             self.assertEqual(contents(ROOT / 'skills' / name), contents(directory / name))
             self.assertIn('identical', self.cli(name, '--agent', agent, '--dry-run'))
+
+    def test_optional_unit_generator(self):
+        # Arrange
+        parent, child = 'structured-testing', 'unit-test-generator'
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer='y\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='n\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {child}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {parent})
+
+    def test_standalone_unit_generator(self):
+        # Arrange
+        name = 'unit-test-generator'
+        # Act
+        for agent in ('codex', 'claude-code'):
+            self.cli(name, '--agent', agent, '--yes')
+        # Assert
+        for directory in (self.codex, self.claude):
+            self.assertEqual({p.name for p in directory.iterdir()}, {name})
+            self.assertEqual(contents(ROOT / 'skills' / name), contents(directory / name))
 
     def test_independent_implementation_options(self):
         parent = 'structured-implementation'

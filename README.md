@@ -83,6 +83,7 @@ See the [skills guide](skills/README.md) for the expected structure.
 #### Step 5 · Test the implementation
 
 - [Validate the implementation and prepare a draft PR](skills/structured-testing/README.md) · [Flow chart](docs/diagrams/step-5.png) · [Mermaid source](docs/diagrams/step-5.mmd)
+- [Generate focused unit tests](skills/unit-test-generator/README.md) (optional)
 
 ## Contributing
 
