@@ -87,6 +87,7 @@ See the [skills guide](skills/README.md) for the expected structure.
   - [Generate Android unit tests](skills/android-unit-test-generator/README.md) (optional Android companion)
 - [Generate focused integration tests](skills/integration-test-generator/README.md) (optional)
 - [Generate automated UI tests](skills/ui-test-generator/README.md) (optional)
+  - [Generate Android UI tests](skills/android-ui-test-generator/README.md) (optional Android companion)
 
 ## Contributing
 

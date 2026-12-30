@@ -451,13 +451,35 @@
       ],
       "dependencies": {
         "required": [],
-        "optional": []
+        "optional": [
+          "android-ui-test-generator"
+        ]
       },
       "tools": []
     },
     {
       "name": "android-unit-test-generator",
       "title": "Generate Android unit tests",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 5
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "android-ui-test-generator",
+      "title": "Generate Android UI tests",
       "placements": [
         {
           "stage": "middle-80",

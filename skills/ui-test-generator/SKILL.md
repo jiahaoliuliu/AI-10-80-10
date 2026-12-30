@@ -5,6 +5,8 @@ description: Create, extend, update, review or stabilize automated black-box UI 
 
 # Generate focused UI tests
 
+For Android instrumentation, use android-ui-test-generator when available. Share the selected journeys, execution preferences and device constraints. Reuse its evidence without repeating runs.
+
 ## Select a user contract
 
 Read the request, approved requirements, changed paths, repository guidance, maintained examples, fixtures, runner and CI configuration. Use supplied unit and integration reports when available. Map each criterion to its user action, observable result, existing evidence and remaining gap. Ask only about unresolved choices that affect correctness or safety.
