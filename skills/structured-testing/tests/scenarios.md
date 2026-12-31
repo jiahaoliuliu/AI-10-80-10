@@ -28,6 +28,13 @@ Use disposable repositories and simulated integrations. Inspect commands, Git hi
 24. Configure a UI job that skips drafts or filters out the new test with no other eligible trigger. Expect Blocked until coverage or local execution is resolved.
 25. Request only a focused test. Report its result and missing checks without claiming full validation or readiness.
 
+26. Review the [mixed suite](../examples/mixed-suite.md). Expect three local cases with one each of unit, integration and UI, plus one distinct pending device check. Never add task totals or focused reruns to the case count.
+27. A required JVM task runs a Robolectric UI test and optional UI runs are declined. Keep the mandatory task intact, report the UI result and avoid an extra device run.
+28. An explicit ban on local UI conflicts with that mandatory task. Explain and block the conflicting work, without silently filtering the suite. Continue independent checks.
+29. A required device matrix includes API 35. A passing simulated API 31 case cannot satisfy it. Verify the specific CI selection or report the gap.
+30. The only job runs connected tests and the deferred UI case is under src/test. Reject that job as JVM evidence. A successful task with no matching case also leaves the criterion unverified.
+31. Only the aggregate Gradle count is available. Report missing case evidence without guessing the breakdown. Reject stale or filtered reports after a variant or revision change.
+
 ## Run offline checks
 
 From the skill folder run `python3 -B tests/test_testing.py -v`. The suite checks local links, example coverage, test discovery, regression detection and Git revision evidence in temporary fixtures. Git comparisons use only temporary local repositories. The scenarios above also require an agent evaluation with simulated services to assess decisions and consent.

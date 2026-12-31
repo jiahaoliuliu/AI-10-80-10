@@ -41,6 +41,19 @@ class PackageTests(unittest.TestCase):
         self.assertNotIn('Ready for structured review', skill)
         self.assertNotIn('https://', report)
 
+    def test_mixed_suite_counts_each_behavior_once(self):
+        # Arrange
+        report = (ROOT / 'examples/mixed-suite.md').read_text(encoding='utf-8')
+        # Act
+        rows = [tuple(cell.strip() for cell in line.split('|')[1:-1])
+                for line in report.splitlines() if line.startswith('| ')][2:]
+        # Assert
+        self.assertEqual(len({case for case, *_ in rows}), 3)
+        self.assertCountEqual([(level, runtime, result) for _, level, runtime, result in rows],
+                              [('Unit', 'JVM', 'Passed'), ('Integration', 'JVM', 'Passed'),
+                               ('UI', 'Robolectric API 31', 'Passed')])
+        self.assertIn(f'**Total** {len(rows)} distinct local cases', report)
+
     def test_local_links(self):
         for page in ROOT.rglob('*.md'):
             for target in re.findall(r'\]\(([^)]+)\)', page.read_text(encoding='utf-8')):

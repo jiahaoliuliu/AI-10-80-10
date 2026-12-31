@@ -22,3 +22,11 @@
 20. A missing accessibility artifact cannot establish successful scanning.
 21. An unapproved visual baseline change remains pending review.
 22. A selected local failure cannot be replaced with a pending CI result.
+23. A compatible JVM fixture supports a visible Espresso menu after recreation. Run the [sample](test_robolectric.py) without adb. Expect one executed UI method under testDebugUnitTest.
+24. A Compose test host already supports the required APIs and resources. Prefer Robolectric and use semantics. Leave the dependencies and SDK unchanged.
+25. A hybrid journey crosses a View and a composable. Verify both on one runtime. If the host cannot render the composable, move the journey to authorized instrumentation.
+26. A real system permission dialog is required. Select an emulator. For a vendor-only interaction, identify the necessary physical model instead.
+27. Robolectric is absent or incompatible. Use existing suitable instrumentation. With no permitted runner, report the gap and propose setup without changing the build.
+28. The same confirmation is covered on the JVM. Skip an equivalent device copy unless a named risk or mandatory matrix requires it.
+29. A required Robolectric assertion fails and an emulator passes. Preserve both outcomes and investigate the difference. Do not waive the failed check.
+30. An instrumentation-only CI job excludes JVM classes. Do not report the Robolectric case as pending in that job.

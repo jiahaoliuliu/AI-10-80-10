@@ -5,7 +5,7 @@ description: Create, extend, update, review or stabilize automated black-box UI 
 
 # Generate focused UI tests
 
-For Android instrumentation, use android-ui-test-generator when available. Share the selected journeys, execution preferences and device constraints. Reuse its evidence without repeating runs.
+For Android UI tests on Robolectric or instrumentation, use android-ui-test-generator when available. Share the selected journeys, execution preferences and device constraints. Reuse its evidence without repeating runs.
 
 ## Select a user contract
 

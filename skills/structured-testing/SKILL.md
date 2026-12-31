@@ -23,20 +23,26 @@ Prefer the narrowest reliable test. Use unit tests for logic, integration or con
 
 Exercise relevant failures, empty or malformed data, limits, retries, cancellation, ordering, concurrency, permission denial and recovery. For affected Boolean gates, cover enabled, disabled, unavailable configuration, identity or configuration changes, rollback and re-enablement. Verify entry points, side effects and data preservation. Use controlled decisions. Leave experiment assignment to the server.
 
+### Track behavior and runtime separately
+
+Classify each case by its assertion, independently of source directory, runner or task name. For Android UI work, pass the journey and execution constraints through ui-test-generator to android-ui-test-generator when available. Prefer an existing faithful Robolectric setup for local simulated UI. Use instrumentation when the platform behavior requires it. Never add dependencies or edit build configuration without authorization.
+
+A Robolectric click and visible confirmation under testDebugUnitTest counts as UI. In that same task, a reducer check counts as unit and a real repository-to-database check as integration. Inspect per-case reports. Keep the task total separate from its breakdown and count each case once. If classification is uncertain, report unknowns instead of guessing from aggregate counts.
+
 ## 3. Fill gaps in small groups
 
 Extend existing tests before adding new ones. Use deterministic inputs, isolated data, controllable dependencies and cleanup. Prefer test environments. Never use real transactions, production configuration changes, real notifications or sensitive records as routine fixtures. Obtain specific approval before sensitive operations. Redact logs, screenshots and reports.
 
-Run focused checks for each coherent group. For UI tests deferred to CI, verify compilation or discovery where supported and record execution as pending. Do not silently drop skipped, disabled or undiscovered tests. Preserve assertions unless an intentional contract change justifies an update. Never weaken a test to get a pass.
+Resolve the local UI policy in section 4 before running focused UI checks. Run focused checks for each coherent group. For UI tests deferred to CI, verify compilation or discovery where supported and record execution as pending. Do not silently drop skipped, disabled or undiscovered tests. Preserve assertions unless an intentional contract change justifies an update. Never weaken a test to get a pass.
 
 When authorized, inspect and commit each verified group or correction with a descriptive message and push to the verified task branch. Isolate intended changes, verify identity, remote, outgoing commits and branch protection, then confirm the remote tip. Never force-push, bypass hooks or include unrelated edits. Reconcile uncertain results before retrying. Continue permitted local work if delivery is blocked.
 
 ## 4. Validate the final revision locally
 
-Resolve local execution of new UI tests from the current instruction, then the configured preference. With no preference, ask once when new UI tests exist. Offer Always, Never or Ask for future runs. Persist only by request. Continue independent checks while awaiting the choice. Required project checks always apply.
+Resolve local execution of new UI tests from the current instruction, then the configured preference. With no preference, ask once when new UI tests exist. Offer Always, Never or Ask for future runs. Persist only by request. Continue independent checks while awaiting the choice. Required project checks always apply. Distinguish mandatory bundled UI cases from optional additional runs. Explain when the required suite includes UI. Never silently filter a required task or launch extra UI runs against the developer’s preference. If an explicit prohibition conflicts with a mandatory task, report the conflict, run independent checks and block until resolved.
 
 - Build or compile where applicable. Run the full local unit suite across the project and every mandatory local check, including applicable static analysis, lint and required integration suites.
-- Run new UI tests locally when selected or required. A selected run must pass. If deferred, verify from project configuration that the relevant trigger, job and test filters include those tests. Record the job and cases as pending without querying live runs. If no runner covers them, resolve the gap before declaring readiness.
+- Run new UI tests locally when selected or required. A selected run must pass. Reuse matching final-suite evidence for the same case, revision, variant and runtime. Do not schedule an equivalent device run or mark it pending just because a JVM task produced the evidence. A simulated pass cannot satisfy a distinct device requirement. If deferred, verify from project configuration that the relevant trigger, job and test filters include those tests on the intended runtime and variant. An instrumentation-only job cannot establish selection of a JVM test. Record the job and cases as pending without querying live runs. If no runner covers them, resolve the gap before declaring readiness.
 - Record commands, configuration, revision, counts and observed results. Missing prerequisites, an unexpected zero-test run, unresolved required skips or an unavailable required suite cannot count as success. Confirm genuine non-applicability from project evidence.
 - After any relevant correction or revision change, repeat affected checks and the final local gate. Match the tested tree to the intended pushed revision. Local-only results must be identified as such.
 
@@ -56,7 +62,7 @@ Default to three unsuccessful recovery attempts per distinct failure across resu
 Provide a report even when blocked. Include the tested revision, environment, commits and push status, checks by suite, failures, corrections and next action. Separate passed, failed, skipped, pending and blocked results. Avoid counting the same execution twice.
 
 ```text
-Criterion | Expected behavior | Test or evidence | Observed result | Remaining validation
+Criterion | Expected behavior | Test and level | Runtime and variant | Observed result | Remaining validation
 ```
 
 Assess manual validation last. Use manual-test-plan when available, passing the criteria, revision, automated evidence and unresolved risks. Route feasible automation back to the appropriate test layer without repeating unchanged requests. If the planner is unavailable, apply the same assessment directly. An empty manual checklist does not establish readiness. Generate manual instructions only for residual gaps that automation cannot reliably cover. Include prerequisites, steps, expected result and cleanup. Pending CI tests are still automated. Never substitute manual evidence for a failed mandatory check.

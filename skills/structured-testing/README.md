@@ -23,12 +23,16 @@ Provide the task or acceptance criteria, workspace, base branch and delivery lim
 
 The project supplies the build tools, fixtures and test environment. Git supports revision checks and commits. Read project configuration to verify deferred UI test selection. No PR host or live CI access is needed. No complementary skill is required. If a tool is unavailable, the agent reports what it could verify and what remains.
 
+## Mixed test suites
+
+Report what each case verifies and where it ran. For example, a Robolectric UI scenario can run in a JVM task alongside unit and integration tests. Count the scenario once, reuse matching evidence and keep device-specific checks separate. See the [mixed suite example](examples/mixed-suite.md).
+
 ## What runs locally
 
 1. Map each criterion to observable behavior. Keep existing regression tests and fill gaps in small groups.
 2. Run focused checks after each group. When authorized, commit and push each verified group separately.
 3. Build where applicable and run the complete local unit suite and mandatory project checks against the final revision. Rerun after corrections.
-4. For new UI tests, choose **Always**, **Never** or **Ask**. By default the agent asks once when a choice is needed. A selected run must pass. If deferred, confirm the CI job includes the tests. Mandatory project checks take precedence.
+4. For new UI tests, choose **Always**, **Never** or **Ask**. By default the agent asks once when a choice is needed. A selected run must pass. If deferred, confirm the CI job includes the tests. Mandatory project checks include any bundled UI cases. Do not start extra optional runs when declined. Clarify a direct conflict with an explicit prohibition instead of silently narrowing the suite.
 
 A pre-existing failure, skipped required test or unexpected empty suite cannot satisfy a required check. The default recovery limit is three unsuccessful attempts per failure. The agent stops earlier if a change requires a decision. After reviewing automation, optionally use `manual-test-plan` to isolate the remaining human judgments. Include its name before `--agent` to install it. An empty checklist can coexist with unresolved automated checks.
 
