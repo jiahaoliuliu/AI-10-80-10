@@ -11,37 +11,42 @@ flowchart TD
       IT("integration-test-generator")
       UI("ui-test-generator")
       AU("android-unit-test-generator")
+      AG("android-integration-test-generator")
       AX("android-ui-test-generator")
       UT -->|Optional| AU
+      IT -->|Optional| AG
       UI -->|Optional| AX
     end
-    D("Fill gaps in small groups using available skills or project tools")
-    E("Run focused checks, then commit and push when authorized")
+    D("Classify by behavior. Resolve UI preferences and required runs")
+    ENV("For Android UI prefer faithful Robolectric support. Otherwise use instrumentation")
+    E("Fill gaps and run applicable focused checks. Commit and push only when authorized")
     F("Build and run all local unit tests and required project checks")
-    G{{"Run new UI tests locally?"}}
-    H("Run selected UI tests")
+    G{{"Additional local UI checks needed?"}}
+    H("Run selected or required UI checks")
     I{{"Required checks and coverage satisfied?"}}
     HUMAN{{"Human judgment still needed?"}}
     PLAN("manual-test-plan")
-    J("Report results, gaps and next actions")
+    AM("android-manual-test-plan")
+    J("Report by test level and runtime. Count each case once")
     O{{"Save testing progress?"}}
     K{{"Full validation and verified remote match?"}}
     P(["Ready for Step 6"])
     R(["Step 6 · Draft PR and CI monitoring"])
     Z("Report local scope or blockers and stop")
-    T("Verify deferred UI selection in CI configuration")
+    T("Verify CI selection for any deferred cases by runtime and variant")
     U1{{"Can the agent fix it?"}}
     X("Fix the cause and run focused checks")
     Y("Report blocker or failure to developer")
     V1("Update the existing task note")
-    A --> B --> C --> AUTO --> D --> E --> F --> G
-    G -->|Yes| H --> I
-    G -->|No| T --> I
+    A --> B --> C --> AUTO --> D --> ENV --> E --> F --> G
+    G -->|Yes| H --> T --> I
+    G -->|No| T
     I -->|No| U1
     U1 -->|Yes| X --> E
     U1 -->|No| Y
     I -->|Yes| HUMAN
     HUMAN -->|Yes| PLAN --> J
+    PLAN -->|Optional| AM --> J
     HUMAN -->|No| J
     J --> O
     O -->|No| K
@@ -61,8 +66,8 @@ flowchart TD
     classDef decision fill:#fae8ff,stroke:#c026d3,color:#701a75
     classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
     classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class A,C,D,E,F,H,J,T,X,Z,V1,W action
-    class B,UT,IT,UI,AU,AX,PLAN,AI skill
+    class A,C,D,ENV,E,F,H,J,T,X,Z,V1,W action
+    class B,UT,IT,UI,AU,AG,AX,PLAN,AM,AI skill
     class G,I,HUMAN,K,O,U1,DEC decision
     class Y,U human
     class P,R,DONE done

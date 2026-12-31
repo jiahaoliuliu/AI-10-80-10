@@ -25,3 +25,17 @@ Record the exception, API and test dependencies. Check runner compatibility befo
 ## CI exclusion
 
 The other flavor does not cover this variant. Report the missing execution path and identify the correct target. Leave execution unverified until a matching job or authorized local run exists.
+
+## Local recreation
+
+Use the [JVM scenario](../tests/fixture/src/test/java/sample/dashboard/DashboardRecreationTest.java) with Robolectric, Espresso, debug and simulated API 31.
+
+- **Arrange** launch the premium account on an isolated activity.
+- **Act** recreate it and open the menu.
+- **Assert** require the premium export control to be displayed.
+
+For the sample module, run `gradle testDebugUnitTest --tests sample.dashboard.DashboardRecreationTest.premiumAccessSurvivesRecreation`, then the class. Confirm the XML contains the requested method and no skipped or failed result. Report one UI case on the JVM even if both runs passed. ActivityScenario closes the activity. No device coverage is claimed.
+
+## Compose and system UI
+
+Use the existing Robolectric activity host, Espresso for the Views list and Compose semantics for the heart. Verify the visible saved state with controlled data. Select instrumentation for the OS dialog using the existing system interaction harness. If the JVM cannot host the mixed journey, move that interaction to instrumentation. Avoid repeating the complete save flow just to reach the permission prompt. Keep the dialog unverified without a device result or pending only with a verified matching CI job.

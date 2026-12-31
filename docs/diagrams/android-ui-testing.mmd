@@ -1,0 +1,39 @@
+---
+title: Middle 80% · Step 5 · Part II — Generate Android UI tests
+---
+flowchart TD
+    A("android-ui-test-generator") --> B("Inspect the journey, existing tests, SDKs and runners")
+    B --> C{{"Is new UI coverage needed?"}}
+    C -->|No| D(["Reuse evidence or choose another layer"])
+    C -->|Yes| E("Choose Compose, Espresso or both for a mixed screen")
+    E --> F{{"Can existing Robolectric support verify the behavior faithfully?"}}
+    F -->|Yes| G("Prefer Robolectric on the JVM")
+    F -->|No| H("Use instrumentation on an emulator or required device")
+    G --> I("Arrange isolated data, launch rules and controlled responses")
+    H --> I
+    I --> J("Act through the UI and assert visible results")
+    J --> K{{"Local execution required or selected?"}}
+    K -->|No| L("Verify CI filters and runtime. Mark pending or blocked")
+    K -->|Yes| M{{"Suitable runtime available?"}}
+    M -->|No| N("Report blocker and request missing setup")
+    M -->|Yes| O("Run focused case and class. Verify discovery and cleanup")
+    O --> P(["Report UI results by runtime without duplicate counts"])
+    L --> P
+    N --> P
+    subgraph Legend
+      W(Workflow action)
+      AI(AI skill)
+      DEC{{Decision}}
+      U(Human input)
+      DONE([Completed stage])
+    end
+    classDef action fill:#eef2ff,stroke:#818cf8,color:#312e81
+    classDef skill fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef decision fill:#fae8ff,stroke:#c026d3,color:#701a75
+    classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class B,E,G,H,I,J,L,O,W action
+    class A,AI skill
+    class C,F,K,M,DEC decision
+    class N,U human
+    class D,P,DONE done

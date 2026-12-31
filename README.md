@@ -93,7 +93,7 @@ See the [skills guide](skills/README.md) for the expected structure.
 - [Generate focused integration tests](skills/integration-test-generator/README.md) (optional)
   - [Generate Android integration tests](skills/android-integration-test-generator/README.md) (optional Android companion)
 - [Generate automated UI tests](skills/ui-test-generator/README.md) (optional)
-  - [Generate Android UI tests](skills/android-ui-test-generator/README.md) (optional Android companion)
+  - [Generate Android UI tests](skills/android-ui-test-generator/README.md) (optional Android companion) · [Flow chart](docs/diagrams/android-ui-testing.png) · [Mermaid source](docs/diagrams/android-ui-testing.mmd)
 - [Plan remaining manual validation](skills/manual-test-plan/README.md) (optional, after automated testing)
   - Use [android-manual-test-plan](skills/android-manual-test-plan/README.md) for Android device selection and assisted human checks.
 

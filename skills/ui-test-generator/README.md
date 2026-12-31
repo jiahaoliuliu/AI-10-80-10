@@ -4,7 +4,7 @@ Use [ui-test-generator](SKILL.md) with a changed user journey and its acceptance
 
 See the [request](examples/input.md), [illustrative response](examples/output.md) and [behavioral cases](tests/scenarios.md).
 
-For Android instrumentation, optionally include `android-ui-test-generator` before `--agent` in both commands below. It covers Compose, Espresso, device selection and variant-specific evidence.
+For Android UI tests on Robolectric or instrumentation, optionally include `android-ui-test-generator` before `--agent` in both commands below. It covers Compose, Espresso, device selection and variant-specific evidence.
 
 ## Installation
 
