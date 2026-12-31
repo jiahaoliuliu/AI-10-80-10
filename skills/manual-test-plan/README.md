@@ -40,3 +40,5 @@ A pending check normally accompanies the draft. Carry mandatory checks forward t
 ## Verify the examples
 
 Run `python3 -B tests/test_examples.py -v` from this directory. The offline checks validate the example assessments against the expected outcomes. To evaluate an agent, supply only the [requests](examples/input.md) and ask for numbered Markdown responses with the same case numbers. Review decisions against the [scenarios](tests/scenarios.md). The automated example checks do not invoke a model.
+
+For Android, the optional `android-manual-test-plan` companion selects appropriate devices and can assist with explicitly requested sessions. Planning alone leaves devices untouched.

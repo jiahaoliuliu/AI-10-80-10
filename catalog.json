@@ -513,6 +513,28 @@
       ],
       "dependencies": {
         "required": [],
+        "optional": [
+          "android-manual-test-plan"
+        ]
+      },
+      "tools": []
+    },
+    {
+      "name": "android-manual-test-plan",
+      "title": "Plan and assist Android checks requiring human judgment",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 5
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
         "optional": []
       },
       "tools": []
