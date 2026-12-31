@@ -5,6 +5,8 @@ description: Create, extend or update automated integration tests for interactio
 
 # Generate focused integration tests
 
+For Android boundaries, use android-integration-test-generator when available. Pass the contract, existing evidence, module, variant and execution constraints. Reuse its tests and results. If absent, follow the workflow below using the project's own harness.
+
 ## 1. Identify the smallest useful boundary
 
 Resolve the requested change from supplied targets, requirements, approved plan or diff. Read repository guidance, existing tests, build configuration, schemas, fixtures and CI definitions. Discover the local framework and commands without assuming a language, runtime, hosting service or environment. Work from available local evidence if integrations are unavailable.
