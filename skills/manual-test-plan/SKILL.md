@@ -41,6 +41,8 @@ For affected Boolean gates, consider enabled, disabled, missing configuration, r
 
 ## 4. Write independent scenarios
 
+For Android-specific human checks, use android-manual-test-plan when available. Pass relevant risks, automation evidence, device constraints and existing IDs. Default to planning only and preserve the original authorization limits. Merge returned checks by outcome without duplicates. If unavailable, continue with the generic workflow.
+
 Use concise mode by default. Give one compact Markdown checklist item per human check, with short supporting instructions. Use detailed mode on request or for complex handoffs. Keep the same essential fields in both modes.
 
 1. Assign a stable MT identifier, descriptive title, criterion or risk, priority, mandatory status when known, execution status and reason human input is necessary.

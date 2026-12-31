@@ -1,0 +1,1 @@
+Plan only. On the Favorites debug build at abc1234, the indicator and accessible label passed instrumentation on an API 35 emulator. Retry is awaiting CI. Evaluate whether someone using TalkBack can tell that a save is pending. This is a core usability risk with no mandatory sign-off.
