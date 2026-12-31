@@ -41,6 +41,11 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
    - Check how the app handles a second tap with [unit-test-generator](skills/unit-test-generator/README.md) and count requests reaching the server with [integration-test-generator](skills/integration-test-generator/README.md).
    - Verify that users can retry a failed save with [ui-test-generator](skills/ui-test-generator/README.md).
    - Use [manual-test-plan](skills/manual-test-plan/README.md) for questions that need human judgment, such as whether users understand that a save is in progress.
+8. [Part 2, Step 5 — Test the Implementation (II)](https://medium.com/@jiahaoliuliu/the-10-80-10-rule-of-ai-part-2-step-5-test-the-implementation-ii-a6cac8b5f3ba) follows a pending Favorites save through a screen rotation and shows how four optional Android skills test the feature.
+   - Check that the ViewModel ignores a second tap while saving with [android-unit-test-generator](skills/android-unit-test-generator/README.md).
+   - Verify that a rejected save preserves existing favorites in Room with [android-integration-test-generator](skills/android-integration-test-generator/README.md).
+   - Test whether “Saving…” stays visible after activity recreation using Robolectric or instrumentation with [android-ui-test-generator](skills/android-ui-test-generator/README.md).
+   - Plan a check with [android-manual-test-plan](skills/android-manual-test-plan/README.md) to find out whether TalkBack users can tell that the save is still in progress.
 
 ## Install skills
 
