@@ -1,0 +1,48 @@
+---
+title: Middle 80% · Step 6 — Draft PR and CI sequence
+---
+sequenceDiagram
+    participant P as structured-pull-request
+    participant D as create-pull-request-description
+    participant C as create-pull-request
+    participant U as update-existing-pr
+    participant V as manage-pr-visual-evidence
+    participant M as monitor-pr-ci
+    participant F as diagnose-ci-failure
+    Note over P,F: Verify Step 5 evidence, the source and target revisions, and the scope of authorization.
+    P->>D: Prepare the title and description
+    D-->>P: Local proposal
+    Note over P,F: Stop here for preparation only. Continue with one verified target and permission to publish.
+    alt If no matching draft exists
+    P->>C: Create a draft for the tested revision
+    C-->>P: Verified draft, URL and head
+    else Otherwise, reuse the existing draft
+    P->>U: Reuse the matching draft and update only affected sections
+    U-->>P: Verified revision and preserved author edits
+    end
+    opt If visual evidence applies
+    P->>V: Check current assets and attach cleared media only when authorized
+    V-->>P: Verified placements, required gaps and optional omissions
+    end
+    loop Monitor the current revision until checks settle or monitoring pauses
+    P->>M: Check required jobs and deferred tests against the verified head
+    opt If a check fails or test evidence is incomplete
+    M->>F: Investigate the failed attempt
+    F-->>M: Cause, evidence and next action
+    end
+    M-->>P: Check results, diagnosis and recovery history
+    alt If a transient failure qualifies for an authorized retry
+    P->>M: Let the monitor retry the affected job within the shared budget
+    else If a code or test correction is authorized instead
+    Note over P,F: Return to Step 4 or 5, revalidate the change and verify the new remote revision.
+    P->>U: Refresh the same draft for the corrected revision
+    U-->>P: Verified update and affected evidence
+    opt If the correction affects visuals
+    P->>V: Recheck affected visuals and refresh approved replacements
+    V-->>P: Updated evidence status
+    end
+    else When checks settle or recovery is blocked
+    Note over P,F: Stop monitoring and report results, remaining risks and any unresolved blockers.
+    end
+    end
+    Note over P,F: Keep the PR in draft. Hand off to Step 7 only when required checks and evidence are satisfied.

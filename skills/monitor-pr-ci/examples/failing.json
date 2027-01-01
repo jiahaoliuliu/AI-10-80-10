@@ -1,0 +1,10 @@
+{
+  "request": "host/team/reports#12", "state": "open", "elapsed": 75,
+  "head": "h2", "base": "b1", "confirmed": ["h2", "b1"], "complete": true,
+  "required": ["build"], "deferred": {},
+  "jobs": [
+    {"key": "build", "run": "101", "attempt": 1, "head": "h2", "base": "b1", "current": true, "tested": "h2", "status": "failure", "cause": "transient_infrastructure", "incident": "build-runner-loss", "safe": true}
+  ],
+  "incidents": {"build-runner-loss": {"retries": 0, "rebases": 0, "in_flight": false}},
+  "rebase_used": false
+}

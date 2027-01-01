@@ -36,7 +36,7 @@ class ExampleTests(unittest.TestCase):
         skill = (ROOT / 'SKILL.md').read_text()
         self.assertIn('Only Step 6 may create or reuse a draft', skill)
         self.assertIn('Do not create or update a PR', skill)
-        for action in ['create-pull-request', 'append-pr-images', 'manual-test-plan']:
+        for action in ['create-pull-request', 'manage-pr-visual-evidence', 'manual-test-plan']:
             self.assertNotIn(action, skill)
 
     def test_test_timing_examples(self):

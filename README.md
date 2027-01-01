@@ -102,6 +102,18 @@ See the [skills guide](skills/README.md) for the expected structure.
 - [Plan remaining manual validation](skills/manual-test-plan/README.md) (optional, after automated testing)
   - Use [android-manual-test-plan](skills/android-manual-test-plan/README.md) for Android device selection and assisted human checks.
 
+#### Step 6 · Create the draft pull request and monitor CI
+
+- [Prepare or reuse a draft and follow CI](skills/structured-pull-request/README.md)
+  - Use [create-pull-request-description](skills/create-pull-request-description/README.md) to draft or revise the title and body without publishing (optional).
+  - Use [create-pull-request](skills/create-pull-request/README.md) to create and verify an authorized draft for a tested branch (optional).
+  - Use [update-existing-pr](skills/update-existing-pr/README.md) to synchronize an existing request while preserving author edits and review status (optional).
+  - Use [manage-pr-visual-evidence](skills/manage-pr-visual-evidence/README.md) to verify screenshots, recordings and diagrams and attach approved media to an existing request (optional).
+  - Use [monitor-pr-ci](skills/monitor-pr-ci/README.md) to check the current revision, verify deferred tests and watch CI with configurable recovery (optional).
+  - Use [diagnose-ci-failure](skills/diagnose-ci-failure/README.md) to trace failed checks to their likely cause and recommend the next action (optional).
+- [Flow chart](docs/diagrams/step-6.png) · [Mermaid source](docs/diagrams/step-6.mmd)
+- [Sequence diagram](docs/diagrams/step-6-sequence.png) · [Mermaid source](docs/diagrams/step-6-sequence.mmd)
+
 ## Contributing
 
 Add focused skills that help define, implement, or verify a concrete task. State prerequisites, expected inputs, workflow, and completion criteria. Keep credentials, private company instructions, and personal data out of contributions, and ensure you have permission to share any material you include.

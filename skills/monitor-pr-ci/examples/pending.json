@@ -1,0 +1,8 @@
+{
+  "request": "host/team/reports#12", "state": "open", "elapsed": 70,
+  "head": "h2", "base": "b1", "confirmed": ["h2", "b1"], "complete": true,
+  "required": ["build"], "deferred": {},
+  "jobs": [
+    {"key": "build", "run": "101", "attempt": 1, "head": "h2", "base": "b1", "current": true, "tested": "h2", "status": "in_progress"}
+  ]
+}

@@ -560,6 +560,157 @@
         "optional": []
       },
       "tools": []
+    },
+    {
+      "name": "structured-pull-request",
+      "title": "Prepare a draft pull request and monitor CI",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 6
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "create-pull-request-description",
+          "create-pull-request",
+          "update-existing-pr",
+          "monitor-pr-ci",
+          "diagnose-ci-failure",
+          "manage-pr-visual-evidence"
+        ]
+      },
+      "tools": []
+    },
+    {
+      "name": "create-pull-request-description",
+      "title": "Draft and validate a pull request description",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 6
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "create-pull-request",
+      "title": "Create and verify a draft pull request",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 6
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "update-existing-pr",
+      "title": "Update and verify an existing pull request",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 6
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "manage-pr-visual-evidence"
+        ]
+      },
+      "tools": []
+    },
+    {
+      "name": "monitor-pr-ci",
+      "title": "Monitor pull request CI and verify deferred tests",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 6
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "diagnose-ci-failure"
+        ]
+      },
+      "tools": []
+    },
+    {
+      "name": "diagnose-ci-failure",
+      "title": "Diagnose CI failures and recommend recovery",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 6
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "manage-pr-visual-evidence",
+      "title": "Manage visual evidence in pull and merge requests",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 6
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
     }
   ]
 }

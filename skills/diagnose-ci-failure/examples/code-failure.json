@@ -1,0 +1,20 @@
+{
+  "request": "team/app#42", "head": "h2", "base": "b1",
+  "jobs": [
+    {
+      "key": "integration", "run": "101", "attempt": 1, "tested": "h2",
+      "head": "h2", "base": "b1", "current": true, "status": "failed",
+      "log": "10:01:02 Assertion failed: expected 1 request, got 2\n10:01:03 Report generation failed",
+      "expected": ["Favorites.reopen"],
+      "tests": [{"id": "Favorites.reopen", "status": "failed", "expected": "1", "actual": "2", "frame": "Favorites.reopen", "duration": "0.12s"}],
+      "comparisons": [{"revision": "b1", "comparable": true, "diagnostic": "Passed"}],
+      "incident": "duplicate-save"
+    },
+    {
+      "key": "package", "run": "101", "attempt": 1, "tested": "h2",
+      "head": "h2", "base": "b1", "current": true, "status": "cancelled",
+      "blocked_by": "integration"
+    }
+  ],
+  "history": {"duplicate-save": []}, "history_complete": true
+}

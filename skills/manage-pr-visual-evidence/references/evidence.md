@@ -1,0 +1,18 @@
+# Inspect and present evidence
+
+## Review before publication
+
+1. Confirm the file is a readable, expected media type from an approved source. Check actual format, size, dimensions, host limits and file integrity. Avoid symlink escapes, active content, external resources and untrusted renderers. Inspect remote media only via trusted destinations within scope. Reject credential-bearing URLs, unsafe redirects, inaccessible links and short-lived links unsuitable for review.
+2. Inspect visible pixels, full animations, video transitions and audio, subtitles, embedded metadata, filenames, URLs and diagram source. Look for personal or customer data, accounts, location, notifications, internal hosts, tokens, logs and confidential content. Check rights and audience, including public forks. A single final frame or automated scan cannot clear an entire recording. If inspection is incomplete, hold the item and request a reviewable sanitized replacement. Recheck any approved derivative. Preserve originals.
+3. Match each claim to the implementation and test run. Record baseline and candidate revisions separately. A later commit calls for rechecking affected behavior, configuration, navigation, diagrams and data. Retain unaffected evidence when equivalence is supported. If an existing item exposes sensitive data, report the exposure privately without repeating it and seek authorized remediation. Removing Markdown alone may leave the upload accessible.
+
+## Choose a presentation
+
+- **Single state** — Show the relevant screen, output or error with concise alt text describing the meaningful result. Add a caption explaining its significance when needed. Use a labeled list if tables are unsupported or make labels illegible.
+- **Before and after** — Inspect both captures. Verify baseline versus candidate, comparable viewport, scale, theme, locale, data, account state and configuration. Use a two-column table only for comparable, readable pairs. Explain material differences or request a new capture. Do not infer the order from filenames.
+- **Boolean gate** — Compare Disabled and Enabled on the same build with only the gate changed. Confirm actual values. Avoid assumptions about experiments or user cohorts.
+- **Recording or GIF** — Check duration, compatibility, complete interaction, final frame and expected destination. Describe the path and visible outcome in a caption. A spinner cannot demonstrate success. Use a provider-supported standalone player outside tables, with a blank line after the caption. Distinguish a download from a verified player. Obtain agreement before substituting a different format.
+- **Sequence, flow or architecture** — Use the verified interaction supplied by the description workflow. Prefer readable native Mermaid where supported. For a stable background or unsupported rendering, use a trusted isolated renderer with external access disabled to produce an approved white-background PNG. Inspect the result. For wide charts show a compact overview and link the full version. Keep sanitized editable source when useful, for example in a collapsed text fence. Request missing logic from the author.
+- **Performance or regression** — Give units, axes, baseline, environment, sample window and relevant thresholds. For visual diffs include reference, actual and highlighted delta with equivalent inputs. Explain the observation in text without relying on color or claiming unsupported causation.
+
+Use the host's supported markup. Escape labels, table delimiters and link destinations. Avoid raw HTML when unsupported. Do not expose private paths, signed URLs or local review notes in public content.
