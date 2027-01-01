@@ -46,6 +46,12 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
    - Verify that a rejected save preserves existing favorites in Room with [android-integration-test-generator](skills/android-integration-test-generator/README.md).
    - Test whether “Saving…” stays visible after activity recreation using Robolectric or instrumentation with [android-ui-test-generator](skills/android-ui-test-generator/README.md).
    - Plan a check with [android-manual-test-plan](skills/android-manual-test-plan/README.md) to find out whether TalkBack users can tell that the save is still in progress.
+9. [Part 2, Step 6 — Create the Draft Pull Request and Monitor CI](https://jiahaoliuliu.com/the-10-80-10-rule-of-ai-part-2-step-6-create-the-draft-pull-request-and-monitor-ci-ea7302b80900) follows the Favorites draft PR through a failing landscape test and shows how seven platform-independent skills prepare it for internal review.
+   - Coordinate the workflow with [structured-pull-request](skills/structured-pull-request/README.md) using the test results and outstanding checks from Step 5.
+   - Explain why “Saving…” should stay visible during rotation with [create-pull-request-description](skills/create-pull-request-description/README.md).
+   - Open a draft with [create-pull-request](skills/create-pull-request/README.md) or refresh the existing one with [update-existing-pr](skills/update-existing-pr/README.md) while preserving the author’s edits.
+   - Verify and attach the approved recording with [manage-pr-visual-evidence](skills/manage-pr-visual-evidence/README.md).
+   - Confirm that CI ran the landscape test on the latest commit with [monitor-pr-ci](skills/monitor-pr-ci/README.md) and investigate the race between the server response and the test assertion with [diagnose-ci-failure](skills/diagnose-ci-failure/README.md).
 
 ## Install skills
 
