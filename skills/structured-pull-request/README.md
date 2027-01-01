@@ -4,6 +4,8 @@ Step 6 turns Step 5 evidence into a draft pull request or merge request and foll
 
 When installed, the optional `create-pull-request-description` skill prepares the title and body from the same evidence. Without it, Step 6 uses its bundled guide.
 
+The optional `create-pull-request` skill checks for existing requests, publishes an authorized new draft and verifies it before Step 6 follows CI. Both helpers can be installed independently.
+
 ## Try it
 
 - “Prepare a PR description from my current diff and the testing report. Do not publish.”

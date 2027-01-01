@@ -106,6 +106,7 @@ See the [skills guide](skills/README.md) for the expected structure.
 
 - [Prepare or reuse a draft and follow CI](skills/structured-pull-request/README.md)
   - Use [create-pull-request-description](skills/create-pull-request-description/README.md) to draft or revise the title and body without publishing (optional).
+  - Use [create-pull-request](skills/create-pull-request/README.md) to create and verify an authorized draft for a tested branch (optional).
 - [Flow chart](docs/diagrams/step-6.png) · [Mermaid source](docs/diagrams/step-6.mmd)
 - [Skill flow](docs/diagrams/step-6-sequence.png) · [Mermaid source](docs/diagrams/step-6-sequence.mmd)
 

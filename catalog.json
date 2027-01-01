@@ -578,7 +578,8 @@
       "dependencies": {
         "required": [],
         "optional": [
-          "create-pull-request-description"
+          "create-pull-request-description",
+          "create-pull-request"
         ]
       },
       "tools": []
@@ -586,6 +587,26 @@
     {
       "name": "create-pull-request-description",
       "title": "Draft and validate a pull request description",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 6
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "create-pull-request",
+      "title": "Create and verify a draft pull request",
       "placements": [
         {
           "stage": "middle-80",

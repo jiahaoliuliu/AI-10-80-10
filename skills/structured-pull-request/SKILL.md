@@ -38,6 +38,8 @@ Search by both repository identities, source and base branches, then verify the 
 - Multiple candidates or a ready request — Ask which target or action is intended. Preserve readiness. A separately authorized edit of a ready request must not change its state. Do not claim a draft handoff.
 - No publication permission — Return the proposal and stop unless an authorized read-only action remains.
 
+For a new draft, give `create-pull-request` the verified source and target, tested revision, Step 5 evidence, public title and body, lookup result and exact permissions when available. Let it own the publication attempt and readback. Reuse the verified result. On an uncertain outcome reconcile by reading the host, never by creating again. Apply the following safeguards whether delegated or performed directly.
+
 Immediately before writing, repeat the lookup and compare head, base, state and latest title/body with the inspected snapshot. Use conditional writes when supported. Reconcile concurrent edits or stop if a safe merge is unclear. Create only as draft or equivalent. On timeout, look up the result before any retry. Read back the URL, state, target, head and content. If verification fails, report uncertainty and stop further writes.
 
 ## 4. Monitor current CI
