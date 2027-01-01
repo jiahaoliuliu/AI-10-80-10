@@ -102,6 +102,12 @@ See the [skills guide](skills/README.md) for the expected structure.
 - [Plan remaining manual validation](skills/manual-test-plan/README.md) (optional, after automated testing)
   - Use [android-manual-test-plan](skills/android-manual-test-plan/README.md) for Android device selection and assisted human checks.
 
+#### Step 6 · Create the draft pull request and monitor CI
+
+- [Prepare or reuse a draft and follow CI](skills/structured-pull-request/README.md)
+- [Flow chart](docs/diagrams/step-6.png) · [Mermaid source](docs/diagrams/step-6.mmd)
+- [Skill flow](docs/diagrams/step-6-sequence.png) · [Mermaid source](docs/diagrams/step-6-sequence.mmd)
+
 ## Contributing
 
 Add focused skills that help define, implement, or verify a concrete task. State prerequisites, expected inputs, workflow, and completion criteria. Keep credentials, private company instructions, and personal data out of contributions, and ensure you have permission to share any material you include.

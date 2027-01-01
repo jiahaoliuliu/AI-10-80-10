@@ -1,0 +1,13 @@
+# Structured pull request
+
+Step 6 turns Step 5 evidence into a draft pull request or merge request and follows CI through to internal review. Use it with any application stack. Live operations need authorized access to the relevant host and CI service. Without access, prepare copyable Markdown and identify remaining work.
+
+## Try it
+
+- “Prepare a PR description from my current diff and the testing report. Do not publish.”
+- “Create or update the draft for this tested branch, then follow CI. Report failures without rerunning anything.”
+- “Check this merge request once. Do not change anything.”
+
+Provide an issue or branch, the intended target and any execution limits. A standalone request works without the preceding skills. The agent checks available evidence before claiming readiness. The host’s draft capability and project rules determine which actions are possible.
+
+The [description guide](assets/pr-description.md) includes the general logic, an interaction sequence, optional visual evidence immediately after the changes, and an opt-in AI disclosure. Commit history stays in the hosting service. The [example request](examples/input.md) and [example result](examples/output.md) illustrate a draft with an existing comparison. See the [behavioral checks](tests/scenarios.md) for recovery and stop conditions.

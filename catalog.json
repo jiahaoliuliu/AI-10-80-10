@@ -560,6 +560,26 @@
         "optional": []
       },
       "tools": []
+    },
+    {
+      "name": "structured-pull-request",
+      "title": "Prepare a draft pull request and monitor CI",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 6
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
     }
   ]
 }
