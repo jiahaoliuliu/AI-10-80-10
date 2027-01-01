@@ -1,0 +1,10 @@
+{
+  "request": "host/team/reports#12", "state": "open", "elapsed": 240,
+  "head": "h2", "base": "b1", "confirmed": ["h2", "b1"], "complete": true,
+  "required": ["build"], "deferred": {"ui": ["export.retry"]},
+  "future": ["review-suite"],
+  "jobs": [
+    {"key": "build", "run": "101", "attempt": 1, "head": "h2", "base": "b1", "current": true, "tested": "h2", "status": "success"},
+    {"key": "ui", "run": "102", "attempt": 1, "head": "h2", "base": "b1", "current": true, "tested": "m2", "mapping": ["m2", "h2", "b1"], "status": "passed", "tests": {"export.retry": "passed"}}
+  ]
+}

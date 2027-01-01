@@ -580,7 +580,8 @@
         "optional": [
           "create-pull-request-description",
           "create-pull-request",
-          "update-existing-pr"
+          "update-existing-pr",
+          "monitor-pr-ci"
         ]
       },
       "tools": []
@@ -628,6 +629,26 @@
     {
       "name": "update-existing-pr",
       "title": "Update and verify an existing pull request",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 6
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "monitor-pr-ci",
+      "title": "Monitor pull request CI and verify deferred tests",
       "placements": [
         {
           "stage": "middle-80",
