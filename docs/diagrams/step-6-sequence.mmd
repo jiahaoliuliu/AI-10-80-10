@@ -1,42 +1,48 @@
 ---
-title: Middle 80% · Step 6 — Create the draft PR and monitor CI
+title: Middle 80% · Step 6 — Draft PR and CI sequence
 ---
-flowchart TD
-    A("Review Step 5 results and remote revision") --> B("structured-pull-request")
-    B --> C("create-pull-request-description")
-    C --> D{{"Publication authorized?"}}
-    D -->|No| E(["Keep proposal local"])
-    D -->|Yes| F{{"Existing draft PR?"}}
-    F -->|Yes| G("update-existing-pr")
-    F -->|No| H("create-pull-request")
-    G --> I("monitor-pr-ci")
-    H --> I
-    I --> J{{"CI passed and evidence complete?"}}
-    J -->|No| K("diagnose-ci-failure")
-    K --> L{{"Recovery authorized?"}}
-    L -->|No| M("Developer resolves the blocker")
-    L -->|Yes| N("Fix or retry, then revalidate")
-    N --> A
-    J -->|Yes| O("Report results and remaining risks")
-    O --> P{{"Save results to notes?"}}
-    P -->|Yes| Q("Update task note")
-    Q --> R(["Draft verified"])
-    P -->|No| R
-    R --> S(["Step 7 · Internal review"])
-    subgraph Legend
-      WA(Workflow action)
-      AI(AI skill)
-      DE{{Decision}}
-      HI(Human input)
-      CO([Completed stage])
+sequenceDiagram
+    participant P as structured-pull-request
+    participant D as create-pull-request-description
+    participant C as create-pull-request
+    participant U as update-existing-pr
+    participant V as manage-pr-visual-evidence
+    participant M as monitor-pr-ci
+    participant F as diagnose-ci-failure
+    Note over P,F: Verify Step 5 evidence, the source and target revisions, and the scope of authorization.
+    P->>D: Prepare the title and description
+    D-->>P: Local proposal
+    Note over P,F: Stop here for preparation only. Continue with one verified target and permission to publish.
+    alt If no matching draft exists
+    P->>C: Create a draft for the tested revision
+    C-->>P: Verified draft, URL and head
+    else Otherwise, reuse the existing draft
+    P->>U: Reuse the matching draft and update only affected sections
+    U-->>P: Verified revision and preserved author edits
     end
-    classDef action fill:#eef2ff,stroke:#818cf8,color:#312e81
-    classDef skill fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef decision fill:#fae8ff,stroke:#c026d3,color:#701a75
-    classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class A,N,O,Q,WA action
-    class B,C,G,H,I,K,AI skill
-    class D,F,J,L,P,DE decision
-    class M,HI human
-    class E,R,S,CO done
+    opt If visual evidence applies
+    P->>V: Check current assets and attach cleared media only when authorized
+    V-->>P: Verified placements, required gaps and optional omissions
+    end
+    loop Monitor the current revision until checks settle or monitoring pauses
+    P->>M: Check required jobs and deferred tests against the verified head
+    opt If a check fails or test evidence is incomplete
+    M->>F: Investigate the failed attempt
+    F-->>M: Cause, evidence and next action
+    end
+    M-->>P: Check results, diagnosis and recovery history
+    alt If a transient failure qualifies for an authorized retry
+    P->>M: Let the monitor retry the affected job within the shared budget
+    else If a code or test correction is authorized instead
+    Note over P,F: Return to Step 4 or 5, revalidate the change and verify the new remote revision.
+    P->>U: Refresh the same draft for the corrected revision
+    U-->>P: Verified update and affected evidence
+    opt If the correction affects visuals
+    P->>V: Recheck affected visuals and refresh approved replacements
+    V-->>P: Updated evidence status
+    end
+    else When checks settle or recovery is blocked
+    Note over P,F: Stop monitoring and report results, remaining risks and any unresolved blockers.
+    end
+    end
+    Note over P,F: Keep the PR in draft. Hand off to Step 7 only when required checks and evidence are satisfied.

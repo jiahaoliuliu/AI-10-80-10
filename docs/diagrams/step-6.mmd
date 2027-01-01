@@ -2,30 +2,61 @@
 title: Middle 80% · Step 6 — Create the draft PR and monitor CI
 ---
 flowchart TD
-    A("structured-pull-request") --> B("Resolve scope, repository, branch and revision")
-    B --> C{{"Monitor only?"}}
-    C -->|Yes| R("Inspect existing request without writes")
-    R --> S(["Report status or continue watching"])
-    C -->|No| D("Read Step 5 evidence or reconstruct it")
-    D --> E("Prepare rationale, changes, sequence and test evidence")
-    E --> F{{"Publication requested and authorized?"}}
-    F -->|No| G(["Prepared locally"])
-    F -->|Yes| H{{"Local checks and remote revision verified?"}}
-    H -->|No| I("Return to Step 4 or 5 or resolve missing evidence")
-    H -->|Yes| J("Match source, target and open drafts")
-    J --> K{{"Safe to create or update?"}}
-    K -->|No| L("Clarify target or resolve conflicting edits")
-    K -->|Yes| M("Create or reuse one draft and verify it")
-    M --> N("Monitor checks for the current head")
-    N --> O{{"Required CI and deferred evidence satisfied?"}}
-    O -->|No| P("Inspect the job and test reports")
-    P --> Q{{"Safe authorized recovery within limits?"}}
-    Q -->|No| T("Report failure or blocker and stop")
-    Q -->|Retry| N
-    Q -->|Correction| U("Correct in Step 4 or 5 and revalidate the push")
-    U --> D
-    O -->|Yes| V("Report results, risks and any approved note")
-    V --> W(["Ready for Step 7 · Internal review"])
+    P("structured-pull-request")
+    Mode{{"Monitor only?"}}
+    Watch("Inspect or watch the PR with monitor-pr-ci")
+    Status(["Report status or continue watching"])
+    Check("Check Step 5 results, diff and remote refs")
+    D("create-pull-request-description")
+    Publish{{"Publication authorized?"}}
+    Local(["Keep proposal local"])
+    Safe{{"Checks passed and target verified?"}}
+    Resolve("Resolve gaps or clarify the target")
+    Draft{{"Matching draft exists?"}}
+    U("update-existing-pr")
+    C("create-pull-request")
+    Verify("Verify the draft, body and revision")
+    Visual{{"Visual evidence relevant?"}}
+    V("manage-pr-visual-evidence")
+    M("monitor-pr-ci")
+    Pass{{"Required CI and deferred tests satisfied?"}}
+    F("diagnose-ci-failure")
+    Recover{{"Safe recovery within authority and limits?"}}
+    Stop("Report blocker for developer action")
+    Required{{"Required visuals verified for Step 7?"}}
+    Report("Report risks and update notes if approved")
+    Ready(["Step 7 · Internal review"])
+    Fix("Correct in Step 4 or 5, then verify the push")
+    Gap("Supply missing evidence")
+    P --> Mode
+    Mode -->|Yes| Watch
+    Watch --> Status
+    Mode -->|No| Check
+    Check --> D
+    D --> Publish
+    Publish -->|No| Local
+    Publish -->|Yes| Safe
+    Safe -->|No| Resolve
+    Safe -->|Yes| Draft
+    Draft -->|Yes| U
+    Draft -->|No| C
+    U --> Verify
+    C --> Verify
+    Verify --> Visual
+    Visual -->|Yes| V
+    Visual -->|No| M
+    V --> M
+    M --> Pass
+    Pass -->|No| F
+    F --> Recover
+    Recover -->|No| Stop
+    Recover -->|Retry| M
+    Recover -->|Fix| Fix
+    Fix --> Check
+    Pass -->|Yes| Required
+    Required -->|Yes| Report
+    Report --> Ready
+    Required -->|No| Gap
     subgraph Legend
       WA(Workflow action)
       AI(AI skill)
@@ -38,8 +69,8 @@ flowchart TD
     classDef decision fill:#fae8ff,stroke:#c026d3,color:#701a75
     classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
     classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class A,AI skill
-    class B,D,E,J,M,N,P,R,U,V,WA action
-    class C,F,H,K,O,Q,DE decision
-    class I,L,T,HI human
-    class G,S,W,CO done
+    class WA,Watch,Check,Verify,Report,Fix action
+    class AI,P,D,U,C,V,M,F skill
+    class DE,Mode,Publish,Safe,Draft,Visual,Pass,Recover,Required decision
+    class HI,Resolve,Stop,Gap human
+    class CO,Status,Local,Ready done
