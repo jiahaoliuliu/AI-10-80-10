@@ -579,7 +579,8 @@
         "required": [],
         "optional": [
           "create-pull-request-description",
-          "create-pull-request"
+          "create-pull-request",
+          "update-existing-pr"
         ]
       },
       "tools": []
@@ -607,6 +608,26 @@
     {
       "name": "create-pull-request",
       "title": "Create and verify a draft pull request",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 6
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "update-existing-pr",
+      "title": "Update and verify an existing pull request",
       "placements": [
         {
           "stage": "middle-80",
