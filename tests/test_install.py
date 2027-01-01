@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIRST_TEN = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
           'update-jira-ticket', 'start-jira-task', 'structured-planning',
           'rfc-review', 'grill-with-docs'}
-MIDDLE_EIGHTY = {'diagnose-ci-failure', 'monitor-pr-ci', 'update-existing-pr', 'create-pull-request', 'create-pull-request-description', 'structured-pull-request',
+MIDDLE_EIGHTY = {'manage-pr-visual-evidence', 'diagnose-ci-failure', 'monitor-pr-ci', 'update-existing-pr', 'create-pull-request', 'create-pull-request-description', 'structured-pull-request',
                  'android-integration-test-generator', 'android-manual-test-plan', 'manual-test-plan', 'android-ui-test-generator', 'android-unit-test-generator', 'ui-test-generator', 'integration-test-generator', 'unit-test-generator', 'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
                  'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
                  'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
@@ -261,8 +261,8 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, child = 'structured-pull-request', 'create-pull-request-description'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='y\nn\nn\nn\nn\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='n\nn\nn\nn\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='y\nn\nn\nn\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='n\nn\nn\nn\nn\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child} for {parent}', log)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
@@ -272,8 +272,8 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, child = 'structured-pull-request', 'create-pull-request'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='n\ny\nn\nn\nn\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='y\ny\nn\nn\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='n\ny\nn\nn\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='y\ny\nn\nn\nn\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child} for {parent}', log)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
@@ -284,8 +284,8 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, child = 'structured-pull-request', 'update-existing-pr'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\nn\nn\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='y\ny\ny\nn\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\nn\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='y\ny\ny\nn\nn\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child} for {parent}', log)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
@@ -296,8 +296,8 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, child = 'structured-pull-request', 'monitor-pr-ci'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='n\nn\nn\ny\nn\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='y\ny\ny\ny\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\nn\ny\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='y\ny\ny\nn\ny\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child} for {parent}', log)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
@@ -309,12 +309,32 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, monitor, child = 'structured-pull-request', 'monitor-pr-ci', 'diagnose-ci-failure'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='n\nn\nn\ny\ny\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\nn\ny\ny\nn\ny\n')
         self.cli(monitor, '--agent', 'claude-code', answer='y\ny\n')
         # Assert
         self.assertEqual(log.count(f'Include optional {child} for '), 1)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, monitor, child})
         self.assertEqual({p.name for p in self.claude.iterdir()}, {monitor, child})
+
+    def test_optional_visual_evidence(self):
+        # Arrange
+        parent, updater, media = 'structured-pull-request', 'update-existing-pr', 'manage-pr-visual-evidence'
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\ny\nn\nn\ny\n')
+        self.cli(updater, '--agent', 'claude-code', answer='y\ny\n')
+        # Assert
+        self.assertEqual(log.count(f'Include optional {media} for '), 1)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, updater, media})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {updater, media})
+
+    def test_visual_evidence_standalone(self):
+        # Arrange
+        name = 'manage-pr-visual-evidence'
+        # Act
+        self.cli(name, '--agent', 'codex', '--yes')
+        # Assert
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
+        self.assertEqual(contents(ROOT / 'skills' / name), contents(self.codex / name))
 
     def test_ci_diagnosis_standalone(self):
         # Arrange

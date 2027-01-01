@@ -10,6 +10,8 @@ The optional `monitor-pr-ci` helper checks the live revision and deferred tests.
 
 The optional `diagnose-ci-failure` skill compares job evidence, baseline results and approved behavior. It returns a diagnosis and next action using the same incident history. The monitor owns infrastructure recovery.
 
+The optional `manage-pr-visual-evidence` skill checks screenshots, recordings and diagrams against the current change. Explicit media permission lets it update cleared attachments on the verified request. Missing required views block their review gate. Optional gaps are reported separately.
+
 ## Try it
 
 - “Prepare a PR description from my current diff and the testing report. Do not publish.”

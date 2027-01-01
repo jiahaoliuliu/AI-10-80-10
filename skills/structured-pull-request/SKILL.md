@@ -29,7 +29,7 @@ Before publishing, confirm the tested changes match the remote source head and i
 
 ## 3. Prepare the description and resolve the target
 
-When available, pass the verified comparison, approved scope, issue, template, existing text, visual references and Step 5 evidence to `create-pull-request-description`. Use its title and body once. Keep private notes out of the request and resolve material discrepancies before publication. If unavailable, compose locally using the repository template and the [description guide and fallback](assets/pr-description.md). Explain the problem, why it matters, the general logic of the solution and the trade-offs. Include a sequence diagram of the changed interaction. Keep approved visual evidence immediately after What changed in the fallback. Preserve existing visual references. Do not capture, upload or publish new media. Include AI assistance only if requested or required by policy. Never add implementation history.
+When available, pass the verified comparison, approved scope, issue, template, existing text, visual references and Step 5 evidence to `create-pull-request-description`. Use its title and body once. Keep private notes out of the request and resolve material discrepancies before publication. If unavailable, compose locally using the repository template and the [description guide and fallback](assets/pr-description.md). Explain the problem, why it matters, the general logic of the solution and the trade-offs. Include a sequence diagram of the changed interaction. Keep approved visual evidence immediately after What changed in the fallback. Preserve existing visual references. During composition, leave new media out of the public proposal. Check visual requirements before creating the draft. If policy requires attached evidence at creation and no verified reference is available, keep the proposal local. Include AI assistance only if requested or required by policy. Never add implementation history.
 
 Search by both repository identities, source and base branches, then verify the exact head. Check the supplied URL or number when present.
 
@@ -43,6 +43,12 @@ For an authorized update, pass the matched request ID, verified refs, current te
 For a new draft, give `create-pull-request` the verified source and target, tested revision, Step 5 evidence, public title and body, lookup result and exact permissions when available. Let it own the publication attempt and readback. Reuse the verified result. On an uncertain outcome reconcile by reading the host, never by creating again. Apply the following safeguards whether delegated or performed directly.
 
 Immediately before writing, repeat the lookup and compare head, base, state and latest title/body with the inspected snapshot. Use conditional writes when supported. Reconcile concurrent edits or stop if a safe merge is unclear. Create only as draft or equivalent. On timeout, look up the result before any retry. Read back the URL, state, target, head and content. If verification fails, report uncertainty and stop further writes.
+
+### Visual evidence after draft verification
+
+When visual evidence is relevant, pass the verified request, comparison, Step 5 artifacts, applicable requirements and permissions to the optional `manage-pr-visual-evidence` skill. Assign one media writer. Reuse any verified work returned by `update-existing-pr` and carry forward asset receipts and retry counts. Media publication permission enables automatic updates of cleared items, including stale AI-managed entries. Without it, inspect or prepare only. Never capture or upload directly. If the helper is absent, keep approved references, identify missing evidence and offer manual steps.
+
+Recheck affected visuals after corrections. Carry mandatory evidence gaps into the applicable gate, blocking Step 7 if due and unresolved even when CI passes. Optional omissions alone do not block. Reconcile uncertain edits before more writes. Continue independent CI observation within scope.
 
 ## 4. Monitor current CI
 
