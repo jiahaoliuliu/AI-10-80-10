@@ -581,7 +581,8 @@
           "create-pull-request-description",
           "create-pull-request",
           "update-existing-pr",
-          "monitor-pr-ci"
+          "monitor-pr-ci",
+          "diagnose-ci-failure"
         ]
       },
       "tools": []
@@ -649,6 +650,28 @@
     {
       "name": "monitor-pr-ci",
       "title": "Monitor pull request CI and verify deferred tests",
+      "placements": [
+        {
+          "stage": "middle-80",
+          "step": 6
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "diagnose-ci-failure"
+        ]
+      },
+      "tools": []
+    },
+    {
+      "name": "diagnose-ci-failure",
+      "title": "Diagnose CI failures and recommend recovery",
       "placements": [
         {
           "stage": "middle-80",

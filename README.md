@@ -109,6 +109,7 @@ See the [skills guide](skills/README.md) for the expected structure.
   - Use [create-pull-request](skills/create-pull-request/README.md) to create and verify an authorized draft for a tested branch (optional).
   - Use [update-existing-pr](skills/update-existing-pr/README.md) to synchronize an existing request while preserving author edits and review status (optional).
   - Use [monitor-pr-ci](skills/monitor-pr-ci/README.md) to check the current revision, verify deferred tests and watch CI with configurable recovery (optional).
+  - Use [diagnose-ci-failure](skills/diagnose-ci-failure/README.md) to trace failed checks to their likely cause and recommend the next action (optional).
 - [Flow chart](docs/diagrams/step-6.png) · [Mermaid source](docs/diagrams/step-6.mmd)
 - [Skill flow](docs/diagrams/step-6-sequence.png) · [Mermaid source](docs/diagrams/step-6-sequence.mmd)
 

@@ -8,6 +8,8 @@ The optional `create-pull-request` skill checks for existing requests, publishes
 
 The optional `monitor-pr-ci` helper checks the live revision and deferred tests. A status question is read-only. During an active watch, safe recovery is enabled by default within your permissions. Say “observe only” or disable retries, stalled-job restarts or conflict rebases individually. The default watch lasts up to 60 minutes with two retries per incident and one rebase attempt per watch.
 
+The optional `diagnose-ci-failure` skill compares job evidence, baseline results and approved behavior. It returns a diagnosis and next action using the same incident history. The monitor owns infrastructure recovery.
+
 ## Try it
 
 - “Prepare a PR description from my current diff and the testing report. Do not publish.”

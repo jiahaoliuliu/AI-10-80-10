@@ -1,0 +1,9 @@
+{
+  "request": "team/app#42", "head": "h2", "base": "b1",
+  "jobs": [{
+    "key": "unit", "run": "103", "attempt": 2, "tested": "h2",
+    "head": "h2", "base": "b1", "current": true, "status": "passed",
+    "expected": ["Favorites.empty"],
+    "junit": "<testsuite><testcase classname='Favorites' name='empty'><flakyFailure message='Expected empty list'/></testcase></testsuite>"
+  }]
+}

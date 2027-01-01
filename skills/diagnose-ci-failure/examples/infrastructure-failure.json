@@ -1,0 +1,14 @@
+{
+  "request": "team/app#42", "head": "h2", "base": "b1",
+  "jobs": [{
+    "key": "build", "run": "102", "attempt": 2, "tested": "h2",
+    "head": "h2", "base": "b1", "current": true, "status": "failed",
+    "log": "10:12:01 Runner terminated by provider during host maintenance",
+    "comparisons": [{"revision": "h2", "comparable": true, "diagnostic": "10:10:30 Runner terminated by provider during host maintenance"}],
+    "incident": "runner-loss"
+  }],
+  "history": {"runner-loss": [
+    {"id": "op1", "kind": "retry", "revision": "h2", "hypothesis": "Transient host maintenance", "action": "Retry isolated build", "result": "failed"}
+  ]},
+  "history_complete": true
+}

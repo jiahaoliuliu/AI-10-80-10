@@ -12,7 +12,7 @@ flowchart TD
     G --> I("monitor-pr-ci")
     H --> I
     I --> J{{"CI passed and evidence complete?"}}
-    J -->|No| K("ci-failure-triage")
+    J -->|No| K("diagnose-ci-failure")
     K --> L{{"Recovery authorized?"}}
     L -->|No| M("Developer resolves the blocker")
     L -->|Yes| N("Fix or retry, then revalidate")

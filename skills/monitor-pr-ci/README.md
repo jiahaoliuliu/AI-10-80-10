@@ -9,6 +9,8 @@ Check one pull or merge request or follow its current revision through CI. The m
 
 An active watch defaults to 60 minutes. Confirmed transient reruns and isolated stalled-job replacements share two automatic attempts per incident. A proven conflict blocker can trigger one safe rebase attempt per watch. All three are enabled by default within granted authority. Read the [recovery safeguards](references/monitoring-policy.md) before enabling writes. No forced pushes, blind retries or automatic workflow cancellation.
 
+The optional `diagnose-ci-failure` skill compares job evidence, baseline results and approved behavior. It returns a diagnosis and next action using the same incident history. The monitor owns infrastructure recovery.
+
 ## Evaluate a snapshot
 
 From this directory, run the standard-library Python helper with normalized input.
