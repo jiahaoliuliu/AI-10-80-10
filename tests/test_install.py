@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIRST_TEN = {'onboard-me', 'loop-me-in', 'grill-me', 'create-jira-ticket',
           'update-jira-ticket', 'start-jira-task', 'structured-planning',
           'rfc-review', 'grill-with-docs'}
-MIDDLE_EIGHTY = {'structured-pull-request', 'android-integration-test-generator', 'android-manual-test-plan', 'manual-test-plan', 'android-ui-test-generator', 'android-unit-test-generator', 'ui-test-generator', 'integration-test-generator', 'unit-test-generator', 'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
+MIDDLE_EIGHTY = {'create-pull-request-description', 'structured-pull-request', 'android-integration-test-generator', 'android-manual-test-plan', 'manual-test-plan', 'android-ui-test-generator', 'android-unit-test-generator', 'ui-test-generator', 'integration-test-generator', 'unit-test-generator', 'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
                  'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
                  'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY
@@ -255,6 +255,17 @@ class InstallTests(unittest.TestCase):
         self.cli(name, '--agent', 'codex', '--yes')
         self.assertEqual({p.name for p in self.codex.iterdir()}, {name})
         self.assertIn('identical', self.cli(name, '--agent', 'codex', '--dry-run'))
+
+    def test_optional_pr_description(self):
+        # Arrange
+        parent, child = 'structured-pull-request', 'create-pull-request-description'
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer='y\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='n\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {child} for {parent}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {parent})
 
     def test_testing_standalone(self):
         name = 'structured-testing'

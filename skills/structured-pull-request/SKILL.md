@@ -29,7 +29,7 @@ Before publishing, confirm the tested changes match the remote source head and i
 
 ## 3. Prepare the description and resolve the target
 
-Use the repository template first. Apply the [description guide and fallback](assets/pr-description.md) to compose the title and body. Explain the problem, why it matters, the general logic of the solution and the trade-offs. Include a sequence diagram of the changed interaction. Keep approved visual evidence immediately after What changed in the fallback. Preserve existing visual references. Do not capture, upload or publish new media. Include AI assistance only if requested or required by policy. Never add implementation history.
+When available, pass the verified comparison, approved scope, issue, template, existing text, visual references and Step 5 evidence to `create-pull-request-description`. Use its title and body once. Keep private notes out of the request and resolve material discrepancies before publication. If unavailable, compose locally using the repository template and the [description guide and fallback](assets/pr-description.md). Explain the problem, why it matters, the general logic of the solution and the trade-offs. Include a sequence diagram of the changed interaction. Keep approved visual evidence immediately after What changed in the fallback. Preserve existing visual references. Do not capture, upload or publish new media. Include AI assistance only if requested or required by policy. Never add implementation history.
 
 Search by both repository identities, source and base branches, then verify the exact head. Check the supplied URL or number when present.
 

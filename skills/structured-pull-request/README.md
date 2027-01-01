@@ -2,6 +2,8 @@
 
 Step 6 turns Step 5 evidence into a draft pull request or merge request and follows CI through to internal review. Use it with any application stack. Live operations need authorized access to the relevant host and CI service. Without access, prepare copyable Markdown and identify remaining work.
 
+When installed, the optional `create-pull-request-description` skill prepares the title and body from the same evidence. Without it, Step 6 uses its bundled guide.
+
 ## Try it
 
 - “Prepare a PR description from my current diff and the testing report. Do not publish.”
