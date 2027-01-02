@@ -52,6 +52,13 @@ The percentages are a guideline, not a fixed time budget. Discovery and verifica
    - Open a draft with [create-pull-request](skills/create-pull-request/README.md) or refresh the existing one with [update-existing-pr](skills/update-existing-pr/README.md) while preserving the author’s edits.
    - Verify and attach the approved recording with [manage-pr-visual-evidence](skills/manage-pr-visual-evidence/README.md).
    - Confirm that CI ran the landscape test on the latest commit with [monitor-pr-ci](skills/monitor-pr-ci/README.md) and investigate the race between the server response and the test assertion with [diagnose-ci-failure](skills/diagnose-ci-failure/README.md).
+10. [Part 3, Step 7 — Review the Implementation](https://jiahaoliuliu.com/the-10-80-10-rule-of-ai-part-3-step-7-review-the-implementation-59ca1211d389) shows how a rejected save can leave an item in Favorites even when every CI check passes.
+    - Compare the implementation with the approved plan and acceptance criteria using [structured-review](skills/structured-review/README.md).
+    - Distinguish the draft PR from an unpublished local fix with [review-pr-locally](skills/review-pr-locally/README.md).
+    - Trace the missing rollback with [review-code-changes](skills/review-code-changes/README.md) and check whether a test would catch it with [review-test-coverage](skills/review-test-coverage/README.md).
+    - Spot a clipped title when Favorites is disabled with [review-ui-changes](skills/review-ui-changes/README.md).
+    - Verify who owns the new Favorites module with [review-code-ownership](skills/review-code-ownership/README.md).
+    - For Android, optionally extend these checks with [android-code-review](skills/android-code-review/README.md), [android-test-coverage-review](skills/android-test-coverage-review/README.md) and [android-ui-review](skills/android-ui-review/README.md).
 
 ## Install skills
 
