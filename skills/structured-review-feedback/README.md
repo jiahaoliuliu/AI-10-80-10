@@ -1,0 +1,17 @@
+# Monitor and address PR feedback
+
+Step 9 starts with an existing request prepared for peer review. It ends with a verified decision about whether Step 10 can start. It never merges.
+
+| Ask | Expected behavior |
+|---|---|
+| What is blocking PR 42? | One private assessment with evidence. |
+| Watch PR 42 for two hours. | Read-only checks and alerts. No edits, even for simple conflicts. |
+| Run full Step 9 for PR 42. Allow ordinary pushes. Ask before resolving conflicts. | Check each comment, request decisions by ID and validate approved work. Wait for conflict approval. |
+| Approve corrections 1 and 4. Draft replies for 2 and 3. | Implement only the named proposals. Show drafts privately. |
+| Post the exact replies R2 and R3. | Verify and post those previews once if still applicable. Leave conversations open. |
+
+Use an authenticated provider integration for live status. Without one, request a manual checklist. A background watch needs persistent execution. The default watch checks every five minutes for up to four hours. The skill works without companion skills. Its helper names describe optional roles, including planned Step 9 specialists.
+
+In full mode, safe conflict resolution is automatic by default after notification. Choose approval-required mode per request, repository or globally. Feedback corrections always need approval. Posting a reply and resolving a thread each need their own permission. Ask to save significant decisions in an existing note, or disable notes.
+
+See the [instructions](SKILL.md), [operating rules](references.md), [Favorites walkthrough](examples/favorites.md) and [behavioral scenarios](tests/scenarios.md).

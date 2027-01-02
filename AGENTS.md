@@ -26,3 +26,4 @@ Read [the project decisions](docs/decisions.md) for the full requirements and ra
 - Step 7 defaults to read-only inspection for standalone reviews and balanced corrections for full workflows. Preserve platform checks, revalidate corrections and require developer sign-off on the current comparison before Step 8. See decision 30.
 - Step 8 separates internal approval from permission to mark ready and notify reviewers. Check CI on both sides of readiness and verify the current comparison before handing off to Step 9. See decision 31.
 - Step 8 records the final implementation in the existing task note at verified readiness when authorized. See decision 32.
+- Step 9 checks each reviewer claim, alerts on conflicts and separates correction, exact reply and thread resolution approvals. Require all mandatory reviewers and green CI/CD before Step 10. See decisions 33–35.

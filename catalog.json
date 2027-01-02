@@ -935,6 +935,37 @@
         ]
       },
       "tools": []
+    },
+    {
+      "name": "structured-review-feedback",
+      "title": "Monitor and address pull request feedback",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 9
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "structured-implementation",
+          "structured-testing",
+          "structured-pull-request",
+          "update-existing-pr",
+          "manage-pr-visual-evidence",
+          "monitor-pr-ci",
+          "diagnose-ci-failure",
+          "structured-review",
+          "review-code-ownership",
+          "structured-review-request"
+        ]
+      },
+      "tools": []
     }
   ]
 }

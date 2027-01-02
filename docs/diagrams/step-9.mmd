@@ -1,0 +1,85 @@
+---
+title: Final 10% · Step 9 — Monitor and address PR feedback
+---
+flowchart TD
+    P("structured-review-feedback")
+    Scope("Verify Step 8, scope and deadline")
+    Watch("monitor-pr-feedback")
+    Read{{"Read-only mode?"}}
+    Report(["Analyze and report privately Alert on conflicts"])
+    Conflict{{"Merge conflict?"}}
+    Notify("Notify the developer")
+    Permit("Auto if enabled and safe Otherwise seek approval")
+    Fix("resolve-pr-conflicts")
+    Retest("Validate both changes and recheck approvals")
+    Assess("analyze-pr-feedback")
+    Present("Show findings and proposed actions")
+    Change{{"Correction needed?"}}
+    Accept("Developer approves specific corrections")
+    Apply("address-pr-feedback")
+    Test("Validate and reapprove the new revision")
+    Reply{{"Reply needed?"}}
+    Draft("reply-to-pr-comments")
+    Exact("Developer approves exact reply text")
+    Post("Post once and verify")
+    Resolve{{"Resolve a thread?"}}
+    Consent("Approve separately, then resolve and verify")
+    Refresh("Verify revision and threads Update notes if enabled")
+    Approvals{{"All required reviewers approved?"}}
+    CI{{"All required CI/CD checks green?"}}
+    Clear{{"Conflict-free and no blockers?"}}
+    Wait("Report gaps and resume monitoring")
+    Handoff(["Ready for Step 10"])
+    P --> Scope
+    Scope --> Watch
+    Watch --> Read
+    Read -->|Yes| Report
+    Read -->|No| Conflict
+    Conflict -->|Yes| Notify
+    Notify --> Permit
+    Permit --> Fix
+    Fix --> Retest
+    Retest --> Watch
+    Conflict -->|No| Assess
+    Assess --> Present
+    Present --> Change
+    Change -->|Yes| Accept
+    Accept --> Apply
+    Apply --> Test
+    Test --> Reply
+    Change -->|No| Reply
+    Reply -->|Yes| Draft
+    Draft --> Exact
+    Exact --> Post
+    Post --> Resolve
+    Reply -->|No| Resolve
+    Resolve -->|Yes| Consent
+    Consent --> Refresh
+    Resolve -->|No| Refresh
+    Refresh --> Approvals
+    Approvals -->|Yes| CI
+    CI -->|Yes| Clear
+    Approvals -->|No| Wait
+    CI -->|No| Wait
+    Clear -->|No| Wait
+    Wait --> Watch
+    Clear -->|Yes| Handoff
+    %% While waiting for permission, hold affected writes and keep watching within the deadline.
+    %% Reassess after revisions. Skip completed actions. Step 10 requires separate merge authorization.
+    subgraph Legend
+      WA(Workflow action)
+      AI(AI skill)
+      DE{{Decision}}
+      HI(Human input)
+      CO([Completed stage])
+    end
+    classDef action fill:#eef2ff,stroke:#818cf8,color:#312e81
+    classDef skill fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef decision fill:#fae8ff,stroke:#c026d3,color:#701a75
+    classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class WA,Scope,Notify,Retest,Present,Test,Post,Refresh,Wait action
+    class AI,P,Watch,Fix,Assess,Apply,Draft skill
+    class DE,Read,Conflict,Change,Reply,Resolve,Approvals,CI,Clear decision
+    class HI,Permit,Accept,Exact,Consent human
+    class CO,Report,Handoff done
