@@ -23,3 +23,4 @@ Read [the project decisions](docs/decisions.md) for the full requirements and ra
 - Use standard skill metadata and a separate `catalog.json` for stage and step groupings, status, agents and dependencies. Keep Mermaid sources and exported diagrams for the full workflow and each step.
 - Follow decisions 16–26 for the Python standard-library installer. Preview changes, protect local edits and never install external tools automatically.
 - Keep this guidance and the decision record synchronized.
+- Step 7 defaults to read-only inspection for standalone reviews and balanced corrections for full workflows. Preserve platform checks, revalidate corrections and require developer sign-off on the current comparison before Step 8. See decision 30.

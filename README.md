@@ -120,6 +120,16 @@ See the [skills guide](skills/README.md) for the expected structure.
 - [Flow chart](docs/diagrams/step-6.png) · [Mermaid source](docs/diagrams/step-6.mmd)
 - [Sequence diagram](docs/diagrams/step-6-sequence.png) · [Mermaid source](docs/diagrams/step-6-sequence.mmd)
 
+### Final 10% · Verify and deliver
+
+#### Step 7 · Review the implementation
+
+- [Review the full change against the plan, requirements and test evidence](skills/structured-review/README.md) before human sign-off.
+  - Add [android-code-review](skills/android-code-review/README.md) for lifecycle, restoration, accessibility and device checks (optional).
+- [Flow chart](docs/diagrams/step-7.png) · [Mermaid source](docs/diagrams/step-7.mmd)
+
+See the [installation guide](docs/installation.md#step-7-internal-review).
+
 ## Contributing
 
 Add focused skills that help define, implement, or verify a concrete task. State prerequisites, expected inputs, workflow, and completion criteria. Keep credentials, private company instructions, and personal data out of contributions, and ensure you have permission to share any material you include.

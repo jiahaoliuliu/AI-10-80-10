@@ -1,0 +1,9 @@
+# Structured review
+
+Use Step 7 for a private review of the entire change before involving external reviewers. Provide the task, approved plan and Step 6 handoff, or start with a local diff and expect a partial report.
+
+- “Review this PR” inspects without editing. “Verify the previous corrections” rechecks the findings.
+- “Run full Step 7” defaults to balanced corrections. Select conservative to approve fixes individually or extended for specific pre-authorized work. Specify limits such as “no push” or “no notes”.
+- Review the evidence yourself. Sign-off applies only to the reviewed revision. Step 8 handles requesting review.
+
+[Instructions](SKILL.md) · [Android companion](../android-code-review/README.md) · [Flow chart](../../docs/diagrams/step-7.png) · [Mermaid](../../docs/diagrams/step-7.mmd) · [Example input](examples/input.md) · [Example result](examples/output.md) · [Scenarios](tests/scenarios.md)

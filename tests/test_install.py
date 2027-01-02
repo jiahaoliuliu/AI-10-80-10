@@ -16,7 +16,8 @@ MIDDLE_EIGHTY = {'manage-pr-visual-evidence', 'diagnose-ci-failure', 'monitor-pr
                  'android-integration-test-generator', 'android-manual-test-plan', 'manual-test-plan', 'android-ui-test-generator', 'android-unit-test-generator', 'ui-test-generator', 'integration-test-generator', 'unit-test-generator', 'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
                  'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
                  'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
-SKILLS = FIRST_TEN | MIDDLE_EIGHTY
+FINAL_TEN = {'structured-review', 'android-code-review'}
+SKILLS = FIRST_TEN | MIDDLE_EIGHTY | FINAL_TEN
 
 
 def contents(folder):
@@ -241,6 +242,39 @@ class InstallTests(unittest.TestCase):
         for name in ['LICENSE', 'ADR-FORMAT.md', 'CONTEXT-FORMAT.md']:
             self.assertEqual((self.codex / 'grill-with-docs' / name).read_bytes(),
                              (ROOT / 'skills/grill-with-docs' / name).read_bytes())
+
+    def test_review_optional_companion(self):
+        # Arrange
+        parent, child = 'structured-review', 'android-code-review'
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer='y\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='n\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {child} for {parent}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, FINAL_TEN)
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {parent})
+
+    def test_android_review_independent(self):
+        # Arrange
+        child = 'android-code-review'
+        # Act
+        self.cli(child, '--agent', 'codex', '--yes')
+        # Assert
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {child})
+        self.assertEqual(contents(self.codex / child), contents(ROOT / 'skills' / child))
+
+    def test_final_stage_isolated(self):
+        # Arrange
+        options = ('--stage', 'final-10', '--yes')
+        # Act
+        for agent in ('codex', 'claude-code'):
+            self.cli(*options, '--agent', agent)
+        # Assert
+        self.assertIn('final-10 · Step 7', self.cli('--list'))
+        for dest in (self.codex, self.claude):
+            self.assertEqual({p.name for p in dest.iterdir()}, FINAL_TEN)
+            for name in FINAL_TEN:
+                self.assertEqual(contents(dest / name), contents(ROOT / 'skills' / name))
 
     def test_middle_stage_isolated(self):
         for agent, directory in [('codex', self.codex), ('claude-code', self.claude)]:

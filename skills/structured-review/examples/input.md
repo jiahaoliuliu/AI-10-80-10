@@ -1,0 +1,1 @@
+Run full Step 7 on the Favorites draft. The plan requires one save during rotation and a pending message until the server responds. TalkBack is advisory. Local and CI results match the current draft. The attached recording shows the pending message in landscape, and the test server counted one request. The remaining review checks are clear. Skip notes.
