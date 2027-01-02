@@ -26,6 +26,8 @@ When available, use review-pr-locally once for the comparison, path inventory an
 
 ## Evaluate the change
 
+When review-code-changes is available, pass it the comparison, approved behavior, exclusions and prior findings for a single read-only technical review. Reuse its traces in the checks below. Reconcile overlapping findings by cause and route unanswered specialist questions once. Keep unchanged pre-existing issues separate. Retain correction decisions and sign-off here. If unavailable, perform the technical review directly.
+
 - Map every criterion to expected behavior, observed evidence, location or test, required/advisory status and one verdict: **Satisfied**, **Failed**, **Partial**, **Unverified** or **Not applicable**. Explain approved exclusions. Missing proof is unverified. A partial result covers only part of the requirement.
 - Compare implementation to the plan, including omitted work, unrelated changes, new dependencies and trade-offs. Explain deviations and whether their impact is understood. Never silently remove someone else's edits.
 - Trace normal, error, cancellation, retry and concurrent paths. Check state transitions, compatibility, data integrity, architecture boundaries, duplication and maintainability against local conventions. Avoid personal style preferences.

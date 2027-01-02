@@ -126,6 +126,7 @@ See the [skills guide](skills/README.md) for the expected structure.
 
 - [Review the full change against the plan, requirements and test evidence](skills/structured-review/README.md) before human sign-off.
   - Inspect exact revisions, stacked changes and existing feedback with [review-pr-locally](skills/review-pr-locally/README.md) (optional).
+  - Trace behavior and regressions with [review-code-changes](skills/review-code-changes/README.md) (optional).
   - Add [android-code-review](skills/android-code-review/README.md) for lifecycle, restoration, accessibility and device checks (optional).
 - [Flow chart](docs/diagrams/step-7.png) · [Mermaid source](docs/diagrams/step-7.mmd)
 

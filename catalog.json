@@ -730,7 +730,8 @@
         "required": [],
         "optional": [
           "android-code-review",
-          "review-pr-locally"
+          "review-pr-locally",
+          "review-code-changes"
         ]
       },
       "tools": []
@@ -776,6 +777,26 @@
       "tools": [
         "git"
       ]
+    },
+    {
+      "name": "review-code-changes",
+      "title": "Trace technical defects and regressions across affected code",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
     }
   ]
 }
