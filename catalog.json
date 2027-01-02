@@ -711,6 +711,201 @@
         "optional": []
       },
       "tools": []
+    },
+    {
+      "name": "structured-review",
+      "title": "Review the implementation against the approved plan and test evidence",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "android-code-review",
+          "review-pr-locally",
+          "review-code-changes",
+          "review-test-coverage",
+          "review-ui-changes",
+          "review-code-ownership"
+        ]
+      },
+      "tools": []
+    },
+    {
+      "name": "android-code-review",
+      "title": "Review Android behavior, compatibility and device coverage",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "review-pr-locally",
+      "title": "Inspect a pinned change and verify review findings privately",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": [
+        "git"
+      ]
+    },
+    {
+      "name": "review-code-changes",
+      "title": "Trace technical defects and regressions across affected code",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "android-code-review"
+        ]
+      },
+      "tools": []
+    },
+    {
+      "name": "review-test-coverage",
+      "title": "Assess regression protection and test execution evidence",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "android-test-coverage-review"
+        ]
+      },
+      "tools": []
+    },
+    {
+      "name": "android-test-coverage-review",
+      "title": "Review Android test effectiveness across runtimes and variants",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "review-ui-changes",
+      "title": "Review interface behavior, accessibility and visual evidence",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "android-ui-review"
+        ]
+      },
+      "tools": []
+    },
+    {
+      "name": "android-ui-review",
+      "title": "Review Android screens, interactions and runtime evidence",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "review-code-ownership",
+      "title": "Check ownership coverage, eligibility and proposed rule impact",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
     }
   ]
 }

@@ -16,7 +16,10 @@ MIDDLE_EIGHTY = {'manage-pr-visual-evidence', 'diagnose-ci-failure', 'monitor-pr
                  'android-integration-test-generator', 'android-manual-test-plan', 'manual-test-plan', 'android-ui-test-generator', 'android-unit-test-generator', 'ui-test-generator', 'integration-test-generator', 'unit-test-generator', 'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
                  'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
                  'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
-SKILLS = FIRST_TEN | MIDDLE_EIGHTY
+FINAL_TEN = {'structured-review', 'android-code-review', 'review-pr-locally', 'review-code-changes',
+             'review-test-coverage', 'android-test-coverage-review',
+             'review-ui-changes', 'android-ui-review', 'review-code-ownership'}
+SKILLS = FIRST_TEN | MIDDLE_EIGHTY | FINAL_TEN
 
 
 def contents(folder):
@@ -241,6 +244,140 @@ class InstallTests(unittest.TestCase):
         for name in ['LICENSE', 'ADR-FORMAT.md', 'CONTEXT-FORMAT.md']:
             self.assertEqual((self.codex / 'grill-with-docs' / name).read_bytes(),
                              (ROOT / 'skills/grill-with-docs' / name).read_bytes())
+
+    def test_review_optional_companion(self):
+        # Arrange
+        parent, child = 'structured-review', 'android-code-review'
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer='y\nn\nn\nn\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='n\nn\nn\nn\nn\nn\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {child} for {parent}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {parent})
+
+    def test_optional_local_review(self):
+        # Arrange
+        parent, child = 'structured-review', 'review-pr-locally'
+        # Act
+        log = self.cli(parent, '--agent', 'codex',
+                       answer='n\ny\nn\nn\nn\nn\ny\n')
+        self.cli(child, '--agent', 'claude-code', '--yes')
+        # Assert
+        self.assertIn(f'Include optional {child} for {parent}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {child})
+        for dest in (self.codex, self.claude):
+            self.assertEqual(contents(dest / child), contents(ROOT / 'skills' / child))
+
+    def test_optional_technical_review(self):
+        # Arrange
+        parent, child = 'structured-review', 'review-code-changes'
+        # Act
+        log = self.cli(parent, '--agent', 'codex',
+                       answer='n\nn\ny\nn\nn\nn\ny\n')
+        self.cli(child, '--agent', 'claude-code', '--yes')
+        # Assert
+        self.assertIn(f'Include optional {child} for {parent}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {child})
+        for dest in (self.codex, self.claude):
+            self.assertEqual(contents(dest / child), contents(ROOT / 'skills' / child))
+
+    def test_android_review_relationship(self):
+        # Arrange
+        parent, child = 'review-code-changes', 'android-code-review'
+        # Act
+        direct = self.cli(parent, '--agent', 'codex', answer='y\ny\n')
+        grouped = self.cli('structured-review', '--agent', 'claude-code',
+                           answer='y\nn\ny\nn\nn\nn\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {child} for {parent}', direct)
+        self.assertEqual(grouped.count(f'Include optional {child} for '), 1)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {'structured-review', parent, child})
+
+    def test_optional_coverage_reviewers(self):
+        # Arrange
+        parent = 'structured-review'
+        generic, android = 'review-test-coverage', 'android-test-coverage-review'
+        # Act
+        log = self.cli(parent, '--agent', 'codex',
+                       answer='n\nn\nn\ny\ny\nn\nn\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {generic} for {parent}', log)
+        self.assertIn(f'Include optional {android} for {generic}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, generic, android})
+        for name in (generic, android):
+            self.assertEqual(contents(self.codex / name), contents(ROOT / 'skills' / name))
+
+    def test_coverage_reviewers_standalone(self):
+        # Arrange
+        for name in ('review-test-coverage', 'android-test-coverage-review'):
+            with self.subTest(name=name):
+                # Act
+                self.cli(name, '--agent', 'claude-code', '--yes')
+                # Assert
+                self.assertEqual({p.name for p in self.claude.iterdir()}, {name})
+                self.assertEqual(contents(self.claude / name), contents(ROOT / 'skills' / name))
+                shutil.rmtree(self.claude / name)
+
+    def test_optional_ui_reviewers(self):
+        # Arrange
+        parent, generic, android = 'structured-review', 'review-ui-changes', 'android-ui-review'
+        # Act
+        log = self.cli(parent, '--agent', 'codex',
+                       answer='n\nn\nn\nn\ny\ny\nn\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {generic} for {parent}', log)
+        self.assertIn(f'Include optional {android} for {generic}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, generic, android})
+        for name in (generic, android):
+            self.assertEqual(contents(self.codex / name), contents(ROOT / 'skills' / name))
+
+    def test_ui_reviewers_standalone(self):
+        for name in ('review-ui-changes', 'android-ui-review'):
+            with self.subTest(name=name):
+                self.cli(name, '--agent', 'claude-code', '--yes')
+                self.assertEqual({p.name for p in self.claude.iterdir()}, {name})
+                self.assertEqual(contents(self.claude / name), contents(ROOT / 'skills' / name))
+                shutil.rmtree(self.claude / name)
+
+    def test_optional_ownership_review(self):
+        # Arrange
+        parent, child = 'structured-review', 'review-code-ownership'
+        # Act
+        log = self.cli(parent, '--agent', 'codex',
+                       answer='n\nn\nn\nn\nn\ny\ny\n')
+        self.cli(child, '--agent', 'claude-code', '--yes')
+        # Assert
+        self.assertIn(f'Include optional {child} for {parent}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {child})
+        for dest in (self.codex, self.claude):
+            self.assertEqual(contents(dest / child), contents(ROOT / 'skills' / child))
+
+    def test_android_review_independent(self):
+        # Arrange
+        child = 'android-code-review'
+        # Act
+        self.cli(child, '--agent', 'codex', '--yes')
+        # Assert
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {child})
+        self.assertEqual(contents(self.codex / child), contents(ROOT / 'skills' / child))
+
+    def test_final_stage_isolated(self):
+        # Arrange
+        options = ('--stage', 'final-10', '--yes')
+        # Act
+        for agent in ('codex', 'claude-code'):
+            self.cli(*options, '--agent', agent)
+        # Assert
+        self.assertIn('final-10 · Step 7', self.cli('--list'))
+        for dest in (self.codex, self.claude):
+            self.assertEqual({p.name for p in dest.iterdir()}, FINAL_TEN)
+            for name in FINAL_TEN:
+                self.assertEqual(contents(dest / name), contents(ROOT / 'skills' / name))
 
     def test_middle_stage_isolated(self):
         for agent, directory in [('codex', self.codex), ('claude-code', self.claude)]:
