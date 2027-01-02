@@ -49,6 +49,14 @@ Use existing procedures for Steps 4–8 if available. Preserve approvals and con
 4. On any new base, head, target or stack, including another author's push, invalidate affected evidence. Reassess through `structured-review` and obtain developer sign-off for the new comparison. Verify retained or dismissed reviews under live policy, unresolved change requests, conflicts and CI/CD. Recheck approval obligations with `review-code-ownership` and reconcile Step 8 through `structured-review-request` when necessary. Do not re-invite automatically.
 5. Reevaluate open and previously handled feedback, approved plans, pending replies and affected technical constraints. Keep unaffected decisions. If a new reply, edit or revision changes the substance or destination of approved text, stop and seek approval for a fresh draft. Read back uncertain writes before any retry.
 
+## Reply rules
+
+Read the complete conversation and distinguish local, pushed and CI-verified evidence. Keep private assessment outside the exact body. Prefer concise, respectful first-person replies matching the conversation language. Recommend skipping redundant exchanges. Avoid invented promises and default AI footers. Include required disclosures before approval.
+
+For a proposed split, describe a proposal. For a dependent draft, verify the live child URL, status, target repository and parent source branch, scope and audience access before linking from the parent thread. Recheck before publication. Hold inaccurate or restricted links. A child never closes a parent concern automatically.
+
+Bind each stable draft ID and version to the exact text, posting identity and destination. Only explicit developer approval of displayed versions permits sending. Exclude superseded, skipped, revoked and unselected drafts. Re-preview edits, translations and alternate destinations. Preserve unaffected approvals. Verify raw content, author and location after posting. Hold ambiguous outcomes and reconcile before retrying. Return resolution requests separately.
+
 ## Checkpoints and notes
 
 Keep a private, sanitized checkpoint in the session or an approved durable location. Include repository, PR, base/head and target, event cursor and IDs, assessments, accepted constraints, correction and commit mapping, permissions and outstanding decisions, draft versions, verified reply IDs, conversation states, conflicts, checks, incident budgets, reviewer decisions, note reference, deadline and monitor handle. Never persist credentials or private review text in the repository. When resuming, verify current state and reconcile each prior action before continuing. If exact approved text cannot be recovered, preview again.
