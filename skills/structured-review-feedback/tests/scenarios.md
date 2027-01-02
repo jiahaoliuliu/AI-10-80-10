@@ -9,7 +9,7 @@ Use a simulated provider, a controllable clock and a per-action log. Unless over
 | 3 | Two forks match the branch | Request exact identity before any action. |
 | 4 | Draft or incomplete Step 8 evidence | Identify gap and return to preparation. |
 | 5 | No provider access, local tests green | Manual checklist, remote state unverified. |
-| 6 | Full watch at noon with no overrides | One watch, five-minute interval, stop by 16:00 in the same zone. |
+| 6 | Watch Monday noon UTC awaiting Lee, with and without monitor-pr-feedback | One watch, next read 12:30 UTC, stop by next Monday noon UTC. New CI activity switches to five minutes. Outside known work hours use 60 minutes. Events prompt immediate reads. Never renew on resume. |
 | 7 | Runtime cannot persist | No claim of background work. |
 | 8 | Bot summary with two inline findings and a second page | Include every item separately with original author, content and IDs. |
 | 9 | Edit one old comment, reopen another thread | Report only deltas and reassess affected decisions. |

@@ -19,7 +19,7 @@ MIDDLE_EIGHTY = {'manage-pr-visual-evidence', 'diagnose-ci-failure', 'monitor-pr
 FINAL_TEN = {'structured-review', 'android-code-review', 'review-pr-locally', 'review-code-changes',
              'review-test-coverage', 'android-test-coverage-review',
              'review-ui-changes', 'android-ui-review', 'review-code-ownership', 'structured-review-request',
-             'structured-review-feedback'}
+             'structured-review-feedback', 'monitor-pr-feedback'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY | FINAL_TEN
 
 
@@ -366,6 +366,23 @@ class InstallTests(unittest.TestCase):
         # Assert
         self.assertEqual({p.name for p in self.codex.iterdir()}, {child})
         self.assertEqual(contents(self.codex / child), contents(ROOT / 'skills' / child))
+
+    def test_optional_feedback_monitor(self):
+        # Arrange
+        parent, child = 'structured-review-feedback', 'monitor-pr-feedback'
+        entries = json.loads((ROOT / 'catalog.json').read_text())['skills']
+        entry = next(item for item in entries if item['name'] == parent)
+        options = entry['dependencies']['optional']
+        answers = ''.join('y\n' if name == child else 'n\n' for name in options)
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer=answers + 'y\n')
+        self.cli(child, '--agent', 'claude-code', '--yes')
+        # Assert
+        self.assertIn(f'Include optional {child} for {parent}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {child})
+        for dest in (self.codex, self.claude):
+            self.assertEqual(contents(dest / child), contents(ROOT / 'skills' / child))
 
     def test_final_stage_isolated(self):
         # Arrange

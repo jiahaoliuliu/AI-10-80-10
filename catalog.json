@@ -962,8 +962,29 @@
           "diagnose-ci-failure",
           "structured-review",
           "review-code-ownership",
-          "structured-review-request"
+          "structured-review-request",
+          "monitor-pr-feedback"
         ]
+      },
+      "tools": []
+    },
+    {
+      "name": "monitor-pr-feedback",
+      "title": "Monitor pull request feedback",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 9
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
       },
       "tools": []
     }
