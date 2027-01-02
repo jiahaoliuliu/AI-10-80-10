@@ -48,3 +48,7 @@ Use a simulated provider, a controllable clock and a per-action log. Unless over
 | 42 | Cancel, reach deadline, lose access or return to draft | Stop the session and summarize unfinished work. |
 | 43 | External merge or closure during a pending decision | Stop and report terminal state, no cleanup. |
 | 44 | Lee approves and all remaining conditions verified together | Notify Ready for Step 10 and stop without merging or enabling auto-merge. |
+| 45 | Developer selects stack only | Prepare child plan, no branch, ticket, push or publication. |
+| 46 | Authorized child plan, helper unavailable | Apply equivalent checks and preserve the parent watch. |
+| 47 | Child published, Lee still requests changes | Parent remains blocked, no automatic reply or resolution. |
+| 48 | Optional child CI pending, parent gates satisfied | Report parent readiness with branch retention handoff, no cleanup. |

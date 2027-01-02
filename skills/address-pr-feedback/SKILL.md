@@ -14,6 +14,10 @@ Work independently or under structured-review-feedback. Use the repository's con
 - Reuse current analysis or use analyze-pr-feedback. Otherwise compare each concern and suggested remedy separately against the reviewed and current code, merge base, tests, contracts and agreed scope. Explain unsupported claims or missing evidence. Present the smallest proposed correction, affected components, risk and validation per stable ID.
 - Require explicit approval of the specific proposal for every reviewer-driven change, including tests, documentation, formatting and configuration. Approval can cover a named batch. A general request to address feedback, a reviewer demand, a prior sign-off on the PR or permission to push does not approve unspecified solutions. Never ask again for an unchanged, already approved decision.
 
+Before editing, confirm the approved destination per ID. Compare individual and combined impact on requirements, architecture, contracts, rollout, tests and review complexity. Avoid size thresholds. Approval of an explicit current-PR correction covers that route. Hold new expansion for a developer decision. Keep mandatory correctness issues blocking even when large.
+
+Exclude stacked work, independent follow-ups, deferred and rejected items from the parent patch. For a dependent draft return feedback IDs, parent URL and pinned source, dependency evidence, proposed scope, risks and permission state to structured-review-feedback for create-stacked-pr. Never create the child here. If expansion emerges mid-fix, preserve local work, isolate affected changes and pause their delivery. Recheck the staged diff and outgoing history for child work before each parent push.
+
 ## 2. Build the correction list
 
 Map each comment and thread ID to the proposal, approved scope, reviewed comparison, constraints, decision, dependencies and planned checks. Separate approved work from pending, rejected, deferred, explanation-only or investigation-only items. Clarify contradictory instructions and partial approvals of inseparable changes before touching those items.

@@ -15,3 +15,7 @@ Use an authenticated provider integration for live status. Without one, request 
 In full mode, safe conflict resolution is automatic by default after notification. Choose approval-required mode per request, repository or globally. Feedback corrections always need approval. Posting a reply and resolving a thread each need their own permission. Ask to save significant decisions in an existing note, or disable notes.
 
 See the [instructions](SKILL.md), [operating rules](references.md), [Favorites walkthrough](examples/favorites.md) and [behavioral scenarios](tests/scenarios.md).
+
+## Scope decisions
+
+Large additions require a scope decision. The optional create-stacked-pr helper coordinates a separately approved dependent draft while the original review continues.

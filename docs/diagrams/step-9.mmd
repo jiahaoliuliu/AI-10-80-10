@@ -6,30 +6,37 @@ flowchart TD
     Scope("Verify Step 8, scope and deadline")
     Watch("monitor-pr-feedback")
     Read{{"Read-only mode?"}}
-    Report(["Analyze and report privately Alert on conflicts"])
+    Report(["Analyze privately and flag conflicts"])
     Conflict{{"Merge conflict?"}}
     Notify("Notify the developer")
-    Permit("Auto if enabled and safe Otherwise seek approval")
-    Fix("resolve-pr-conflicts")
-    Retest("Validate both changes and recheck approvals")
     Assess("analyze-pr-feedback")
-    Present("Show findings and proposed actions")
-    Change{{"Correction needed?"}}
+    Permit("Auto if safe and enabled Otherwise seek approval")
+    Present("Show impact, dependencies and options")
+    Fix("resolve-pr-conflicts")
+    Strategy("Developer chooses scope and strategy")
+    Retest("Validate and recheck approvals")
+    Stack{{"Stacked PR selected?"}}
+    Plan("Approve child plan and draft publication")
+    Change{{"Fix in current PR?"}}
+    Child("create-stacked-pr")
     Accept("Developer approves specific corrections")
+    Verify("Verify draft targets the parent source branch")
     Apply("address-pr-feedback")
-    Test("Validate and reapprove the new revision")
+    Keep("Keep monitoring parent Preserve its review gates")
+    Test("Validate before delivery and review again")
     Reply{{"Reply needed?"}}
     Draft("reply-to-pr-comments")
-    Exact("Developer approves exact reply text")
+    Exact("Approve exact reply text")
     Post("Post once and verify")
     Resolve{{"Resolve a thread?"}}
     Consent("Approve separately, then resolve and verify")
-    Refresh("Verify revision and threads Update notes if enabled")
+    Refresh("Recheck revision, threads and notes")
     Approvals{{"All required reviewers approved?"}}
     CI{{"All required CI/CD checks green?"}}
-    Clear{{"Conflict-free and no blockers?"}}
     Wait("Report gaps and resume monitoring")
+    Clear{{"Conflict-free and no blockers?"}}
     Handoff(["Ready for Step 10"])
+    Retain("Pass on dependencies and protect parent refs")
     P --> Scope
     Scope --> Watch
     Watch --> Read
@@ -42,7 +49,14 @@ flowchart TD
     Retest --> Watch
     Conflict -->|No| Assess
     Assess --> Present
-    Present --> Change
+    Present --> Strategy
+    Strategy --> Stack
+    Stack -->|Yes| Plan
+    Plan --> Child
+    Child --> Verify
+    Verify --> Keep
+    Keep --> Reply
+    Stack -->|No| Change
     Change -->|Yes| Accept
     Accept --> Apply
     Apply --> Test
@@ -63,7 +77,10 @@ flowchart TD
     CI -->|No| Wait
     Clear -->|No| Wait
     Wait --> Watch
-    Clear -->|Yes| Handoff
+    Clear -->|Yes| Retain
+    Retain --> Handoff
+    %% Route each proposal separately. Independent follow-ups, deferrals and rejections skip parent edits.
+    %% Route each proposal separately. Independent follow-ups, deferrals and rejections skip parent edits.
     %% While waiting for permission, hold affected writes and keep watching within the deadline.
     %% Reassess after revisions. Skip completed actions. Step 10 requires separate merge authorization.
     subgraph Legend
@@ -78,8 +95,8 @@ flowchart TD
     classDef decision fill:#fae8ff,stroke:#c026d3,color:#701a75
     classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
     classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class WA,Scope,Notify,Retest,Present,Test,Post,Refresh,Wait action
-    class AI,P,Watch,Fix,Assess,Apply,Draft skill
-    class DE,Read,Conflict,Change,Reply,Resolve,Approvals,CI,Clear decision
-    class HI,Permit,Accept,Exact,Consent human
+    class WA,Scope,Notify,Present,Retest,Verify,Keep,Test,Post,Refresh,Wait,Retain action
+    class AI,P,Watch,Assess,Fix,Child,Apply,Draft skill
+    class DE,Read,Conflict,Stack,Change,Reply,Resolve,Approvals,CI,Clear decision
+    class HI,Permit,Strategy,Plan,Accept,Exact,Consent human
     class CO,Report,Handoff done

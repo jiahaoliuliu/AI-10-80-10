@@ -19,3 +19,7 @@
 **Developer** — Approve T1 for C2 and C3. Explain C1.
 
 **Handoff** — T1 only, contingent on missing coverage. Preserve the guard. Prepare a private explanation for C1. No public reply or resolution authorized.
+
+## Additional sync request
+
+C7 adds sync against a store available only on the parent. Recommend a dependent draft for sync and keep the required rollback fix in the parent. If the store is already available on the base, consider an independent follow-up.

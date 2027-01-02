@@ -26,3 +26,14 @@ Use already addressed when the original problem was corrected and outdated when 
 ## Designing a correction
 
 When the concern is valid but the remedy is unsafe or excessive, give a narrower alternative and a regression check. If a valid suggestion expands scope, expose the trade-off and propose deferral for developer decision. For competing suggestions compare both against the same constraints. Test each proposed change mentally against earlier accepted decisions and the combined diff. Never choose by seniority or arrival order.
+
+## Scope assessment
+
+Compare the proposal to the approved behavior and assess cumulative impact across comments. Identify affected components, added contracts, dependencies, migrations, rollout, risk, test effort and independent reviewability. Estimate the additional review burden using concrete changes and uncertainty. Never decide from a line count alone.
+
+- **Current PR** for scoped work and required correctness. A large mandatory correction calls for repair or replanning, with the parent blocked until independently correct.
+- **Stacked draft** for a separately reviewable addition that needs an unmerged parent change. Identify the exact interface or behavior missing from the original base and the proposed child target.
+- **Independent follow-up** for separable work that can proceed without the parent. Shared files or a common ticket alone do not justify stacking.
+- **Defer** when timing or requirements are uncertain. The developer may also reject the suggestion.
+
+If evidence is insufficient, identify the missing information and hold the recommendation. Report the alternatives and what would remain blocking in the parent. Technical agreement does not expand scope.

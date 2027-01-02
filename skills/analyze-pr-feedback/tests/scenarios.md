@@ -42,3 +42,7 @@ Use simulated review data for request 42, merge base A, reviewed revision B and 
 | 36 | Reviewer edits a premise after approval | Request renewed decision on affected proposal only. |
 | 37 | Coordinator allows writes and requests a reply | Return evidence privately, delegate drafting and make no changes. |
 | 38 | All requested findings appear addressed | Return verified evidence without declaring readiness or merging. |
+| 39 | Large fix required by AC1 | Keep parent blocked, recommend repair or replanning. |
+| 40 | Small diff introduces remote sync using new parent store | Flag review impact and name dependency before proposing a stack. |
+| 41 | Large independent cleanup touches same files | Suggest independent follow-up without artificial dependency. |
+| 42 | Small suggestions together require a new contract | Report cumulative scope and request strategy decision. |

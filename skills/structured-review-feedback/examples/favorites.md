@@ -27,3 +27,7 @@ Add the approved test only. Run affected tests, commit and push C. Confirm green
 Post R2 once after rechecking the thread. Verify it and leave both conversations open. If Lee asks for changes, the workflow remains blocked even with green CI. If develop moves and introduces conflicting rollback logic, notify the developer immediately and ask which behavior to preserve. After reconciliation, check the new revision, tests, discussions and approvals again.
 
 Only after all mandatory decisions and corrections are complete, the current comparison is approved, Pat and Lee both have valid approvals, all required checks are green and there are no conflicts or blocking threads, report **Ready for Step 10**. Stop without merging.
+
+## Additional sync request
+
+C7 requests sync using the new parent store. After approval of the strategy, obtain a child plan and delivery permissions. Keep watching the parent and preserve Lee’s outstanding approval requirement even after a child draft exists.

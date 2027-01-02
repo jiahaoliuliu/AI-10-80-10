@@ -27,3 +27,7 @@ First demonstrate the failing check. Only let a failed save restore the prior va
 Commit message — Prevent stale save failures from undoing newer favorites
 
 Remote checks on D and developer sign-off on the updated comparison are pending. No reply posted or conversation resolved.
+
+## Additional sync request
+
+In a separate variant, the developer explicitly reopens deferred sync work and chooses a stack. Apply F1 on the parent. Route C7 sync to the coordinator with the verified parent source revision and store dependency. Keep sync code out of the parent commit.

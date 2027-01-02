@@ -25,6 +25,8 @@ Use the [watch and recovery rules](references.md#watch-and-recovery) on every ru
 2. Use `analyze-pr-feedback` for private, read-only assessment when available. With or without it, check **each** human and automated comment independently against the latest implementation, tests, requirements, plan, prior decisions and relevant revision. Apply the [assessment rubric](references.md#feedback-assessment). Separate the validity of the concern from the proposed solution. Preserve one stable ID per comment and reply, including duplicates.
 3. Before any reviewer-driven correction, present numbered findings with evidence, uncertainties, risks, proposed changes and validation. Explain when no change is warranted. Group related work without losing individual findings. Expose conflicting suggestions and architecture or scope decisions to the developer.
 
+Before any implementation, apply the [scope and stack rules](references.md#scope-and-stacks). For substantial or ambiguous additions present alternatives and obtain the developer’s strategy decision by ID. Route only approved current-request corrections to address-pr-feedback. In full mode coordinate a dependent draft through create-stacked-pr when selected and authorized. Inspection and watch modes remain read-only.
+
 ## 3. Coordinate work in full mode
 
 Run independent checks while awaiting decisions. Follow [conflict and CI rules](references.md#conflicts-and-ci) even with no comments. Always notify the developer first. Default to automatic resolution of safe, unambiguous conflicts within authorized scope. Support approval-required mode. Stop ambiguous resolutions for human judgment. Keep conflict work separate from reviewer corrections.
@@ -48,7 +50,7 @@ Perform a fresh complete read after the last operation, even when there are no n
 - All mandatory CI/CD checks are green for the current comparison. Verify required jobs actually ran and passed. Pending, skipped, cancelled, failed, stale, missing or unverifiable required checks block advancement. An empty list alone proves nothing. Verify policy explicitly if no checks or reviewers are required.
 - No active requests for changes, unresolved blocking conversations, unaddressed mandatory feedback, outstanding required decisions or other blockers. Approved corrections are implemented and validated. Report optional follow-ups separately.
 
-Unknown evidence blocks advancement. Report **Ready for Step 10** only when every condition holds. Notify the developer and stop. Never merge, enqueue, enable auto-merge, approve on a reviewer's behalf, weaken checks, close a ticket or clean up branches. Step 10 must recheck the current revision and obtain merge authorization.
+Unknown evidence blocks advancement. Report **Ready for Step 10** only when every condition holds. Include verified dependent request URLs, parent and child refs, pending reconciliation and branch retention risks in the Step 10 handoff. Distinguish proposed children from published drafts. Notify the developer and stop. Never merge, enqueue, enable auto-merge, approve on a reviewer's behalf, weaken checks, close a ticket or clean up branches. Step 10 must recheck the current revision and obtain merge authorization.
 
 ## 5. Report
 

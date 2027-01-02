@@ -9,3 +9,7 @@ This optional Step 9 skill implements approved corrections on an existing pull o
 Identify the exact request and approved proposals. Without that context the skill first prepares a private recommendation. It keeps reviewer replies, conversation resolution and merging outside its scope.
 
 See the [instructions](SKILL.md), [delivery rules](delivery.md), [Favorites walkthrough](examples/favorites.md) and [behavioral scenarios](tests/scenarios.md).
+
+## Scope decisions
+
+Only current-request corrections belong in this patch. Send approved dependent work to the coordinator for separate planning.

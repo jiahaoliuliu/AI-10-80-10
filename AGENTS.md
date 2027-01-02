@@ -27,3 +27,4 @@ Read [the project decisions](docs/decisions.md) for the full requirements and ra
 - Step 8 separates internal approval from permission to mark ready and notify reviewers. Check CI on both sides of readiness and verify the current comparison before handing off to Step 9. See decision 31.
 - Step 8 records the final implementation in the existing task note at verified readiness when authorized. See decision 32.
 - Step 9 uses one read-only feedback watch for up to seven days by default, with immediate event checks and adaptive 5/30/60-minute polling. The coordinator checks each reviewer claim, alerts on conflicts and separates correction, exact reply and thread resolution approvals. Require all mandatory reviewers and green CI/CD before Step 10. See decisions 33–35.
+- Step 9 separates approved parent fixes from dependent drafts. Assess scope before changes and preserve parent branches for Step 10 reconciliation. See decision 36.

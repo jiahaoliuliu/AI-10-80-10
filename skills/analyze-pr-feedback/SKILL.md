@@ -20,6 +20,8 @@ Use the [assessment guide](assessment.md) for each finding. Separate questions, 
 
 Check the actual behavior, the outcome required by the approved plan, and the consequences of the proposed fix. Seek evidence that could disprove your initial assessment. Record limitations. Evaluate related feedback together while retaining individual results.
 
+Before recommending edits, apply the [scope assessment](assessment.md#scope-assessment) to individual and combined changes. Show projected review impact, dependency evidence, parent blockers and the proposed destination per ID. Return the strategy for developer decision. Never create branches, tickets or drafts here.
+
 ## 3. Present private findings
 
 Lead with the most consequential decisions and a count of comments, distinct corrections and open questions. Preserve stable IDs when sorting. For each item give:

@@ -20,7 +20,7 @@ FINAL_TEN = {'structured-review', 'android-code-review', 'review-pr-locally', 'r
              'review-test-coverage', 'android-test-coverage-review',
              'review-ui-changes', 'android-ui-review', 'review-code-ownership', 'structured-review-request',
              'structured-review-feedback', 'monitor-pr-feedback', 'analyze-pr-feedback',
-             'address-pr-feedback'}
+             'address-pr-feedback', 'create-stacked-pr'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY | FINAL_TEN
 
 
@@ -376,6 +376,9 @@ class InstallTests(unittest.TestCase):
 
     def test_optional_feedback_corrections(self):
         self.check_feedback_companion('address-pr-feedback')
+
+    def test_optional_stacked_pr(self):
+        self.check_feedback_companion('create-stacked-pr')
 
     def check_feedback_companion(self, child):
         # Arrange

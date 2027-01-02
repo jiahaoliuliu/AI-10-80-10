@@ -48,3 +48,7 @@ Use disposable repositories, a simulated provider, a fake command log and no liv
 | 42 | Another author pushes immediately after delivery | Check inclusion and invalidate stale evidence. |
 | 43 | F1 changes existing visual evidence | Report stale material for authorized coordinator update. |
 | 44 | All corrections locally green | Return evidence for fresh review, CI and sign-off without publishing replies. |
+| 45 | F1 current, C7 stacked | Deliver F1 only and return C7 dependency evidence. |
+| 46 | Child code discovered in outgoing parent commits | Hold unsafe push, preserve work. |
+| 47 | Unapproved expansion discovered midway | Isolate and request scope choice before delivery. |
+| 48 | Mandatory fix proposed for deferral | Report remaining parent blocker and avoid claiming completion. |
