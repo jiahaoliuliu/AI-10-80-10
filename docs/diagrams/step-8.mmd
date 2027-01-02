@@ -1,0 +1,82 @@
+---
+title: Final 10% · Step 8 — Prepare for external review
+---
+flowchart TD
+    P("structured-review-request")
+    Scope("Check the PR, scope and Step 7 evidence")
+    Inspect{{"Inspect only?"}}
+    Snapshot(["Report current status and outstanding gaps"])
+    Current{{"Approved comparison still current?"}}
+    Review("structured-review")
+    Pre("monitor-pr-ci")
+    Checks{{"Pre-readiness checks clear?"}}
+    Stop("Stop if recovery is unavailable")
+    PreFail("diagnose-ci-failure")
+    Metadata("Verify description and visual evidence")
+    Plan("Check assignees and eligible reviewers")
+    Ownership("review-code-ownership")
+    Prepare{{"Prepare only?"}}
+    Draft(["Report preparation and keep draft status"])
+    Auth{{"All prerequisites and permissions met?"}}
+    Ask("Resolve blockers or confirm permissions")
+    Ready("Assign and mark ready if needed Verify state and automatic requests")
+    Sync("Record final implementation and sync issue if enabled")
+    Post("monitor-pr-ci")
+    Pass{{"Post-readiness checks clear?"}}
+    PostFail("diagnose-ci-failure")
+    Hold("Hold invitations if recovery fails")
+    Invite("Request remaining authorized reviewers")
+    Verify{{"Current revision and handoff verified?"}}
+    Partial("Report gaps and resume unfinished work only")
+    Notes("Report results and refresh note status")
+    Next(["Step 9 · Monitor reviewer feedback"])
+    P --> Scope
+    Scope --> Inspect
+    Inspect -->|Yes| Snapshot
+    Inspect -->|No| Current
+    Current -->|No| Review
+    Current -->|Yes| Pre
+    Review --> Scope
+    Pre --> Checks
+    Checks -->|No| PreFail
+    Checks -->|Yes| Metadata
+    PreFail --> Stop
+    PreFail -->|Safe retry| Pre
+    Metadata --> Plan
+    Plan --> Ownership
+    Ownership --> Prepare
+    Plan --> Prepare
+    Prepare -->|Yes| Draft
+    Prepare -->|No| Auth
+    Auth -->|No| Ask
+    Auth -->|Yes| Ready
+    Ready --> Sync
+    Sync --> Post
+    Post --> Pass
+    Pass -->|No| PostFail
+    PostFail --> Hold
+    PostFail -->|Safe retry| Post
+    Pass -->|Yes| Invite
+    Invite --> Verify
+    Verify -->|No| Partial
+    Verify -->|Yes| Notes
+    Notes --> Next
+    %% Default path. Pending checks stay in the monitor. Retry only within authority and budget.
+    %% Stop on missing required evidence. Changed comparisons return to Step 7. Tracker and notes are optional.
+    subgraph Legend
+      WA(Workflow action)
+      AI(AI skill)
+      DE{{Decision}}
+      HI(Human input)
+      CO([Completed stage])
+    end
+    classDef action fill:#eef2ff,stroke:#818cf8,color:#312e81
+    classDef skill fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef decision fill:#fae8ff,stroke:#c026d3,color:#701a75
+    classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class WA,Scope,Metadata,Plan,Ready,Sync,Invite,Notes action
+    class AI,P,Review,Pre,PreFail,Ownership,Post,PostFail skill
+    class DE,Inspect,Current,Checks,Prepare,Auth,Pass,Verify decision
+    class HI,Stop,Ask,Hold,Partial human
+    class CO,Snapshot,Draft,Next done

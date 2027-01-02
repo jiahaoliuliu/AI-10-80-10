@@ -906,6 +906,35 @@
         "optional": []
       },
       "tools": []
+    },
+    {
+      "name": "structured-review-request",
+      "title": "Prepare an approved change for external review",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 8
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "structured-review",
+          "review-code-ownership",
+          "monitor-pr-ci",
+          "diagnose-ci-failure",
+          "create-pull-request-description",
+          "update-existing-pr",
+          "manage-pr-visual-evidence",
+          "update-jira-ticket"
+        ]
+      },
+      "tools": []
     }
   ]
 }

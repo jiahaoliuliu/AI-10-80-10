@@ -18,7 +18,7 @@ MIDDLE_EIGHTY = {'manage-pr-visual-evidence', 'diagnose-ci-failure', 'monitor-pr
                  'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
 FINAL_TEN = {'structured-review', 'android-code-review', 'review-pr-locally', 'review-code-changes',
              'review-test-coverage', 'android-test-coverage-review',
-             'review-ui-changes', 'android-ui-review', 'review-code-ownership'}
+             'review-ui-changes', 'android-ui-review', 'review-code-ownership', 'structured-review-request'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY | FINAL_TEN
 
 
