@@ -35,6 +35,8 @@ python3 install.py review-code-changes android-code-review --agent codex --yes
 python3 install.py review-test-coverage android-test-coverage-review --agent codex --yes
 ```
 
+The UI reviewers can be selected individually or together. To try both with Step 7, run `python3 install.py structured-review review-ui-changes android-ui-review --agent codex --yes`.
+
 ## Choose a destination
 
 Without an explicit agent, the installer looks for the Codex or Claude executable or configuration directory. If both are detected, choose one or use `--agent all` for both. With no detection, specify a single agent. For unattended runs and previews, specify an agent if detection is ambiguous.

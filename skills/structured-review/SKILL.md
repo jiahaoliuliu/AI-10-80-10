@@ -30,6 +30,8 @@ When review-code-changes is available, pass it the comparison, approved behavior
 
 Pass approved outcomes, the same comparison, known risks and Step 5–6 evidence to review-test-coverage when available. For affected Android paths have android-test-coverage-review extend that map once, even if the generic reviewer is unavailable. Reuse Android implementation risks from android-code-review. Merge by cause and requirement, retaining distinct assertions, runtimes and results. Judge protection independently of execution. A passing weak assertion leaves the obligation open. Missing coverage alone does not prove a production bug. Route test corrections through Step 5 and unresolved CI evidence through Step 6. If companions are absent, apply the checks directly.
 
+For user-facing changes pass the comparison, approved intent and existing media to review-ui-changes when available. For affected Android screens use android-ui-review once to extend those findings, even when the generic companion is unavailable. Reuse implementation and test reviews. Merge by cause and retain distinct evidence limits. Keep corrections with Step 4, missing runtime captures with Step 5 and authorized attachment work with Step 6. Apply these checks directly when helpers are absent.
+
 - Map every criterion to expected behavior, observed evidence, location or test, required/advisory status and one verdict: **Satisfied**, **Failed**, **Partial**, **Unverified** or **Not applicable**. Explain approved exclusions. Missing proof is unverified. A partial result covers only part of the requirement.
 - Compare implementation to the plan, including omitted work, unrelated changes, new dependencies and trade-offs. Explain deviations and whether their impact is understood. Never silently remove someone else's edits.
 - Trace normal, error, cancellation, retry and concurrent paths. Check state transitions, compatibility, data integrity, architecture boundaries, duplication and maintainability against local conventions. Avoid personal style preferences.
@@ -49,6 +51,7 @@ Use available helpers only for applicable work. Pass the same revision, permissi
 | Test effectiveness | review-test-coverage |
 | Android test evidence | android-test-coverage-review |
 | UI and accessibility | review-ui-changes |
+| Android UI and runtime evidence | android-ui-review |
 | Ownership | review-code-ownership |
 | Android behavior | android-code-review |
 | Other mobile concerns | mobile-code-review |
