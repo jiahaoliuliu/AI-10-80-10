@@ -6,7 +6,7 @@ When installed, the optional `create-pull-request-description` skill prepares th
 
 The optional `create-pull-request` skill checks for existing requests, publishes an authorized new draft and verifies it before Step 6 follows CI. For an existing request, the optional `update-existing-pr` skill synchronizes only the authorized changes and verifies the result. These helpers can be installed independently.
 
-The optional `monitor-pr-ci` helper checks the live revision and deferred tests. A status question is read-only. During an active watch, safe recovery is enabled by default within your permissions. Say “observe only” or disable retries, stalled-job restarts or conflict rebases individually. The default watch lasts up to 60 minutes with two retries per incident and one rebase attempt per watch.
+The optional `monitor-pr-ci` helper checks the live revision and deferred tests. A status question is read-only. During an active watch, safe recovery is enabled by default within your permissions. Say “observe only” or disable retries, stalled-job restarts or conflict handoffs individually. The default watch lasts up to 60 minutes with two infrastructure retries per incident. The optional resolve-pr-conflicts helper owns isolated rebase recovery and its separate moving-target budget.
 
 The optional `diagnose-ci-failure` skill compares job evidence, baseline results and approved behavior. It returns a diagnosis and next action using the same incident history. The monitor owns infrastructure recovery.
 

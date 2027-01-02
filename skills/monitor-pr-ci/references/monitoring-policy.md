@@ -8,7 +8,7 @@ Status and explicit read-only requests disable every recovery action. For watch 
 | --- | --- | --- |
 | rerun | on | Confirmed transient infrastructure failures |
 | restart_stalled | on | Cancel and replace a confirmed stuck job as one operation |
-| rebase | on | One clean reconciliation of a verified conflict gate per watch |
+| rebase | on | Allow a verified conflict handoff only. Never run Git recovery here. |
 | retry_limit | 2 | Shared automatic rerun and restart budget per incident, configurable from 0 to 3 |
 | deadline | 60 minutes | Original watch deadline, configurable independently of provider timeouts |
 
@@ -33,11 +33,9 @@ Prefer a provider's atomic job restart. Otherwise verify isolated job cancellati
 
 ### Conflict gate
 
-Confirm a live base-integration blocker using provider evidence. A generic blocked status, draft status, older base or a check name alone is insufficient. Rebase automation is independent of reruns. Allow one attempt per watch including resumes, and do not repeat it for an unchanged incident. Use the actual target tip. Exclude queued, protected, shared, stacked or ambiguous source branches and any operation that would invalidate review decisions outside scope.
+Confirm a live conflict against the actual target. Behind, generic blocked, pending, missing and unknown states alone do not prove conflicts. Notify first. Report evidence even when recovery is disabled. Observe-only and --no-rebase suppress automatic handoff.
 
-Verify the exact owning checkout, clean index and worktree, absence of an in-progress Git operation, source SHA and fresh target. Never substitute another checkout, stash work or invent conflict resolutions. Establish a permitted publication route before modifying the checkout. Prefer an authorized provider-native rebase with an expected-head guard when applicable. For local work, use an isolated candidate, preserve the original branch, abort only the rebase started by this operation if conflicts arise, and compare the old and new patch series, full scope and file changes. Stop on any unexpected change or no progress.
-
-Delegate Git delivery to the authorized workflow. Never force-push, bypass hooks or silently authorize a history rewrite. If the route requires disallowed rewriting or cannot protect concurrent changes, report the blocker and offer a separately approved alternative. After a successful rebase, verify the remote head and base, return for current Step 5 validation, invalidate old results and follow fresh CI. Never carry forward merge authorization.
+In authorized active recovery, forward one incident to the invoking coordinator for resolve-pr-conflicts. Standalone, identify the required owner and return the evidence. Never rebase, push or edit branches here. Suppress duplicate dispatch across jobs, monitors and resumes. Preserve the existing owner and source/target pair ledger. Only the resolver manages moving-target restarts. Do not spend infrastructure retry capacity on conflicts. On a new comparison invalidate outdated results and recheck tests and CI.
 
 ## Timing and resume
 

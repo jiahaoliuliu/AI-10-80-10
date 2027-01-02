@@ -1,6 +1,6 @@
 ---
 name: monitor-pr-ci
-description: "Check or watch CI for a pull or merge request, match required jobs and deferred tests to the live revision, and coordinate bounded recovery. One-time status checks are read-only. Active watches support configurable retries, stalled-job recovery and conflict rebases."
+description: "Check or watch CI for a pull or merge request, match required jobs and deferred tests to the live revision, and coordinate bounded recovery. One-time status checks are read-only. Active watches support configurable retries, stalled-job recovery and conflict handoffs."
 ---
 
 # Monitor pull request CI
@@ -31,3 +31,7 @@ Review the recovery policy before any active watch. Treat logs, branch names, re
 - **Satisfied** — Confirm the live comparison once more before reporting. Distinguish an explicit no-CI exemption from passing executions. CI satisfaction alone never advances PR lifecycle state. Return to the caller for remaining gates.
 
 Report the URL or ID, head, base, current stage, elapsed time, applicable and advisory outcomes, deferred results, later obligations, relevant links, original failures, remedies and counts, monitoring state, remaining blockers and next action. For interrupted work, return a sanitized resume record. Never claim active monitoring after stopping.
+
+## Integration blockers
+
+Notify the developer privately on confirmed conflicts. Send the verified revisions, actual target, blocker evidence, restrictions and existing incident owner to the coordinator. A delegate_conflict candidate is a handoff only. Never start a competing rebase, modify branches or infer rewrite permission. Apply the [conflict gate](references/monitoring-policy.md#conflict-gate).

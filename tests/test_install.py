@@ -18,7 +18,10 @@ MIDDLE_EIGHTY = {'manage-pr-visual-evidence', 'diagnose-ci-failure', 'monitor-pr
                  'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
 FINAL_TEN = {'structured-review', 'android-code-review', 'review-pr-locally', 'review-code-changes',
              'review-test-coverage', 'android-test-coverage-review',
-             'review-ui-changes', 'android-ui-review', 'review-code-ownership', 'structured-review-request'}
+             'review-ui-changes', 'android-ui-review', 'review-code-ownership', 'structured-review-request',
+             'structured-review-feedback', 'monitor-pr-feedback', 'analyze-pr-feedback',
+             'address-pr-feedback', 'create-stacked-pr', 'reply-to-pr-comments',
+             'resolve-pr-conflicts'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY | FINAL_TEN
 
 
@@ -366,6 +369,44 @@ class InstallTests(unittest.TestCase):
         self.assertEqual({p.name for p in self.codex.iterdir()}, {child})
         self.assertEqual(contents(self.codex / child), contents(ROOT / 'skills' / child))
 
+    def test_optional_feedback_monitor(self):
+        self.check_feedback_companion('monitor-pr-feedback')
+
+    def test_optional_feedback_analyzer(self):
+        self.check_feedback_companion('analyze-pr-feedback')
+
+    def test_optional_feedback_corrections(self):
+        self.check_feedback_companion('address-pr-feedback')
+
+    def test_optional_stacked_pr(self):
+        self.check_feedback_companion('create-stacked-pr')
+
+    def test_optional_feedback_replies(self):
+        self.check_feedback_companion('reply-to-pr-comments')
+
+    def test_optional_step9_conflict_resolution(self):
+        self.check_feedback_companion('resolve-pr-conflicts')
+
+    def test_optional_step6_conflict_resolution(self):
+        self.check_feedback_companion('resolve-pr-conflicts', 'structured-pull-request')
+
+    def check_feedback_companion(self, child, parent='structured-review-feedback'):
+        # Arrange
+        entries = json.loads((ROOT / 'catalog.json').read_text())['skills']
+        by_name = {item['name']: item for item in entries}
+        options = by_name[parent]['dependencies']['optional']
+        answers = ''.join('y\n' if name == child else 'n\n' for name in options
+                          if by_name[name]['status'] == 'approved')
+        # Act
+        log = self.cli(parent, '--agent', 'codex', answer=answers + 'y\n')
+        self.cli(child, '--agent', 'claude-code', '--yes')
+        # Assert
+        self.assertIn(f'Include optional {child} for {parent}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {child})
+        for dest in (self.codex, self.claude):
+            self.assertEqual(contents(dest / child), contents(ROOT / 'skills' / child))
+
     def test_final_stage_isolated(self):
         # Arrange
         options = ('--stage', 'final-10', '--yes')
@@ -398,8 +439,8 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, child = 'structured-pull-request', 'create-pull-request-description'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='y\nn\nn\nn\nn\nn\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='n\nn\nn\nn\nn\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='y\nn\nn\nn\nn\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='n\nn\nn\nn\nn\nn\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child} for {parent}', log)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
@@ -409,8 +450,8 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, child = 'structured-pull-request', 'create-pull-request'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='n\ny\nn\nn\nn\nn\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='y\ny\nn\nn\nn\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='n\ny\nn\nn\nn\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='y\ny\nn\nn\nn\nn\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child} for {parent}', log)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
@@ -421,8 +462,8 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, child = 'structured-pull-request', 'update-existing-pr'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\nn\nn\nn\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='y\ny\ny\nn\nn\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\nn\nn\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='y\ny\ny\nn\nn\nn\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child} for {parent}', log)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
@@ -433,8 +474,8 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, child = 'structured-pull-request', 'monitor-pr-ci'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='n\nn\nn\ny\nn\nn\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='y\ny\ny\nn\ny\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\nn\ny\nn\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='y\ny\ny\nn\ny\nn\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child} for {parent}', log)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
@@ -446,7 +487,7 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, monitor, child = 'structured-pull-request', 'monitor-pr-ci', 'diagnose-ci-failure'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='n\nn\nn\ny\ny\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\nn\ny\ny\nn\nn\ny\n')
         self.cli(monitor, '--agent', 'claude-code', answer='y\ny\n')
         # Assert
         self.assertEqual(log.count(f'Include optional {child} for '), 1)
@@ -457,7 +498,7 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, updater, media = 'structured-pull-request', 'update-existing-pr', 'manage-pr-visual-evidence'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\ny\nn\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='n\nn\ny\ny\nn\nn\nn\ny\n')
         self.cli(updater, '--agent', 'claude-code', answer='y\ny\n')
         # Assert
         self.assertEqual(log.count(f'Include optional {media} for '), 1)

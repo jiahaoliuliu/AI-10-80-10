@@ -583,7 +583,8 @@
           "update-existing-pr",
           "monitor-pr-ci",
           "diagnose-ci-failure",
-          "manage-pr-visual-evidence"
+          "manage-pr-visual-evidence",
+          "resolve-pr-conflicts"
         ]
       },
       "tools": []
@@ -933,6 +934,163 @@
           "manage-pr-visual-evidence",
           "update-jira-ticket"
         ]
+      },
+      "tools": []
+    },
+    {
+      "name": "structured-review-feedback",
+      "title": "Monitor and address pull request feedback",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 9
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "structured-implementation",
+          "structured-testing",
+          "structured-pull-request",
+          "update-existing-pr",
+          "manage-pr-visual-evidence",
+          "monitor-pr-ci",
+          "diagnose-ci-failure",
+          "structured-review",
+          "review-code-ownership",
+          "structured-review-request",
+          "monitor-pr-feedback",
+          "analyze-pr-feedback",
+          "address-pr-feedback",
+          "create-stacked-pr",
+          "reply-to-pr-comments",
+          "resolve-pr-conflicts"
+        ]
+      },
+      "tools": []
+    },
+    {
+      "name": "monitor-pr-feedback",
+      "title": "Monitor pull request feedback",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 9
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "analyze-pr-feedback",
+      "title": "Analyze pull request feedback",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 9
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "address-pr-feedback",
+      "title": "Implement approved pull request corrections",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 9
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "create-stacked-pr",
+      "title": "Create a dependent draft pull request",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 9
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "reply-to-pr-comments",
+      "title": "Preview and publish approved review replies",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 9
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "resolve-pr-conflicts",
+      "title": "Resolve pull request conflicts",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 9
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
       },
       "tools": []
     }

@@ -7,7 +7,7 @@ Check one pull or merge request or follow its current revision through CI. The m
 - “Monitor this draft, allow three retries and disable rebasing.” keeps stalled-job recovery enabled within that budget.
 - “Resume the background watch.” reuses a registered session when available.
 
-An active watch defaults to 60 minutes. Confirmed transient reruns and isolated stalled-job replacements share two automatic attempts per incident. A proven conflict blocker can trigger one safe rebase attempt per watch. All three are enabled by default within granted authority. Read the [recovery safeguards](references/monitoring-policy.md) before enabling writes. No forced pushes, blind retries or automatic workflow cancellation.
+An active watch defaults to 60 minutes. Confirmed transient reruns and isolated stalled-job replacements share two automatic attempts per incident. A confirmed conflict can trigger a handoff to the single resolution owner. The monitor never rebases a branch. The existing --no-rebase flag disables automatic conflict handoff. All three are enabled by default within granted authority. Read the [recovery safeguards](references/monitoring-policy.md) before enabling writes. No forced pushes, blind retries or automatic workflow cancellation.
 
 The optional `diagnose-ci-failure` skill compares job evidence, baseline results and approved behavior. It returns a diagnosis and next action using the same incident history. The monitor owns infrastructure recovery.
 

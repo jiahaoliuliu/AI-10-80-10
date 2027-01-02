@@ -1,0 +1,127 @@
+---
+title: Final 10% · Step 9 — Monitor and address PR feedback
+---
+flowchart TD
+    P("structured-review-feedback")
+    Scope("Verify Step 8, scope and deadline")
+    Watch("monitor-pr-feedback")
+    Read{{"Read-only mode?"}}
+    Report(["Analyze privately and flag conflicts"])
+    Conflict{{"Merge conflict?"}}
+    Notify("Notify the developer privately")
+    Assess("analyze-pr-feedback")
+    Permit("Proceed if safe and enabled. Otherwise get approval.")
+    Check("Check each claim against the current code")
+    Fix("resolve-pr-conflicts")
+    Evidence("Show findings and proposed corrections")
+    Rebase("Rebase in isolation onto the verified target")
+    Impact("Estimate scope and identify dependencies")
+    Validate("Test both intents and recheck source and target")
+    Group("Separate blockers from follow-up work")
+    Authorize("Get explicit approval to rewrite published history")
+    Present("Present options for each change")
+    Lease("Pin the lease to the original source SHA and push")
+    Strategy("Developer chooses scope and strategy")
+    Retest("Verify remote, CI, approvals and dependent PRs")
+    Stack{{"Stacked PR selected?"}}
+    Plan("Approve child plan and draft publication")
+    Change{{"Fix in current PR?"}}
+    Child("create-stacked-pr")
+    Accept("Developer approves specific corrections")
+    Verify("Verify draft targets the parent source branch")
+    Apply("address-pr-feedback")
+    Keep("Monitor the parent and retain its review gates")
+    Test("Validate before delivery and review again")
+    Reply{{"Reply needed?"}}
+    Draft("reply-to-pr-comments")
+    Exact("Approve exact reply text")
+    Post("Post once and verify")
+    Resolve{{"Resolve a thread?"}}
+    Consent("Approve separately, then resolve and verify")
+    Refresh("Recheck revision, threads and notes")
+    Approvals{{"All required reviewers approved?"}}
+    CI{{"All required CI/CD checks green?"}}
+    Wait("Report gaps and resume monitoring")
+    Clear{{"Conflict-free and no blockers?"}}
+    Handoff(["Ready for Step 10"])
+    Retain("Pass on dependencies and protect parent refs")
+    P --> Scope
+    Scope --> Watch
+    Watch --> Read
+    Read -->|Yes| Report
+    Read -->|No| Conflict
+    Conflict -->|Yes| Notify
+    Notify --> Permit
+    Permit --> Fix
+    Fix --> Rebase
+    Rebase --> Validate
+    Validate -->|Published rewrite| Authorize
+    Authorize --> Lease
+    Lease --> Retest
+    Retest --> Watch
+    Conflict -->|No| Assess
+    Assess --> Check
+    Check --> Evidence
+    Evidence --> Impact
+    Impact --> Group
+    Group --> Present
+    Present --> Strategy
+    Strategy --> Stack
+    Stack -->|Yes| Plan
+    Plan --> Child
+    Child --> Verify
+    Verify --> Keep
+    Keep --> Reply
+    Stack -->|No| Change
+    Change -->|Yes| Accept
+    Accept --> Apply
+    Apply --> Test
+    Test --> Reply
+    Change -->|No| Reply
+    Reply -->|Yes| Draft
+    Draft --> Exact
+    Exact --> Post
+    Post --> Resolve
+    Reply -->|No| Resolve
+    Resolve -->|Yes| Consent
+    Consent --> Refresh
+    Resolve -->|No| Refresh
+    Refresh --> Approvals
+    Approvals -->|Yes| CI
+    CI -->|Yes| Clear
+    Approvals -->|No| Wait
+    CI -->|No| Wait
+    Clear -->|No| Wait
+    Wait --> Watch
+    Clear -->|Yes| Retain
+    Retain --> Handoff
+    %% Stop on a changed source or rejected lease. Never retry a rejected lease automatically.
+    %% If the target advances, revalidate. Restart from the original source only for new conflicts
+    %% or mandatory synchronization. One automatic attempt per pair and at most two restarts per incident.
+    %% Keep local-only candidates private. Use an ordinary push for an authorized fast-forward.
+    %% Never rewrite dependent branches under the parent's authority.
+    %% Route each proposal separately. Independent follow-ups, deferrals and rejections skip parent edits.
+    %% While waiting for permission, hold affected writes and keep watching within the deadline.
+    %% Reassess after revisions. Skip completed actions. Step 10 requires separate merge authorization.
+    subgraph Guards["Rebase safeguards"]
+      Stop["Stop if the source changes or the lease is rejected."]
+      Retry["If the target moves, revalidate.<br/>Restart from the original source only for new conflicts or mandatory updates.<br/>Allow at most two automatic restarts per incident."]
+      Protect["Approval for a parent rewrite never covers dependent branches."]
+    end
+    subgraph Legend
+      WA(Workflow action)
+      AI(AI skill)
+      DE{{Decision}}
+      HI(Human input)
+      CO([Completed stage])
+    end
+    classDef action fill:#eef2ff,stroke:#818cf8,color:#312e81
+    classDef skill fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef decision fill:#fae8ff,stroke:#c026d3,color:#701a75
+    classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class WA,Scope,Notify,Check,Evidence,Rebase,Impact,Validate,Group,Present,Lease,Retest,Verify,Keep,Test,Post,Refresh,Wait,Retain action
+    class AI,P,Watch,Assess,Fix,Child,Apply,Draft skill
+    class DE,Read,Conflict,Stack,Change,Reply,Resolve,Approvals,CI,Clear decision
+    class HI,Permit,Authorize,Strategy,Plan,Accept,Exact,Consent human
+    class CO,Report,Handoff done
