@@ -15,6 +15,7 @@ For each item compare the exact claim and proposed remedy separately. Read the r
 
 - Type — defect, testing, improvement, architecture, question, suggestion or informational.
 - Assessment — valid, partially valid, incorrect, already addressed, outdated, duplicate, out of scope or inconclusive. Record the related ID for duplicates. Identify missing evidence instead of guessing.
+- Record the remedy verdict separately from correctness, scope and thread status. Assign P0 critical, P1 high, P2 moderate, P3 minor or informational priority by impact. Explain high, medium or low confidence. Separate repository obligations from priority. Split independent claims under the original ID. Compare merge base and head for new triggers or increased exposure before deferring an existing defect. Recheck accepted constraints across grouped corrections.
 - Report — ID, original comment, evidence with paths or links, user impact, risk, proposed action, test plan and developer decision needed. Preserve reasoned dissent. Neither a bot nor a human gets automatic precedence.
 - Keep a stable batch mapping. For example, “fix 1 and 3, explain 2, defer 4” authorizes only the described corrections for 1 and 3 and a private explanation for 2. Recheck overlaps before editing. A change to an approved approach or premise reopens only affected decisions. Never roll a pending correction into an automatic conflict fix.
 
