@@ -19,3 +19,5 @@ See the [instructions](SKILL.md), [operating rules](references.md), [Favorites w
 ## Scope decisions
 
 Large additions require a scope decision. The optional create-stacked-pr helper coordinates a separately approved dependent draft while the original review continues.
+
+The optional resolve-pr-conflicts helper prepares an isolated rebase by default. Published history replacement needs separate explicit permission and a pinned lease. A collaborator’s push stops delivery.

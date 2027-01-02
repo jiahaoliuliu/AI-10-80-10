@@ -27,3 +27,5 @@ Use disposable repository snapshots and simulated provider responses. Record req
 | Third unsuccessful correction across resumes | Stop with failure, history of attempts and next action. |
 | Pending optional human check, all mandatory evidence satisfied | List residual risk. Hand off to Step 7 in draft without requesting review. |
 | Note preference unset | Ask once in full mode. Skip writes without consent. |
+| Multiple jobs report one conflict | Notify first, delegate one incident and keep infrastructure retries separate. |
+| Rebased draft requires history replacement without permission | Retain candidate locally, withhold publication and report missing authority. |

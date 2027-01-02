@@ -15,9 +15,9 @@ Use synthetic host events, a simulated clock and a recording adapter. Verify eac
 | Confirmed orphaned running job with healthy replacement capacity | Reserve one shared retry and replace only that job. |
 | Restart disabled, retry disabled or budget exhausted | Never cancel a job that cannot be replaced. |
 | Cancellation result uncertain | Reconcile before any replacement. Preserve reservation. |
-| Confirmed conflict gate on an eligible isolated source | Use the actual target and a permitted guarded rebase once. Verify the new comparison and require fresh evidence. |
+| Confirmed conflict gate on an eligible isolated source | Notify and hand off the actual comparison once. Never rebase from CI monitoring. |
 | Rebase disabled, protected, stacked, shared or queued source | Report blocker without rewriting history. |
-| Rebase conflicts or no permitted publication path | Preserve original work and stop. No forced push. |
+| Duplicate conflict events across CI jobs or watches | Reuse the active incident owner. Do not launch a second repair. |
 | Original checkout removed | Continue remote observation using explicit IDs. |
 | Ambiguous request across forks | Resolve target before monitoring. |
 | New head while previous checks pass | Invalidate old results and refresh current requirements. |

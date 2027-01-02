@@ -35,3 +35,7 @@ Both modes are read-only. Only private notifications and private watch state are
 ## Report privately
 
 Lead with what changed and what needs attention. Include the request link, compared revisions, missing and valid approvals, CI/CD, conflicts, inventory or changed entries, gaps, watch state, next scheduled check and deadline with zone where applicable. Name the next decision owner. See the [example](examples/favorites.md).
+
+## Conflict evidence
+
+Distinguish confirmed conflicts from behind, blocked and unknown integration states. For each new or materially changed conflict privately notify the developer and return the actual source and target repositories, refs, tips, stack context, files, evidence, uncertainty and notification ID to the coordinator. Never start a resolver or change a branch. On rewritten history refresh affected approvals, discussions and checks. Keep observing independent events.

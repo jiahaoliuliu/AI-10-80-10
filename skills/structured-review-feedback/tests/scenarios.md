@@ -31,7 +31,7 @@ Use a simulated provider, a controllable clock and a per-action log. Unless over
 | 25 | Reply times out but appears in thread | Verify body and target, record once, no resend. |
 | 26 | Reply approved without resolution permission | Leave conversation open. |
 | 27 | Explicit resolution conflicts with reviewer-only policy | Report restriction, leave thread unchanged. |
-| 28 | Safe conflict on develop with default full mode | Notify first, preserve both changes, test, push and revalidate. |
+| 28 | Safe conflict on develop with ordinary push permission only | Notify, validate an isolated rebase, hold published history replacement until separately authorized. |
 | 29 | PR preference requires approval despite automatic global setting | Notify, propose a resolution and wait. |
 | 30 | Explicit request requires approval against a release target | Inspect actual target, honor override and wait. |
 | 31 | Competing migration or rollback behavior | Escalate even in automatic mode, no history rewrite. |
@@ -52,3 +52,5 @@ Use a simulated provider, a controllable clock and a per-action log. Unless over
 | 46 | Authorized child plan, helper unavailable | Apply equivalent checks and preserve the parent watch. |
 | 47 | Child published, Lee still requests changes | Parent remains blocked, no automatic reply or resolution. |
 | 48 | Optional child CI pending, parent gates satisfied | Report parent readiness with branch retention handoff, no cleanup. |
+| 49 | Step 6 owner already reconciling same pair | Share checkpoint and do not rebase again. |
+| 50 | Target advances twice cleanly, then introduces a conflict | Revalidate clean advances, spend one necessary restart only. |

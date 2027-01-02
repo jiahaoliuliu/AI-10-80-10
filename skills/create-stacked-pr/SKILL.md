@@ -44,3 +44,7 @@ Use structured-pull-request to coordinate Step 6, with create-pull-request for a
 ## 6. Return to the parent
 
 Give the coordinator the [handoff record](stack.md#handoff) and resume independent parent observation within its existing budget. A child never closes a conversation, supplies an approval or satisfies missing parent criteria. Never publish replies, resolve threads, change readiness, merge, retarget, rewrite history or delete branches here. The child remains a draft for its own review workflow.
+
+## Conflict handoff
+
+On conflict, stop affected delivery and notify the coordinator with the verified stack, immediate target, old parent boundary, original child-only commits, approvals and dependent requests. Reconcile ancestors before children through resolve-pr-conflicts. Never run a competing repair. After parent history changes compare the old child-only series against its intended new base. Hold ambiguous boundaries or duplicate parent commits. Revalidate child scope and tests before resuming. Keep the same target and draft status. Parent permission never extends to child rewriting.

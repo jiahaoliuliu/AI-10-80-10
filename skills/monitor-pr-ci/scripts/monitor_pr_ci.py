@@ -61,7 +61,7 @@ def recovery(job, state, policy, ledger):
     cause = job.get("cause")
     if cause == "conflict" and state in {"BLOCKED", "FAILED"}:
         if policy["rebase"] and natural(record["rebases"]) == 0 and not policy["rebase_used"]:
-            return "rebase"
+            return "delegate_conflict"
         return None
     if not policy["rerun"] or natural(record["retries"]) >= policy["limit"]:
         return None
@@ -152,6 +152,9 @@ def evaluate(data, *, watch=False, observe_only=False, rerun=True, restart_stall
             out["gaps"].append(key)
         if active and job and job.get("tested") and state != "STALE":
             action = recovery(job, state, policy, ledger)
+            if action == "delegate_conflict":
+                # All jobs in this observation share a single source/target pair.
+                policy["rebase_used"] = True
             if action:
                 out["candidates"].append(dict(key=key, action=action, incident=job["incident"],
                                               run=job["run"], attempt=job["attempt"]))

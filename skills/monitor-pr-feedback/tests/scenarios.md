@@ -36,3 +36,5 @@ Use a fake provider and clock with a private event log. Start Monday 09:00 UTC o
 | 30 | Provider backoff beyond expiry | Report delayed coverage and stop on time. |
 | 31 | Cancellation, closure, merge, draft or lost access | Stop own watch and summarize pending work for each variant. |
 | 32 | Full-mode caller permits writes, developer decision pending | Stay read-only and keep observing unrelated events. |
+| 33 | New verified conflict and an existing CI recovery owner | Send private evidence and notification ID, no second resolver. |
+| 34 | Behind or unknown target state | Report exact status without declaring a conflict. |

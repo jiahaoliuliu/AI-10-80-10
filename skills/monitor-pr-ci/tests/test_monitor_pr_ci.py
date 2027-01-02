@@ -166,10 +166,21 @@ class MonitorTests(unittest.TestCase):
         job["status"] = "queued"
         self.assertFalse(run(data, "--watch")["candidates"])
 
-    def test_rebase_once(self):
+    def test_one_conflict_handoff_for_multiple_jobs(self):
         data = sample("failing")
         data["jobs"][0].update(status="blocked", cause="conflict")
-        self.assertEqual(run(data, "--watch")["candidates"][0]["action"], "rebase")
+        data["jobs"].append(dict(data["jobs"][0], key="integration", run="102"))
+        data["required"].append("integration")
+        result = run(data, "--watch")
+        self.assertEqual([c["action"] for c in result["candidates"]], ["delegate_conflict"])
+        self.assertEqual(set(result["gaps"]), {"build", "integration"})
+
+    def test_conflict_handoff_only(self):
+        data = sample("failing")
+        data["jobs"][0].update(status="blocked", cause="conflict")
+        self.assertEqual(run(data, "--watch")["candidates"][0]["action"], "delegate_conflict")
+        self.assertFalse(run(data)["candidates"])
+        self.assertFalse(run(data, "--watch", "--observe-only")["candidates"])
         self.assertFalse(run(data, "--watch", "--no-rebase")["candidates"])
         data["rebase_used"] = True
         self.assertFalse(run(data, "--watch")["candidates"])

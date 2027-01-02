@@ -36,3 +36,5 @@ Use disposable repositories and simulated providers. Parent 123 is open from fea
 | 30 | Parent reviewer still requests changes | Preserve blocker and existing watch deadline. |
 | 31 | Parent has automatic source deletion enabled | Flag retention risk before merge, require safe plan. |
 | 32 | Parent may be squash merged | Pass child patch, refs and verification requirements to Step 10. |
+| 33 | Rebased parent with stale child base | Hand off original parent boundary and child-only commits without rewriting child. |
+| 34 | Parent and child both conflict | Escalate parent first and keep dependent delivery paused. |

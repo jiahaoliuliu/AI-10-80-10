@@ -29,7 +29,7 @@ Before any implementation, apply the [scope and stack rules](references.md#scope
 
 ## 3. Coordinate work in full mode
 
-Run independent checks while awaiting decisions. Follow [conflict and CI rules](references.md#conflicts-and-ci) even with no comments. Always notify the developer first. Default to automatic resolution of safe, unambiguous conflicts within authorized scope. Support approval-required mode. Stop ambiguous resolutions for human judgment. Keep conflict work separate from reviewer corrections.
+Run independent checks while awaiting decisions. Follow [conflict and CI rules](references.md#conflicts-and-ci) even with no comments. Always notify the developer first. Default to automatic resolution of safe, unambiguous conflicts within authorized scope. Support approval-required mode. Stop ambiguous resolutions for human judgment. Use resolve-pr-conflicts as the sole recovery owner across Step 6 and Step 9. Prefer isolated rebase. Ordinary push permission never authorizes replacing published history. Keep conflict work separate from reviewer corrections.
 
 Before modifying anything, reconcile proposed work with the current diff, tests and prior actions. An approved comparison, a description of an approved change or a note summary is context only. Require an outstanding reviewer request and an explicit decision on that specific correction before implementing it. If the change is already present, verify it without reapplying it. Never invent work to populate a note. If local-only work is complete, explicitly disclose any outstanding remote validation.
 
