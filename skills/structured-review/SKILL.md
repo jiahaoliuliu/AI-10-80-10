@@ -28,6 +28,8 @@ When available, use review-pr-locally once for the comparison, path inventory an
 
 When review-code-changes is available, pass it the comparison, approved behavior, exclusions and prior findings for a single read-only technical review. Reuse its traces in the checks below. Reconcile overlapping findings by cause and route unanswered specialist questions once. Keep unchanged pre-existing issues separate. Retain correction decisions and sign-off here. If unavailable, perform the technical review directly.
 
+Pass approved outcomes, the same comparison, known risks and Step 5–6 evidence to review-test-coverage when available. For affected Android paths have android-test-coverage-review extend that map once, even if the generic reviewer is unavailable. Reuse Android implementation risks from android-code-review. Merge by cause and requirement, retaining distinct assertions, runtimes and results. Judge protection independently of execution. A passing weak assertion leaves the obligation open. Missing coverage alone does not prove a production bug. Route test corrections through Step 5 and unresolved CI evidence through Step 6. If companions are absent, apply the checks directly.
+
 - Map every criterion to expected behavior, observed evidence, location or test, required/advisory status and one verdict: **Satisfied**, **Failed**, **Partial**, **Unverified** or **Not applicable**. Explain approved exclusions. Missing proof is unverified. A partial result covers only part of the requirement.
 - Compare implementation to the plan, including omitted work, unrelated changes, new dependencies and trade-offs. Explain deviations and whether their impact is understood. Never silently remove someone else's edits.
 - Trace normal, error, cancellation, retry and concurrent paths. Check state transitions, compatibility, data integrity, architecture boundaries, duplication and maintainability against local conventions. Avoid personal style preferences.
@@ -45,12 +47,13 @@ Use available helpers only for applicable work. Pass the same revision, permissi
 | Local comparison | review-pr-locally |
 | Functional and architectural analysis | review-code-changes |
 | Test effectiveness | review-test-coverage |
+| Android test evidence | android-test-coverage-review |
 | UI and accessibility | review-ui-changes |
 | Ownership | review-code-ownership |
 | Android behavior | android-code-review |
 | Other mobile concerns | mobile-code-review |
 
-Discover affected platforms from build targets, source sets, dependencies and consumers, including shared changes. For Android consumers use android-code-review when available. Scope platform checks to affected surfaces. If any helper is absent, apply the checks directly using project guidance. For mobile changes include lifecycle, restoration, offline recovery, permissions, compatibility and device coverage. List any remaining platform gaps explicitly. Missing tools or helpers never count as a pass. Do not require a plugin when equivalent evidence is available.
+Discover affected platforms from build targets, source sets, dependencies and consumers, including shared changes. For Android consumers use android-code-review once per comparison when available, whether installed directly or through review-code-changes. Pass the technical findings and affected consumers so it can extend existing traces and retain finding IDs. Scope platform checks to affected surfaces. If any helper is absent, apply the checks directly using project guidance. For mobile changes include lifecycle, restoration, offline recovery, permissions, compatibility and device coverage. List any remaining platform gaps explicitly. Missing tools or helpers never count as a pass. Do not require a plugin when equivalent evidence is available.
 
 ## Triage before correcting
 

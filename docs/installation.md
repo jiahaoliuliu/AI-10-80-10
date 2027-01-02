@@ -28,7 +28,12 @@ You can also install `android-code-review` on its own or select the entire stage
 
 The local review companion is optional. To install it with the main skill, run `python3 install.py structured-review review-pr-locally --agent codex --yes`. Omit `structured-review` for a standalone installation.
 
-To install the optional technical reviewer with Step 7, run `python3 install.py structured-review review-code-changes --agent codex --yes`. It can also be selected independently.
+Each reviewer works independently. The interactive installer offers `android-code-review` with `review-code-changes` and `android-test-coverage-review` with `review-test-coverage`. It offers each companion once, even when selected through multiple paths. To install either pair without prompts, use the corresponding command.
+
+```sh
+python3 install.py review-code-changes android-code-review --agent codex --yes
+python3 install.py review-test-coverage android-test-coverage-review --agent codex --yes
+```
 
 ## Choose a destination
 

@@ -10,4 +10,6 @@ Supply the expected behavior and comparison when available. With a partial patch
 
 The report separates confirmed defects, suggestions, prior problems and evidence gaps. Each actionable finding includes a proposed correction and regression check. The skill never edits code, runs tests or contacts reviewers. In a full review, structured-review coordinates further checks and decisions.
 
+For changes affecting Android consumers, the optional `android-code-review` companion extends this review with platform checks. Both skills can also be installed separately.
+
 [Instructions](SKILL.md) · [Example request](examples/input.md) · [Example report](examples/output.md) · [Behavioral scenarios](tests/scenarios.md)

@@ -731,7 +731,8 @@
         "optional": [
           "android-code-review",
           "review-pr-locally",
-          "review-code-changes"
+          "review-code-changes",
+          "review-test-coverage"
         ]
       },
       "tools": []
@@ -781,6 +782,50 @@
     {
       "name": "review-code-changes",
       "title": "Trace technical defects and regressions across affected code",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "android-code-review"
+        ]
+      },
+      "tools": []
+    },
+    {
+      "name": "review-test-coverage",
+      "title": "Assess regression protection and test execution evidence",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": [
+          "android-test-coverage-review"
+        ]
+      },
+      "tools": []
+    },
+    {
+      "name": "android-test-coverage-review",
+      "title": "Review Android test effectiveness across runtimes and variants",
       "placements": [
         {
           "stage": "final-10",

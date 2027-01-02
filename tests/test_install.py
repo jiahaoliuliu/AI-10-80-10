@@ -16,7 +16,8 @@ MIDDLE_EIGHTY = {'manage-pr-visual-evidence', 'diagnose-ci-failure', 'monitor-pr
                  'android-integration-test-generator', 'android-manual-test-plan', 'manual-test-plan', 'android-ui-test-generator', 'android-unit-test-generator', 'ui-test-generator', 'integration-test-generator', 'unit-test-generator', 'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
                  'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
                  'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
-FINAL_TEN = {'structured-review', 'android-code-review', 'review-pr-locally', 'review-code-changes'}
+FINAL_TEN = {'structured-review', 'android-code-review', 'review-pr-locally', 'review-code-changes',
+             'review-test-coverage', 'android-test-coverage-review'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY | FINAL_TEN
 
 
@@ -247,8 +248,8 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, child = 'structured-review', 'android-code-review'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='y\nn\nn\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='n\nn\nn\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='y\nn\nn\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='n\nn\nn\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child} for {parent}', log)
         self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
@@ -259,7 +260,7 @@ class InstallTests(unittest.TestCase):
         parent, child = 'structured-review', 'review-pr-locally'
         # Act
         log = self.cli(parent, '--agent', 'codex',
-                       answer='n\ny\nn\ny\n')
+                       answer='n\ny\nn\nn\ny\n')
         self.cli(child, '--agent', 'claude-code', '--yes')
         # Assert
         self.assertIn(f'Include optional {child} for {parent}', log)
@@ -273,7 +274,7 @@ class InstallTests(unittest.TestCase):
         parent, child = 'structured-review', 'review-code-changes'
         # Act
         log = self.cli(parent, '--agent', 'codex',
-                       answer='n\nn\ny\ny\n')
+                       answer='n\nn\ny\nn\ny\n')
         self.cli(child, '--agent', 'claude-code', '--yes')
         # Assert
         self.assertIn(f'Include optional {child} for {parent}', log)
@@ -281,6 +282,44 @@ class InstallTests(unittest.TestCase):
         self.assertEqual({p.name for p in self.claude.iterdir()}, {child})
         for dest in (self.codex, self.claude):
             self.assertEqual(contents(dest / child), contents(ROOT / 'skills' / child))
+
+    def test_android_review_relationship(self):
+        # Arrange
+        parent, child = 'review-code-changes', 'android-code-review'
+        # Act
+        direct = self.cli(parent, '--agent', 'codex', answer='y\ny\n')
+        grouped = self.cli('structured-review', '--agent', 'claude-code',
+                           answer='y\nn\ny\nn\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {child} for {parent}', direct)
+        self.assertEqual(grouped.count(f'Include optional {child} for '), 1)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {'structured-review', parent, child})
+
+    def test_optional_coverage_reviewers(self):
+        # Arrange
+        parent = 'structured-review'
+        generic, android = 'review-test-coverage', 'android-test-coverage-review'
+        # Act
+        log = self.cli(parent, '--agent', 'codex',
+                       answer='n\nn\nn\ny\ny\ny\n')
+        # Assert
+        self.assertIn(f'Include optional {generic} for {parent}', log)
+        self.assertIn(f'Include optional {android} for {generic}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, generic, android})
+        for name in (generic, android):
+            self.assertEqual(contents(self.codex / name), contents(ROOT / 'skills' / name))
+
+    def test_coverage_reviewers_standalone(self):
+        # Arrange
+        for name in ('review-test-coverage', 'android-test-coverage-review'):
+            with self.subTest(name=name):
+                # Act
+                self.cli(name, '--agent', 'claude-code', '--yes')
+                # Assert
+                self.assertEqual({p.name for p in self.claude.iterdir()}, {name})
+                self.assertEqual(contents(self.claude / name), contents(ROOT / 'skills' / name))
+                shutil.rmtree(self.claude / name)
 
     def test_android_review_independent(self):
         # Arrange

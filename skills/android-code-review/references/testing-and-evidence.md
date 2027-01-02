@@ -9,6 +9,8 @@ Use existing reports and tests. The four optional Step 5 skills below describe t
 | Compose, Views, mixed screens, navigation and recreation | JVM UI tests with Robolectric or instrumented tests on relevant devices | android-ui-test-generator |
 | Remaining user experience or hardware gaps | Focused manual checks with setup, action, expected result and evidence | android-manual-test-plan |
 
+When android-test-coverage-review is participating, share the affected behavior, configuration risks and available evidence with the coordinator. Reuse its test analysis and report any distinct implementation issue. Retain the checks below when it is absent.
+
 ## Inspect coverage
 
 1. Match the revision, module, variant, runner, filters, executed cases and results to the claim. Check skipped tests, reruns, missing suites and mismatched artifacts. A passing job alone cannot establish that a specific test ran.
