@@ -4,13 +4,15 @@ title: Final 10% · Step 7 — Review the implementation
 flowchart TD
     P("structured-review")
     Scope("Confirm review mode and permissions")
+    Local("review-pr-locally")
     Diff("Check the plan, full diff and Step 6 evidence")
-    Platform{{"Platform-specific checks needed?"}}
-    A("Use the review skill for each affected platform")
-    Review("Verify criteria, tests, UI and ownership")
-    Find("Rank findings and flag missing evidence")
+    Code("review-code-changes")
+    Tests("review-test-coverage")
+    UI("review-ui-changes")
+    Owners("review-code-ownership")
+    Find("Merge findings and flag missing evidence")
     Read{{"Read-only review?"}}
-    Local(["Report findings without edits"])
+    Private(["Report findings without edits"])
     Defect{{"Correction needed?"}}
     Safe{{"Safe, authorized and within limits?"}}
     Ask("Stop and ask the developer")
@@ -23,29 +25,42 @@ flowchart TD
     Hold("Pause, investigate or request changes")
     Fresh{{"Still the reviewed revision?"}}
     Ready(["Step 8 · Prepare for external review"])
+    %% Use the matching companion for each affected platform when needed.
+    PlatformCode("Platform code review when needed")
+    PlatformTests("Platform test coverage review when needed")
+    PlatformUI("Platform UI review when needed")
     P --> Scope
-    Scope --> Diff
-    Diff --> Platform
-    Platform -->|Yes| A
-    Platform -->|No| Review
-    A --> Review
-    Review --> Find
+    Scope --> Local
+    Local --> Diff
+    Diff --> Code
+    Code --> Tests
+    Code --> PlatformCode
+    PlatformCode --> Tests
+    Tests --> UI
+    Tests --> PlatformTests
+    PlatformTests --> UI
+    UI --> Owners
+    UI --> PlatformUI
+    PlatformUI --> Owners
+    Owners --> Find
     Find --> Read
-    Read -->|Yes| Local
+    Read -->|Yes| Private
     Read -->|No| Defect
     Defect -->|Yes| Safe
     Defect -->|No| Pass
     Safe -->|No| Ask
     Safe -->|Yes| Fix
     Fix --> CI
-    CI --> Diff
+    CI --> Local
     Pass -->|No| Gap
     Pass -->|Yes| Report
     Report --> Approve
     Approve -->|No| Hold
     Approve -->|Yes| Fresh
-    Fresh -->|No| Diff
+    Fresh -->|No| Local
     Fresh -->|Yes| Ready
+    %% Apply relevant checks directly if a skill is unavailable. Report unresolved gaps.
+    %% Require developer approval for ownership changes. Push only with permission. Keep the PR in draft until Step 8.
     subgraph Legend
       WA(Workflow action)
       AI(AI skill)
@@ -58,8 +73,8 @@ flowchart TD
     classDef decision fill:#fae8ff,stroke:#c026d3,color:#701a75
     classDef human fill:#fef3c7,stroke:#d97706,color:#78350f
     classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
-    class WA,Scope,Diff,Review,Find,Fix,CI,Report action
-    class AI,P,A skill
-    class DE,Platform,Read,Defect,Safe,Pass,Approve,Fresh decision
+    class WA,Scope,Diff,Find,Fix,CI,Report action
+    class AI,P,Local,Code,Tests,UI,Owners,PlatformCode,PlatformTests,PlatformUI skill
+    class DE,Read,Defect,Safe,Pass,Approve,Fresh decision
     class HI,Ask,Gap,Hold human
-    class CO,Local,Ready done
+    class CO,Private,Ready done
