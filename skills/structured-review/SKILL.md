@@ -38,7 +38,7 @@ For user-facing changes pass the comparison, approved intent and existing media 
 - Check every new feature for a Boolean toggle, its approved default, both states, backward compatibility and rollback. Cohort selection belongs on the server. Flag missing controls without inventing rollout policy.
 - Ask which defect each test would catch. Inspect assertions, independent Arrange/Act/Assert phases, shared state, excessive mocks, timing dependencies, missing regressions and whether failures would be localized. Use safe negative controls where useful.
 - For affected interfaces check loading, empty, success and error states, localization, accessibility, input and visual comparisons. Distinguish what screenshots prove from what requires runtime or human validation.
-- Where ownership rules exist, evaluate new, moved and changed paths against the target's applicable rules and precedence. Flag missing or unexpected coverage. Do not invent owners or change assignments.
+- Use review-code-ownership when relevant and available. Pass Step 3 ownership intent, pinned paths and existing validation evidence. Otherwise check the actual target policy and projected rules directly. Include additions, changes, moves, deletions and unaffected paths exposed to rule changes. Separate coverage, responsibility and eligibility. Require an explicit developer decision before any ownership correction. Never invent owners, request reviewers or change permissions. Retain the revision-specific ownership summary and open questions for Step 8.
 
 ### Optional assistance
 

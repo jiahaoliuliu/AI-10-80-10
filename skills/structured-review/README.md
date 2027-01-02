@@ -8,6 +8,7 @@ Use Step 7 for a private review of the entire change before involving external r
 - Use [review-code-changes](../review-code-changes/README.md) for private technical findings and suggested regression checks when available.
 - Use review-test-coverage for test effectiveness and android-test-coverage-review for affected Android cases. A passing run and adequate regression protection are separate judgments.
 - Use review-ui-changes and optionally android-ui-review to compare affected interfaces with approved designs and current runtime evidence. Missing media and confirmed UI defects are separate findings.
+- Use review-code-ownership to compare current routing with projected assignments and check unintended transfers. Ownership changes require a developer decision.
 - Review the evidence yourself. Sign-off applies only to the reviewed revision. Step 8 handles requesting review.
 
 [Instructions](SKILL.md) · [Android companion](../android-code-review/README.md) · [Flow chart](../../docs/diagrams/step-7.png) · [Mermaid](../../docs/diagrams/step-7.mmd) · [Example input](examples/input.md) · [Example result](examples/output.md) · [Scenarios](tests/scenarios.md)

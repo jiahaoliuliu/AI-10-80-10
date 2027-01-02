@@ -129,6 +129,7 @@ See the [skills guide](skills/README.md) for the expected structure.
   - Trace behavior and regressions with [review-code-changes](skills/review-code-changes/README.md). Add [android-code-review](skills/android-code-review/README.md) for Android implementation checks.
   - Check regression protection with [review-test-coverage](skills/review-test-coverage/README.md). Add [android-test-coverage-review](skills/android-test-coverage-review/README.md) for Android test evidence.
   - Review visual changes with [review-ui-changes](skills/review-ui-changes/README.md) and its optional [Android companion](skills/android-ui-review/README.md).
+  - Check current and proposed ownership with [review-code-ownership](skills/review-code-ownership/README.md) (optional).
 - [Flow chart](docs/diagrams/step-7.png) · [Mermaid source](docs/diagrams/step-7.mmd)
 
 See the [installation guide](docs/installation.md#step-7-internal-review).

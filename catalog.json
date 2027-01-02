@@ -733,7 +733,8 @@
           "review-pr-locally",
           "review-code-changes",
           "review-test-coverage",
-          "review-ui-changes"
+          "review-ui-changes",
+          "review-code-ownership"
         ]
       },
       "tools": []
@@ -869,6 +870,26 @@
     {
       "name": "android-ui-review",
       "title": "Review Android screens, interactions and runtime evidence",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "review-code-ownership",
+      "title": "Check ownership coverage, eligibility and proposed rule impact",
       "placements": [
         {
           "stage": "final-10",
