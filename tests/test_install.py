@@ -16,7 +16,7 @@ MIDDLE_EIGHTY = {'manage-pr-visual-evidence', 'diagnose-ci-failure', 'monitor-pr
                  'android-integration-test-generator', 'android-manual-test-plan', 'manual-test-plan', 'android-ui-test-generator', 'android-unit-test-generator', 'ui-test-generator', 'integration-test-generator', 'unit-test-generator', 'structured-testing', 'structured-implementation', 'android-feature-scaffolder', 'feature-toggle-implementer',
                  'create-loading-shimmer', 'android-business-component', 'mvi-viewmodel-refactorer',
                  'fully-composable-screen-migrator', 'android-navigation-args-migrator'}
-FINAL_TEN = {'structured-review', 'android-code-review'}
+FINAL_TEN = {'structured-review', 'android-code-review', 'review-pr-locally'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY | FINAL_TEN
 
 
@@ -247,12 +247,26 @@ class InstallTests(unittest.TestCase):
         # Arrange
         parent, child = 'structured-review', 'android-code-review'
         # Act
-        log = self.cli(parent, '--agent', 'codex', answer='y\ny\n')
-        self.cli(parent, '--agent', 'claude-code', answer='n\ny\n')
+        log = self.cli(parent, '--agent', 'codex', answer='y\nn\ny\n')
+        self.cli(parent, '--agent', 'claude-code', answer='n\nn\ny\n')
         # Assert
         self.assertIn(f'Include optional {child} for {parent}', log)
-        self.assertEqual({p.name for p in self.codex.iterdir()}, FINAL_TEN)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
         self.assertEqual({p.name for p in self.claude.iterdir()}, {parent})
+
+    def test_optional_local_review(self):
+        # Arrange
+        parent, child = 'structured-review', 'review-pr-locally'
+        # Act
+        log = self.cli(parent, '--agent', 'codex',
+                       answer='n\ny\ny\n')
+        self.cli(child, '--agent', 'claude-code', '--yes')
+        # Assert
+        self.assertIn(f'Include optional {child} for {parent}', log)
+        self.assertEqual({p.name for p in self.codex.iterdir()}, {parent, child})
+        self.assertEqual({p.name for p in self.claude.iterdir()}, {child})
+        for dest in (self.codex, self.claude):
+            self.assertEqual(contents(dest / child), contents(ROOT / 'skills' / child))
 
     def test_android_review_independent(self):
         # Arrange

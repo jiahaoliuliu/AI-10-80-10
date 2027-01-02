@@ -729,7 +729,8 @@
       "dependencies": {
         "required": [],
         "optional": [
-          "android-code-review"
+          "android-code-review",
+          "review-pr-locally"
         ]
       },
       "tools": []
@@ -753,6 +754,28 @@
         "optional": []
       },
       "tools": []
+    },
+    {
+      "name": "review-pr-locally",
+      "title": "Inspect a pinned change and verify review findings privately",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 7
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": [
+        "git"
+      ]
     }
   ]
 }

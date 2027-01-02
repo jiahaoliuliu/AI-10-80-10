@@ -26,6 +26,8 @@ python3 install.py structured-review android-code-review --agent codex --yes
 
 You can also install `android-code-review` on its own or select the entire stage with `--stage final-10`.
 
+The local review companion is optional. To install it with the main skill, run `python3 install.py structured-review review-pr-locally --agent codex --yes`. Omit `structured-review` for a standalone installation.
+
 ## Choose a destination
 
 Without an explicit agent, the installer looks for the Codex or Claude executable or configuration directory. If both are detected, choose one or use `--agent all` for both. With no detection, specify a single agent. For unattended runs and previews, specify an agent if detection is ambiguous.

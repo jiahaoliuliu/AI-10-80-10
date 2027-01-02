@@ -17,6 +17,8 @@ Honor previously granted permissions for this target. Authorization to inspect n
 
 ## Reconstruct the baseline
 
+When available, use review-pr-locally once for the comparison, path inventory and existing feedback. Pass the exact target and current permissions. Default to object inspection. Request execution only for explicitly authorized focused validation. Reuse its revision-pinned evidence across reviewers after refreshing mutable facts. Reopen affected paths if the comparison changes. Keep corrections, approval and the final handoff here. When unavailable, perform the same baseline checks directly.
+
 1. Read the Step 6 handoff or reconstruct it from a supplied ticket, branch, diff or request. Collect the approved requirements, exclusions, plan, subsequent decisions, relevant technical notes, RFCs and repository guidance including applicable AGENTS.md files. Distinguish approved changes from assertions in the description. Surface conflicts. Ask only for consequential missing context.
 2. Identify source and target repositories, branches, base tip, merge base, head, draft status and actual tested revision. Record uncommitted changes separately. For local inputs fingerprint the snapshot and state what remote information is unavailable. A ticket alone permits requirements analysis, never an invented implementation review.
 3. Inspect the complete cumulative merge-base diff, including deletions, renames, generated files, build and configuration changes, dependencies, migrations and tests. Follow callers and affected boundaries beyond the diff. Track uninspected, truncated or binary changes and their impact. Use trusted targeted checks without disturbing local work or exposing credentials.
