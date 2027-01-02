@@ -964,7 +964,8 @@
           "review-code-ownership",
           "structured-review-request",
           "monitor-pr-feedback",
-          "analyze-pr-feedback"
+          "analyze-pr-feedback",
+          "address-pr-feedback"
         ]
       },
       "tools": []
@@ -992,6 +993,26 @@
     {
       "name": "analyze-pr-feedback",
       "title": "Analyze pull request feedback",
+      "placements": [
+        {
+          "stage": "final-10",
+          "step": 9
+        }
+      ],
+      "status": "approved",
+      "agents": [
+        "codex",
+        "claude-code"
+      ],
+      "dependencies": {
+        "required": [],
+        "optional": []
+      },
+      "tools": []
+    },
+    {
+      "name": "address-pr-feedback",
+      "title": "Implement approved pull request corrections",
       "placements": [
         {
           "stage": "final-10",

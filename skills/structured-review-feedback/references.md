@@ -31,7 +31,7 @@ Detect conflicts against the actual target, including develop when applicable. D
 
 ## Validation and revisions
 
-Use existing procedures for Steps 4–8 if available. Preserve approvals and constraints specific to Step 9 when calling helpers.
+Use existing procedures for Steps 4–8 if available. Preserve approvals and constraints specific to Step 9 when calling helpers. Disable early Step 4 delivery and deferred testing. Validate each logical correction and inspect the combined diff before committing it with related tests. Never weaken assertions to pass. Hold failed or insufficiently verified changes and their dependents. Continue independent approved work only if isolated from blocked changes. Preserve unrelated work and verify the outgoing history. Map each ID to the proposal, checks, commit and verified remote revision. Reconcile uncertain delivery before retrying.
 
 1. Implement only the agreed correction with `structured-implementation`. Use existing specialists where relevant. Check the full diff for unintended changes.
 2. With `structured-testing`, reproduce defects, add focused regression coverage, run affected suites and verify acceptance criteria. Prefer automation. Record remaining manual gaps and failures without claiming a pass.

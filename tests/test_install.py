@@ -19,7 +19,8 @@ MIDDLE_EIGHTY = {'manage-pr-visual-evidence', 'diagnose-ci-failure', 'monitor-pr
 FINAL_TEN = {'structured-review', 'android-code-review', 'review-pr-locally', 'review-code-changes',
              'review-test-coverage', 'android-test-coverage-review',
              'review-ui-changes', 'android-ui-review', 'review-code-ownership', 'structured-review-request',
-             'structured-review-feedback', 'monitor-pr-feedback', 'analyze-pr-feedback'}
+             'structured-review-feedback', 'monitor-pr-feedback', 'analyze-pr-feedback',
+             'address-pr-feedback'}
 SKILLS = FIRST_TEN | MIDDLE_EIGHTY | FINAL_TEN
 
 
@@ -372,6 +373,9 @@ class InstallTests(unittest.TestCase):
 
     def test_optional_feedback_analyzer(self):
         self.check_feedback_companion('analyze-pr-feedback')
+
+    def test_optional_feedback_corrections(self):
+        self.check_feedback_companion('address-pr-feedback')
 
     def check_feedback_companion(self, child):
         # Arrange
